@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-  <meta name="build" content="mxtcep8l">
+  <meta name="build" content="mxtco7ws">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>정씨문학당</title>
   <meta name="robots" content="noindex, nofollow">
@@ -90,7 +90,6 @@ addEventListener('load', () => {
     background:
       linear-gradient(90deg, rgba(0, 0, 0, .2), transparent 26px),
       radial-gradient(130% 90% at 90% 0%, rgba(255, 255, 255, .08), transparent 60%),
-      repeating-linear-gradient(45deg, rgba(255, 255, 255, .02) 0 1px, transparent 1px 3px),
       var(--green);
     box-shadow:
       2px 1px 0 #f7f2e4, 3px 2px 0 #ddd4bf, 4px 3px 0 #f7f2e4, 5px 4px 0 #d8ceb6, 6px 5px 0 #f4eee0, 7px 6px 0 #d2c7ad,
@@ -457,15 +456,15 @@ addEventListener('load', () => {
   #heroBox.turning .hero:not(.in):not(.out) { animation: none; }
   .hero.shown { animation: none; } /* 넘긴 뒤에는 다시 펼치지 않는다 */
   /* 종이 넘기기(App.html turn): 오른쪽 아래 귀퉁이가 들려 왼쪽으로 넘어간다. 접힌 뒷면(flap)과 그 그늘, 드러난 밑장의 그림자 */
-  .hero.leaf { position: absolute; pointer-events: none; }
-  .pg-shadow, .pg-flapwrap { position: absolute; pointer-events: none; }
+  /* 휴대폰에서도 부드럽게: 움직이는 것은 각자 따로 그리고(will-change), 매번 다시 그려야 하는 무늬·필터는 쓰지 않는다 */
+  .hero.leaf { position: absolute; pointer-events: none; will-change: transform; }
+  .pg-shadow, .pg-flapwrap { position: absolute; pointer-events: none; will-change: transform; }
   .pg-shadow { z-index: 3; }
-  .pg-flapwrap { z-index: 4; filter: drop-shadow(-5px 4px 9px rgba(20, 35, 28, .35)); }
-  .pg-flap { position: absolute; inset: 0; transform-origin: 0 0; overflow: hidden; border-radius: 3px 10px 10px 3px;
-    background: repeating-linear-gradient(45deg, rgba(255, 255, 255, .025) 0 1px, transparent 1px 3px), #46695a; }
-  .pg-band { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
+  .pg-flapwrap { z-index: 4; }
+  .pg-flap { position: absolute; inset: 0; transform-origin: 0 0; overflow: hidden; border-radius: 3px 10px 10px 3px; background: #46695a; will-change: transform; }
+  .pg-band { position: absolute; left: 0; top: 0; width: 160px; transform-origin: 0 0; }
   .pg-band.dark { background: linear-gradient(90deg, rgba(10, 20, 15, .5), rgba(10, 20, 15, .15) 26px, transparent 70px); }
-  .pg-band.fold { background: linear-gradient(90deg, rgba(0, 0, 0, .38), rgba(255, 255, 255, .1) 34px, rgba(255, 255, 255, .03) 60%, rgba(0, 0, 0, .12)); }
+  .pg-band.fold { background: linear-gradient(90deg, rgba(0, 0, 0, .4), rgba(255, 255, 255, .1) 34px, transparent 120px); }
   @media (prefers-reduced-motion: reduce) { *:not(.finding i) { transition: none !important; animation: none !important; } }
   @page { size: A4; margin: 24mm 22mm; }
   @media print {
@@ -1879,7 +1878,7 @@ const Rich = (function () {
       leaf.style.cssText += at + 'box-sizing:border-box;overflow:hidden;z-index:' + (dir > 0 ? 2 : 0);
       box.append(leaf);
       const top = dir > 0 ? leaf : now; // 넘어가는 장
-      if (dir < 0) now.style.zIndex = 2;
+      if (dir < 0) { now.style.zIndex = 2; now.style.willChange = 'transform'; }
       const layer = cls => { const d = document.createElement('div'); d.className = cls; d.style.cssText = at; box.append(d); return d; };
       const shadow = layer('pg-shadow'), wrap = layer('pg-flapwrap'), flap = document.createElement('div');
       flap.className = 'pg-flap';
@@ -1909,7 +1908,7 @@ const Rich = (function () {
         const ux = -ny, uy = nx, a = ux * ux - uy * uy, b = 2 * ux * uy, d = -a; // 접히는 선에 비추기
         flap.style.transform = 'matrix(' + a + ',' + b + ',' + b + ',' + d + ',' + (mx - a * mx - b * my) + ',' + (my - b * mx - d * my) + ')';
         const place = 'translate(' + mx + 'px,' + my + 'px) rotate(' + Math.atan2(ny, nx) + 'rad) translate(0,' + (-L / 2) + 'px)';
-        dark.style.cssText = fold.style.cssText = 'width:' + L + 'px;height:' + L + 'px;transform:' + place;
+        dark.style.cssText = fold.style.cssText = 'height:' + L + 'px;transform:' + place; // 그늘은 접힌 선 옆 160px 띠만
         shadow.style.opacity = wrap.style.opacity = e > .8 ? (1 - e) / .2 : 1; // 다 넘어가면 화면 밖으로 사라지듯
       };
       const T = 650, ease = t => (t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
@@ -1917,7 +1916,7 @@ const Rich = (function () {
       const done = () => {
         if (me !== turning) return;
         leaf.remove(); shadow.remove(); wrap.remove();
-        now.style.clipPath = now.style.zIndex = '';
+        now.style.clipPath = now.style.zIndex = now.style.willChange = '';
         box.classList.remove('turning');
       };
       const step = t => {
