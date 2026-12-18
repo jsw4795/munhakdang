@@ -72,28 +72,24 @@ window.google = { script: {
   .empty { color: var(--muted); padding: 48px 0; text-align: center; margin: 0; }
 
   /* 홈: 책 표지처럼 생긴 다음 모임 */
-  /* 펼친 책의 오른쪽 한 쪽: 미색 종이, 왼쪽은 책 안쪽(제본)으로 그늘지고, 오른쪽 아래로 밑의 종이 몇 장과 접힌 귀퉁이 */
+  /* 초록 색지 한 장: 왼쪽(제본 쪽)이 살짝 그늘지고, 오른쪽·아래로 밑에 깔린 종이 몇 장 */
   .hero {
-    position: relative; color: var(--ink); border-radius: 3px 10px 10px 3px; padding: 28px 26px 30px 38px; margin-right: 6px;
+    position: relative; color: #f8f4e8; border-radius: 3px 10px 10px 3px; padding: 28px 26px 30px 32px; margin-right: 6px;
     background:
-      linear-gradient(90deg, rgba(110, 88, 48, .2), rgba(110, 88, 48, .06) 16px, transparent 44px),
-      radial-gradient(140% 100% at 100% 0, rgba(255, 255, 255, .7), transparent 60%),
-      #fffbf1;
+      linear-gradient(90deg, rgba(0, 0, 0, .2), transparent 26px),
+      radial-gradient(130% 90% at 90% 0%, rgba(255, 255, 255, .08), transparent 60%),
+      repeating-linear-gradient(45deg, rgba(255, 255, 255, .02) 0 1px, transparent 1px 3px),
+      var(--green);
     box-shadow:
-      inset 0 0 0 1px rgba(110, 88, 48, .12),
       2px 1px 0 #f7f2e4, 3px 2px 0 #ddd4bf, 4px 3px 0 #f7f2e4, 5px 4px 0 #d8ceb6, 6px 5px 0 #f4eee0, 7px 6px 0 #d2c7ad,
-      0 16px 30px -16px rgba(80, 60, 30, .45);
+      0 16px 30px -14px rgba(33, 59, 48, .55);
   }
-  .hero::after { /* 오른쪽 아래 살짝 접힌 귀퉁이 */
-    content: ''; position: absolute; right: 0; bottom: 0; width: 30px; height: 30px; border-radius: 0 0 10px 0; pointer-events: none;
-    background: linear-gradient(135deg, transparent 50%, rgba(80, 60, 30, .1) 50%, #efe6d1 58%, #fbf6ea 100%);
-  }
-  .hero .line { display: flex; justify-content: space-between; align-items: center; gap: 10px; height: 29px; color: var(--muted); }
-  .dday { font-family: var(--serif); font-size: 25px; font-weight: 700; color: var(--red); white-space: nowrap; line-height: 1; } /* D-day가 있어도 카드 높이가 지난 모임과 같게 */
-  .hero .book { font-family: var(--serif); font-size: 33px; font-weight: 700; line-height: 1.3; margin: 22px 0 4px; text-wrap: balance; color: var(--green); }
-  .hero .author { color: var(--muted); }
-  .hero .when { margin: 26px 0 0; padding-top: 18px; border-top: 1px solid var(--line); }
-  .hero .memo { margin: 10px 0 0; color: var(--muted); white-space: pre-wrap; font-size: 17px; }
+  .hero .line { display: flex; justify-content: space-between; align-items: center; gap: 10px; height: 29px; color: #d5dccf; }
+  .dday { font-family: var(--serif); font-size: 25px; font-weight: 700; color: var(--gold); white-space: nowrap; line-height: 1; } /* D-day가 있어도 카드 높이가 지난 모임과 같게 */
+  .hero .book { font-family: var(--serif); font-size: 33px; font-weight: 700; line-height: 1.3; margin: 22px 0 4px; text-wrap: balance; }
+  .hero .author { color: #d5dccf; }
+  .hero .when { margin: 26px 0 0; padding-top: 18px; border-top: 1px solid rgba(248, 244, 232, .22); }
+  .hero .memo { margin: 10px 0 0; color: #d5dccf; white-space: pre-wrap; font-size: 17px; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; } /* 긴 메모는 세 줄까지(전체는 회차 화면에서) */
 
   .hero { cursor: pointer; }
   /* 책장: 표지를 누르면 위의 카드가 그 모임으로 바뀐다 */
@@ -308,10 +304,10 @@ window.google = { script: {
   .came { margin: 18px 0 0; font-size: 17px; color: #a9b0a4; }
   .came b { font-weight: 600; color: var(--ink); white-space: nowrap; }
   .came span { font-size: 14px; color: var(--muted); margin-right: 10px; }
-  .hero .came { margin-top: 14px; color: var(--muted); }
-  .hero .came b { color: var(--ink); }
-  .hero .came span { color: #a7a493; }
-  .hero .by { display: block; color: #96712a; }
+  .hero .came { margin-top: 14px; color: #93a597; }
+  .hero .came b { color: #f8f4e8; }
+  .hero .came span { color: #b9c6b8; }
+  .hero .by { display: block; color: var(--gold); }
   .credit { margin: 14px 0 0; font-family: var(--serif); font-size: 18px; line-height: 1.7; }
   .credit span { display: inline-block; margin: 0 9px; }
   .credit button { min-height: 44px; font-weight: 400; line-height: 1.7; text-decoration: underline dotted #9aa79c; text-underline-offset: 6px; }
@@ -444,19 +440,16 @@ window.google = { script: {
   #heroBox { position: relative; }
   #heroBox.turning .hero:not(.in):not(.out) { animation: none; }
   .hero.shown { animation: none; } /* 넘긴 뒤에는 다시 펼치지 않는다 */
-  /* 종이 한 장이 제본 쪽(왼쪽)을 축으로 넘어간다. 들리는 쪽은 그늘지고, 밑의 쪽에는 그림자가 드리웠다 걷힌다 */
-  .hero.leaf { position: absolute; z-index: 2; pointer-events: none; backface-visibility: hidden; }
-  .hero.out, .hero.in { box-shadow: inset 0 0 0 1px rgba(110, 88, 48, .12), 0 10px 24px -14px rgba(80, 60, 30, .4); } /* 넘어가는 건 종이 한 장(밑장 없이) */
-  .hero.out { animation: turnOut .7s cubic-bezier(.4, 0, .2, 1) both; }
-  .hero.in { z-index: 3; animation: turnIn .7s cubic-bezier(.4, 0, .2, 1) both; }
-  @keyframes turnOut { 0% { transform: perspective(1300px) rotateY(0); } 100% { transform: perspective(1300px) rotateY(-96deg) skewY(-3deg); } }
-  @keyframes turnIn { 0% { transform: perspective(1300px) rotateY(-96deg) skewY(-3deg); } 100% { transform: perspective(1300px) rotateY(0); } }
-  .hero .lift, .hero .cast { position: absolute; inset: 0; z-index: 4; border-radius: inherit; pointer-events: none; }
-  .hero .lift { background: linear-gradient(90deg, transparent 20%, rgba(70, 50, 20, .28)); animation: lift .7s cubic-bezier(.4, 0, .2, 1) both; }
-  .hero.in .lift { animation-direction: reverse; }
-  @keyframes lift { from { opacity: 0; } to { opacity: 1; } }
-  .hero .cast { background: linear-gradient(90deg, rgba(60, 40, 10, .3), transparent 70%); animation: lift .7s cubic-bezier(.4, 0, .2, 1) reverse both; }
-  .hero .cast.rev { animation-direction: normal; }
+  /* 종이 넘기기(App.html turn): 오른쪽 아래 귀퉁이가 들려 왼쪽으로 넘어간다. 접힌 뒷면(flap)과 그 그늘, 드러난 밑장의 그림자 */
+  .hero.leaf { position: absolute; pointer-events: none; }
+  .pg-shadow, .pg-flapwrap { position: absolute; pointer-events: none; }
+  .pg-shadow { z-index: 3; }
+  .pg-flapwrap { z-index: 4; filter: drop-shadow(-5px 4px 9px rgba(20, 35, 28, .35)); }
+  .pg-flap { position: absolute; inset: 0; transform-origin: 0 0; overflow: hidden; border-radius: 3px 10px 10px 3px;
+    background: repeating-linear-gradient(45deg, rgba(255, 255, 255, .025) 0 1px, transparent 1px 3px), #46695a; }
+  .pg-band { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
+  .pg-band.dark { background: linear-gradient(90deg, rgba(10, 20, 15, .5), rgba(10, 20, 15, .15) 26px, transparent 70px); }
+  .pg-band.fold { background: linear-gradient(90deg, rgba(0, 0, 0, .38), rgba(255, 255, 255, .1) 34px, rgba(255, 255, 255, .03) 60%, rgba(0, 0, 0, .12)); }
   @media (prefers-reduced-motion: reduce) { *:not(.finding i) { transition: none !important; animation: none !important; } }
   @page { size: A4; margin: 24mm 22mm; }
   @media print {
@@ -1797,8 +1790,38 @@ const Rich = (function () {
       (S.user.admin ? '<h2>모임 관리</h2><div class="tools">' + (r ? '<button class="btn sub" id="ed"></button>' : '') +
         '<button class="btn sub" id="nw">새 회차 등록</button></div>' : '');
 
+    // 모든 모임 카드를 가장 긴 카드 높이에 맞춘다(넘길 때 종이 크기가 바뀌지 않게). 남는 자리는 아래 여백으로.
+    let tall = 0, tallW = 0;
+    const tallest = () => {
+      const box = $('#heroBox'), w = box.clientWidth;
+      if (w !== tallW) {
+        const m = document.createElement('div');
+        m.style.cssText = 'position:absolute;visibility:hidden;left:0;top:0;width:' + w + 'px';
+        m.innerHTML = d.rounds.map(x => heroHtml(x)).join('');
+        box.append(m);
+        tall = Math.max(...[...m.querySelectorAll('.hero')].map(h => h.offsetHeight));
+        m.remove();
+        tallW = w;
+      }
+      return tall;
+    };
+    const fit = () => {
+      const h = $('#heroBox .hero');
+      const extra = tallest() - h.offsetHeight;
+      if (extra > 0) h.style.paddingBottom = parseFloat(getComputedStyle(h).paddingBottom) + extra + 'px';
+    };
+    // 글꼴이 늦게 도착하거나 화면 폭이 바뀌면 다시 잰다
+    S.refit = () => {
+      const h = $('#heroBox .hero');
+      if (!h || h.classList.contains('leaf')) return;
+      tallW = 0;
+      h.style.paddingBottom = '';
+      fit();
+    };
+    if (document.fonts) document.fonts.ready.then(() => S.refit && S.refit());
     const paint = () => {
       $('#heroBox').innerHTML = heroHtml(r);
+      fit();
       $('#peopleBox').innerHTML = peopleHtml(r);
       if ($('#ed')) $('#ed').textContent = '제' + r.no + '회 고치기';
       view.querySelectorAll('[data-pick]').forEach(b => b.setAttribute('aria-pressed', Number(b.dataset.pick) === r.no));
@@ -1810,35 +1833,74 @@ const Rich = (function () {
         };
       });
     };
-    // 책장에서 다른 모임을 고르면 표지를 넘긴다. dir 1: 더 지난 책(오른쪽)으로, 지금 표지가 왼쪽으로 넘어가며 다음 책이 드러남
-    // dir -1: 더 최근 책(왼쪽)으로, 새 표지가 왼쪽에서 넘어와 덮음. 움직임을 줄인 기기에서는 바로 바꾼다.
+    // 책장에서 다른 모임을 고르면 종이를 한 장 넘긴다. dir 1: 더 지난 책(오른쪽)으로, 지금 장의 오른쪽 아래 귀퉁이가 들려
+    // 왼쪽으로 넘어가며 밑장(새 모임)이 드러난다. dir -1: 더 최근 책으로, 같은 움직임을 거꾸로(새 장이 덮으며 내려앉는다).
+    // 귀퉁이 C와 끌려간 점 P의 수직이등분선이 접히는 선이다. 그 너머는 잘라 내고, 잘라 낸 부분을 선에 비춰 뒷면(flap)으로 그린다.
     let turning = 0;
     const turn = dir => {
       const box = $('#heroBox'), old = box.querySelector('.hero:not(.leaf)');
       if (!old || matchMedia('(prefers-reduced-motion: reduce)').matches) return paint();
       const leaf = old.cloneNode(true), me = ++turning;
+      box.querySelectorAll('.leaf, .pg-shadow, .pg-flapwrap').forEach(e => e.remove());
       box.classList.add('turning');
       paint();
       const now = box.querySelector('.hero');
-      leaf.classList.add('leaf', dir > 0 ? 'out' : 'under');
-      leaf.style.cssText = 'top:' + now.offsetTop + 'px;left:' + now.offsetLeft + 'px;width:' + now.offsetWidth + 'px;height:' + now.offsetHeight + 'px;overflow:hidden;' + (dir > 0 ? '' : 'z-index:1'); // 넘어가는 표지는 새 표지 크기로(아래 책장을 덮지 않게)
-      if (dir < 0) now.classList.add('in');
-      // 넘어가는 종이에는 들리며 생기는 그늘(lift), 밑에 깔린 종이에는 그림자(cast)
-      const shade = (el, cls) => { const i = document.createElement('i'); i.className = cls; el.append(i); return i; };
-      const lift = shade(dir > 0 ? leaf : now, 'lift');
-      const cast = shade(dir > 0 ? now : leaf, dir > 0 ? 'cast' : 'cast rev');
+      const W = now.offsetWidth, H = now.offsetHeight, X0 = now.offsetLeft, Y0 = now.offsetTop;
+      const at = 'left:' + X0 + 'px;top:' + Y0 + 'px;width:' + W + 'px;height:' + H + 'px;';
+      leaf.classList.add('leaf');
+      leaf.style.cssText = at + 'overflow:hidden;z-index:' + (dir > 0 ? 2 : 0);
       box.append(leaf);
+      const top = dir > 0 ? leaf : now; // 넘어가는 장
+      if (dir < 0) now.style.zIndex = 2;
+      const layer = cls => { const d = document.createElement('div'); d.className = cls; d.style.cssText = at; box.append(d); return d; };
+      const shadow = layer('pg-shadow'), wrap = layer('pg-flapwrap'), flap = document.createElement('div');
+      flap.className = 'pg-flap';
+      wrap.append(flap);
+      const band = (parent, cls) => { const b = document.createElement('i'); b.className = 'pg-band ' + cls; parent.append(b); return b; };
+      const dark = band(shadow, 'dark'), fold = band(flap, 'fold');
+      const L = 2 * Math.hypot(W, H), rect = [[0, 0], [W, 0], [W, H], [0, H]];
+      const poly = pts => pts.length > 2 ? 'polygon(' + pts.map(p => p[0].toFixed(1) + 'px ' + p[1].toFixed(1) + 'px').join(',') + ')' : 'polygon(0 0,0 0,0 0)';
+      const frame = e => {
+        const px = W - 2 * W * e, py = H - Math.sin(Math.PI * e) * H * .22; // 귀퉁이가 살짝 들리며 왼쪽으로
+        let nx = W - px, ny = H - py;
+        const len = Math.hypot(nx, ny);
+        if (len < .5) { top.style.clipPath = ''; shadow.style.opacity = wrap.style.opacity = 0; return; }
+        nx /= len; ny /= len;
+        const mx = (W + px) / 2, my = (H + py) / 2;
+        const cut = sgn => { // 접히는 선으로 종이를 자른 한쪽(sgn 1: 귀퉁이 쪽)
+          const out = [], side = p => sgn * ((p[0] - mx) * nx + (p[1] - my) * ny);
+          rect.forEach((a, i) => {
+            const b = rect[(i + 1) % 4], sa = side(a), sb = side(b);
+            if (sa >= 0) out.push(a);
+            if ((sa >= 0) !== (sb >= 0)) { const t = sa / (sa - sb); out.push([a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t]); }
+          });
+          return out;
+        };
+        top.style.clipPath = poly(cut(-1));
+        shadow.style.clipPath = flap.style.clipPath = poly(cut(1));
+        const ux = -ny, uy = nx, a = ux * ux - uy * uy, b = 2 * ux * uy, d = -a; // 접히는 선에 비추기
+        flap.style.transform = 'matrix(' + a + ',' + b + ',' + b + ',' + d + ',' + (mx - a * mx - b * my) + ',' + (my - b * mx - d * my) + ')';
+        const place = 'translate(' + mx + 'px,' + my + 'px) rotate(' + Math.atan2(ny, nx) + 'rad) translate(0,' + (-L / 2) + 'px)';
+        dark.style.cssText = fold.style.cssText = 'width:' + L + 'px;height:' + L + 'px;transform:' + place;
+        shadow.style.opacity = wrap.style.opacity = e > .8 ? (1 - e) / .2 : 1; // 다 넘어가면 화면 밖으로 사라지듯
+      };
+      const T = 650, ease = t => (t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+      let t0 = 0;
       const done = () => {
         if (me !== turning) return;
-        leaf.remove();
-        lift.remove();
-        cast.remove();
-        now.classList.add('shown');
-        now.classList.remove('in');
+        leaf.remove(); shadow.remove(); wrap.remove();
+        now.style.clipPath = now.style.zIndex = '';
         box.classList.remove('turning');
       };
-      (dir > 0 ? leaf : now).addEventListener('animationend', done, { once: true });
-      setTimeout(done, 1000);
+      const step = t => {
+        if (me !== turning) return;
+        if (!t0) t0 = t;
+        const k = Math.min(1, (t - t0) / T);
+        frame(dir > 0 ? ease(k) : 1 - ease(k));
+        if (k < 1) requestAnimationFrame(step); else done();
+      };
+      frame(dir > 0 ? 0 : 1);
+      requestAnimationFrame(step);
     };
     if (r) {
       paint();
@@ -2637,6 +2699,8 @@ const Rich = (function () {
       '<button class="btn" id="fin">다 했어요</button>';
     $('#fin').onclick = () => go('home', null, true);
   }
+
+  addEventListener('resize', () => { if (S.refit && $('#heroBox')) S.refit(); });
 
   // ---------- 시작 ----------
   $('#home').onclick = () => S.user && go('home');
