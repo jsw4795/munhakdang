@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-  <meta name="build" content="mxtc2zb3">
+  <meta name="build" content="mxtc3wrc">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>정씨문학당</title>
   <meta name="robots" content="noindex, nofollow">
@@ -32,7 +32,7 @@ window.google = { script: {
 // 깃허브는 화면을 기기에 10분(홈 화면 앱은 더 오래) 저장해 둔다. 열 때마다 새 화면이 있는지 보고, 있으면 한 번 새로 연다.
 addEventListener('load', () => {
   const mine = (document.querySelector('meta[name=build]') || {}).content;
-  if (!mine || /^https?://localhost/.test(location.href)) return;
+  if (!mine || location.hostname === 'localhost') return;
   fetch(location.pathname, { cache: 'reload' }).then(r => r.text()).then(t => {
     const m = /<meta name="build" content="([^"]+)"/.exec(t);
     if (!m || m[1] === mine || sessionStorage.getItem('jm_build') === m[1]) return;
