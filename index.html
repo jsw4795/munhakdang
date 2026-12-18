@@ -89,7 +89,7 @@ window.google = { script: {
   .hero .book { font-family: var(--serif); font-size: 33px; font-weight: 700; line-height: 1.3; margin: 22px 0 4px; text-wrap: balance; }
   .hero .author { color: #d5dccf; }
   .hero .when { margin: 26px 0 0; padding-top: 18px; border-top: 1px solid rgba(248, 244, 232, .22); }
-  .hero .memo { margin: 10px 0 0; color: #d5dccf; white-space: pre-wrap; font-size: 17px; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; } /* 긴 메모는 세 줄까지(전체는 회차 화면에서) */
+  .hero .memo { margin: 10px 0 0; color: #d5dccf; white-space: pre-wrap; font-size: 17px; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 1; overflow: hidden; } /* 메모는 한 줄만(전체는 회차 화면에서). 길면 모든 카드가 그만큼 길어진다 */
 
   .hero { cursor: pointer; }
   /* 책장: 표지를 누르면 위의 카드가 그 모임으로 바뀐다 */
@@ -1758,7 +1758,6 @@ const Rich = (function () {
     const coming = r.no === d.nextNo || (r.date && r.date > d.today);
     const left = coming && r.date ? dday(r.date, d.today) : '';
     return '<h1>' + (coming ? '다음 모임' : '지난 모임') + '</h1>' +
-      (d.nextNo == null && r.no === d.rounds[0].no ? '<p class="muted">다음 모임이 아직 정해지지 않았어요.</p>' : '') +
       '<section class="hero' + (r.cover ? ' pic' : '') + '">' + (r.cover ? bk(r) : '') + '<div class="line"><span>제' + r.no + '회</span>' + (left ? '<span class="dday">' + left + '</span>' : '') + '</div>' +
       '<p class="book">' + esc(bookOf(r)) + '</p>' + (byline(r) ? '<div class="author">' + byline(r) + '</div>' : '') +
       '<p class="when">' + (r.rec ? '<span class="by">' + esc(r.rec) + ' 추천</span>' : '') + whenWhere(r) + '</p>' + memoOf(r) + '</section>';
@@ -1784,38 +1783,43 @@ const Rich = (function () {
       (d.rounds.length > 1 ? '<div class="shelfbox"><div class="shelf" role="group" aria-label="다른 모임 보기">' +
         d.rounds.map(x => '<button type="button" data-pick="' + x.no + '" aria-label="제' + x.no + '회 ' + esc(bookOf(x)) + '">' + bk(x) + '<small>' + x.no + '회</small></button>').join('') + '</div>' +
         '<button type="button" class="slide" data-to="-1" aria-label="앞쪽 책 보기">‹</button><button type="button" class="slide" data-to="1" aria-label="뒤쪽 책 보기">›</button></div>' : '') +
-      (d.turn && d.nextNo == null ? '<p class="turn">제' + d.turn.no + '회 책 추천은 <b>' + (d.turn.name === S.user.name ? '내' : esc(d.turn.name) + '님') + ' 차례</b>예요</p>' : '') +
+      // 다음 모임 소식은 카드 위가 아니라 여기에(카드 위에 두면 모임마다 카드 자리가 오르내린다)
+      (d.nextNo == null ? '<p class="turn">다음 모임은 아직 정해지지 않았어요.' + (d.turn ? '<br>제' + d.turn.no + '회 책 추천은 <b>' + (d.turn.name === S.user.name ? '내' : esc(d.turn.name) + '님') + ' 차례</b>예요' : '') + '</p>' : '') +
       '<div id="peopleBox"></div>' : '<h1>다음 모임</h1><p class="muted">아직 등록된 모임이 없어요.</p>') +
       statsHtml(d) +
       (S.user.admin ? '<h2>모임 관리</h2><div class="tools">' + (r ? '<button class="btn sub" id="ed"></button>' : '') +
         '<button class="btn sub" id="nw">새 회차 등록</button></div>' : '');
 
-    // 모든 모임 카드를 가장 긴 카드 높이에 맞춘다(넘길 때 종이 크기가 바뀌지 않게). 남는 자리는 아래 여백으로.
-    let tall = 0, tallW = 0;
-    const tallest = () => {
+    // 모든 모임 카드를 같은 모양으로: 구분선(.when)은 모든 카드에서 같은 높이에, 카드 전체는 가장 긴 카드 높이에.
+    // 모든 회차를 화면 밖에서 한 번 그려 재어 둔다. top: 구분선이 가장 아래인 자리, low: 구분선부터 카드 끝까지 가장 긴 길이
+    let top = 0, low = 0, measuredW = 0;
+    const measure = () => {
       const box = $('#heroBox'), w = box.clientWidth;
-      if (w !== tallW) {
-        const m = document.createElement('div');
-        m.style.cssText = 'position:absolute;visibility:hidden;left:0;top:0;width:' + w + 'px';
-        m.innerHTML = d.rounds.map(x => heroHtml(x)).join('');
-        box.append(m);
-        tall = Math.max(...[...m.querySelectorAll('.hero')].map(h => h.offsetHeight));
-        m.remove();
-        tallW = w;
-      }
-      return tall;
+      if (w === measuredW) return;
+      const m = document.createElement('div');
+      m.style.cssText = 'position:absolute;visibility:hidden;left:0;top:0;width:' + w + 'px';
+      m.innerHTML = d.rounds.map(x => heroHtml(x)).join('');
+      box.append(m);
+      const all = [...m.querySelectorAll('.hero')];
+      top = Math.max(...all.map(h => h.querySelector('.when').offsetTop));
+      low = Math.max(...all.map(h => h.offsetHeight - h.querySelector('.when').offsetTop));
+      m.remove();
+      measuredW = w;
     };
     const fit = () => {
-      const h = $('#heroBox .hero');
-      const extra = tallest() - h.offsetHeight;
+      measure();
+      const h = $('#heroBox .hero'), when = h.querySelector('.when');
+      const down = top - when.offsetTop;
+      if (down > 0) when.style.marginTop = parseFloat(getComputedStyle(when).marginTop) + down + 'px';
+      const extra = top + low - h.offsetHeight;
       if (extra > 0) h.style.paddingBottom = parseFloat(getComputedStyle(h).paddingBottom) + extra + 'px';
     };
     // 글꼴이 늦게 도착하거나 화면 폭이 바뀌면 다시 잰다
     S.refit = () => {
       const h = $('#heroBox .hero');
       if (!h || h.classList.contains('leaf')) return;
-      tallW = 0;
-      h.style.paddingBottom = '';
+      measuredW = 0;
+      h.style.paddingBottom = h.querySelector('.when').style.marginTop = '';
       fit();
     };
     if (document.fonts) document.fonts.ready.then(() => S.refit && S.refit());
