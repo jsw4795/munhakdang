@@ -72,8 +72,27 @@ window.google = { script: {
   .empty { color: var(--muted); padding: 48px 0; text-align: center; margin: 0; }
 
   /* 홈: 책 표지처럼 생긴 다음 모임 */
-  .hero { position: relative; background: var(--green); color: #f8f4e8; border-radius: 6px 16px 16px 6px; padding: 28px 26px 28px 40px; box-shadow: 0 14px 30px -14px rgba(33, 59, 48, .55); }
-  .hero::before { content: ''; position: absolute; inset: 0 auto 0 0; width: 16px; background: var(--deep); border-radius: 6px 0 0 6px; }
+  /* 천으로 싼 양장본: 왼쪽 책등(띠 두 줄)과 접히는 홈, 천 결, 오른쪽·아래로 보이는 종이 묶음 */
+  .hero {
+    position: relative; color: #f8f4e8; border-radius: 4px 12px 12px 4px; padding: 28px 26px 28px 42px; margin-right: 9px;
+    background:
+      radial-gradient(120% 90% at 85% 0%, rgba(255, 255, 255, .07), transparent 60%),
+      repeating-linear-gradient(45deg, rgba(255, 255, 255, .022) 0 1px, transparent 1px 3px),
+      repeating-linear-gradient(-45deg, rgba(0, 0, 0, .03) 0 1px, transparent 1px 3px),
+      var(--green);
+    box-shadow:
+      inset 0 0 0 1px rgba(0, 0, 0, .18), inset 0 1px 0 rgba(255, 255, 255, .1),
+      1px 1px 0 #2a4538, 2px 2px 0 #fbf8ef, 3px 3px 0 #ddd6c2, 4px 4px 0 #f7f3e8, 5px 5px 0 #d6ceb8,
+      6px 6px 0 #f5f0e3, 7px 7px 0 #d2c9b1, 8px 8px 0 #efe9da, 9px 9px 0 #c9bfa5,
+      16px 20px 28px -12px rgba(33, 59, 48, .6);
+  }
+  .hero::before {
+    content: ''; position: absolute; inset: 0 auto 0 0; width: 17px; border-radius: 4px 0 0 4px;
+    background:
+      linear-gradient(180deg, transparent 9%, rgba(0, 0, 0, .3) 9% 10.5%, rgba(255, 255, 255, .1) 10.5% 12%, transparent 12% 88%, rgba(0, 0, 0, .3) 88% 89.5%, rgba(255, 255, 255, .1) 89.5% 91%, transparent 91%),
+      linear-gradient(90deg, #182c23, #2b4a3c 55%, #1b3128);
+  }
+  .hero::after { content: ''; position: absolute; inset: 0 auto 0 17px; width: 7px; background: linear-gradient(90deg, rgba(0, 0, 0, .32), rgba(255, 255, 255, .08) 55%, transparent); pointer-events: none; }
   .hero .line { display: flex; justify-content: space-between; align-items: center; gap: 10px; height: 29px; color: #d5dccf; }
   .dday { font-family: var(--serif); font-size: 25px; font-weight: 700; color: var(--gold); white-space: nowrap; line-height: 1; } /* D-day가 있어도 카드 높이가 지난 모임과 같게 */
   .hero .book { font-family: var(--serif); font-size: 33px; font-weight: 700; line-height: 1.3; margin: 22px 0 4px; text-wrap: balance; }
@@ -405,23 +424,19 @@ window.google = { script: {
   @keyframes brush { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
   .wordmark .seal { transform-box: fill-box; transform-origin: center; animation: stamp .5s .85s cubic-bezier(.3, 1.4, .5, 1) both; }
   @keyframes stamp { 0% { opacity: 0; transform: scale(1.7); } 60% { opacity: 1; transform: scale(.9); } 100% { transform: scale(1); } }
-  /* 화면이 바뀌면 글줄이 위에서부터 차례로 종이에 스민다 */
-  @keyframes ink { from { opacity: 0; transform: translateY(10px); } }
-  #view > * { animation: ink .45s cubic-bezier(.2, .7, .3, 1) both; }
-  #view > :nth-child(2) { animation-delay: .04s; } #view > :nth-child(3) { animation-delay: .08s; }
-  #view > :nth-child(4) { animation-delay: .12s; } #view > :nth-child(5) { animation-delay: .16s; } #view > :nth-child(n+6) { animation-delay: .2s; }
-  .list li, .grid > button { animation: ink .45s cubic-bezier(.2, .7, .3, 1) both; }
-  .list li:nth-child(2), .grid > :nth-child(2) { animation-delay: .04s; } .list li:nth-child(3), .grid > :nth-child(3) { animation-delay: .08s; }
-  .list li:nth-child(4), .grid > :nth-child(4) { animation-delay: .12s; } .list li:nth-child(5), .grid > :nth-child(5) { animation-delay: .16s; }
-  .list li:nth-child(6), .grid > :nth-child(6) { animation-delay: .2s; } .list li:nth-child(n+7), .grid > :nth-child(n+7) { animation-delay: .24s; }
-  /* 홈의 모임 카드는 책 표지를 펼치듯(왼쪽 책등을 축으로) */
-  .hero { transform-origin: left center; animation: cover .6s cubic-bezier(.2, .7, .3, 1) both; }
+  /* 화면이 바뀌면 먹이 스미듯 조용히 나타난다. 자리는 움직이지 않는다(움찔거리지 않게) */
+  @keyframes ink { from { opacity: 0; } }
+  #view > * { animation: ink .3s ease-out both; }
+  #view > :nth-child(2) { animation-delay: .03s; } #view > :nth-child(3) { animation-delay: .06s; } #view > :nth-child(n+4) { animation-delay: .09s; }
+  .list li, .grid > button { animation: ink .3s ease-out both; }
+  .list li:nth-child(2), .grid > :nth-child(2) { animation-delay: .03s; } .list li:nth-child(3), .grid > :nth-child(3) { animation-delay: .06s; }
+  .list li:nth-child(n+4), .grid > :nth-child(n+4) { animation-delay: .09s; }
+  /* 홈의 모임 카드는 앱을 처음 열 때 한 번만 책 표지를 펼치듯(왼쪽 책등을 축으로) */
+  .hero { transform-origin: left center; }
+  .hero.opening { animation: cover .6s cubic-bezier(.2, .7, .3, 1) both; }
   @keyframes cover { from { opacity: 0; transform: perspective(1000px) rotateY(-16deg); } }
   /* 독후감을 넘겨 볼 때 한 장 넘기듯 */
-  .essay:not(.off) { animation: ink .45s cubic-bezier(.2, .7, .3, 1) both; }
-  /* 독후감을 낸 사람에게는 도장이 찍힌다 */
-  .people .in .face { animation: stamp .45s cubic-bezier(.3, 1.4, .5, 1) both; }
-  .people button:nth-child(2) .face { animation-delay: .08s; } .people button:nth-child(3) .face { animation-delay: .16s; } .people button:nth-child(4) .face { animation-delay: .24s; }
+  .essay:not(.off) { animation: ink .3s ease-out both; }
   /* 책장의 책은 고르면 살짝 꺼낸다 */
   .shelf .bk { transition: transform .25s cubic-bezier(.2, .7, .3, 1), box-shadow .25s; }
   .shelf [aria-pressed=true] .bk { transform: translateY(-6px); box-shadow: 0 10px 16px -8px rgba(33, 59, 48, .5); }
@@ -429,7 +444,16 @@ window.google = { script: {
   .btn { transition: transform .12s; }
   .btn:active:not(:disabled) { transform: scale(.98); }
   /* 새 자료로 바꿔 그릴 때와 쓰는 중에는 움직이지 않는다 */
-  #view.still > *, #view.still .hero, #view.still li, #view.still .essay, #view.still .face { animation: none; }
+  #view.still > *, #view.still .hero, #view.still li, #view.still .essay { animation: none; }
+  /* 책장에서 다른 모임을 고르면 표지가 책등을 축으로 넘어간다 */
+  #heroBox { position: relative; }
+  #heroBox.turning .hero:not(.in):not(.out) { animation: none; }
+  .hero.shown { animation: none; } /* 넘긴 뒤에는 다시 펼치지 않는다 */
+  .hero.leaf { position: absolute; z-index: 2; pointer-events: none; backface-visibility: hidden; }
+  .hero.out { animation: turnOut .62s cubic-bezier(.45, .05, .55, .95) both; }
+  .hero.in { z-index: 3; animation: turnIn .62s cubic-bezier(.45, .05, .55, .95) both; }
+  @keyframes turnOut { to { transform: perspective(1600px) rotateY(-100deg); filter: brightness(.75); } }
+  @keyframes turnIn { from { transform: perspective(1600px) rotateY(-100deg); filter: brightness(.75); } }
   @media (prefers-reduced-motion: reduce) { *:not(.finding i) { transition: none !important; animation: none !important; } }
   @page { size: A4; margin: 24mm 22mm; }
   @media print {
@@ -1783,8 +1807,33 @@ const Rich = (function () {
         };
       });
     };
+    // 책장에서 다른 모임을 고르면 표지를 넘긴다. dir 1: 더 지난 책(오른쪽)으로, 지금 표지가 왼쪽으로 넘어가며 다음 책이 드러남
+    // dir -1: 더 최근 책(왼쪽)으로, 새 표지가 왼쪽에서 넘어와 덮음. 움직임을 줄인 기기에서는 바로 바꾼다.
+    let turning = 0;
+    const turn = dir => {
+      const box = $('#heroBox'), old = box.querySelector('.hero:not(.leaf)');
+      if (!old || matchMedia('(prefers-reduced-motion: reduce)').matches) return paint();
+      const leaf = old.cloneNode(true), me = ++turning;
+      box.classList.add('turning');
+      paint();
+      const now = box.querySelector('.hero');
+      leaf.classList.add('leaf', dir > 0 ? 'out' : 'under');
+      leaf.style.cssText = 'top:' + now.offsetTop + 'px;left:' + now.offsetLeft + 'px;width:' + now.offsetWidth + 'px;height:' + now.offsetHeight + 'px;overflow:hidden;' + (dir > 0 ? '' : 'z-index:1'); // 넘어가는 표지는 새 표지 크기로(아래 책장을 덮지 않게)
+      if (dir < 0) now.classList.add('in');
+      box.append(leaf);
+      const done = () => {
+        if (me !== turning) return;
+        leaf.remove();
+        now.classList.add('shown');
+        now.classList.remove('in');
+        box.classList.remove('turning');
+      };
+      (dir > 0 ? leaf : now).addEventListener('animationend', done, { once: true });
+      setTimeout(done, 1000);
+    };
     if (r) {
       paint();
+      if (!S.opened) { S.opened = true; $('.hero').classList.add('opening'); } // 책 펼치기는 앱을 열 때 한 번만
       const shelf = $('.shelf');
       if (shelf) {
         const now = shelf.querySelector('[aria-pressed=true]');
@@ -1802,11 +1851,13 @@ const Rich = (function () {
       view.querySelectorAll('[data-pick]').forEach(b => {
         b.onclick = () => {
           const top = shelf.getBoundingClientRect().top;
+          const dir = Number(b.dataset.pick) < r.no ? 1 : -1;
+          if (Number(b.dataset.pick) === r.no) return;
           home.no = Number(b.dataset.pick);
           r = roundOf(home.no);
           // 다른 화면에 갔다가 뒤로 와도 고른 모임이 그대로 보이게
           google.script.history.replace({ v: 'home', a: { no: home.no } }, {}, '');
-          paint();
+          turn(dir);
           // 카드 높이가 달라져도 누르던 책장은 손가락 밑에 그대로 있게
           window.scrollBy(0, shelf.getBoundingClientRect().top - top);
         };
