@@ -433,7 +433,7 @@ window.google = { script: {
   .list li:nth-child(n+4), .grid > :nth-child(n+4) { animation-delay: .09s; }
   /* 홈의 모임 카드는 앱을 처음 열 때 한 번만 책 표지를 펼치듯(왼쪽 책등을 축으로) */
   .hero { transform-origin: left center; }
-  .hero.opening { animation: cover .6s cubic-bezier(.2, .7, .3, 1) both; }
+  .hero.unfold { animation: cover .6s cubic-bezier(.2, .7, .3, 1) both; }
   @keyframes cover { from { opacity: 0; transform: perspective(1000px) rotateY(-16deg); } }
   /* 독후감을 넘겨 볼 때 한 장 넘기듯 */
   .essay:not(.off) { animation: ink .3s ease-out both; }
@@ -1833,7 +1833,7 @@ const Rich = (function () {
     };
     if (r) {
       paint();
-      if (!S.opened) { S.opened = true; $('.hero').classList.add('opening'); } // 책 펼치기는 앱을 열 때 한 번만
+      if (!S.opened) { S.opened = true; $('.hero').classList.add('unfold'); } // 책 펼치기는 앱을 열 때 한 번만
       const shelf = $('.shelf');
       if (shelf) {
         const now = shelf.querySelector('[aria-pressed=true]');
