@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-  <meta name="build" content="mxtc6p8f">
+  <meta name="build" content="mxtcep8l">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>정씨문학당</title>
   <meta name="robots" content="noindex, nofollow">
@@ -100,6 +100,10 @@ addEventListener('load', () => {
   .dday { font-family: var(--serif); font-size: 25px; font-weight: 700; color: var(--gold); white-space: nowrap; line-height: 1; } /* D-day가 있어도 카드 높이가 지난 모임과 같게 */
   .hero .book { font-family: var(--serif); font-size: 33px; font-weight: 700; line-height: 1.3; margin: 22px 0 4px; text-wrap: balance; }
   .hero .author { color: #d5dccf; }
+  .hero .author .who, .hero .author .sub { display: block; }
+  .hero .author .sub { margin-top: 2px; font-size: 15px; color: #aebcaf; }
+  .hero .author i { font-style: normal; }
+  .nw { white-space: nowrap; }
   .hero .when { margin: 26px 0 0; padding-top: 18px; border-top: 1px solid rgba(248, 244, 232, .22); }
   .hero .memo { margin: 10px 0 0; color: #d5dccf; white-space: pre-wrap; font-size: 17px; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 1; overflow: hidden; } /* 메모는 한 줄만(전체는 회차 화면에서). 길면 모든 카드가 그만큼 길어진다 */
 
@@ -1729,12 +1733,19 @@ const Rich = (function () {
     const rest = all.length - 1 + Number(m[2] || 0);
     return rest > 1 ? all[0] + ' 외 ' + rest + '명' : v;
   };
-  const byline = r => [few(r.author), r.translator && few(r.translator) + ' 옮김', r.pub].filter(Boolean).map(esc).join(' · ');
+  // 홈 카드의 책 정보: 첫 줄은 저자, 둘째 줄은 옮긴이·출판사(작게). 한 항목은 중간에 줄이 바뀌지 않는다.
+  // 출판사 뒤 '(공식완역본)' 같은 판 이름은 카드에서는 뺀다(회차 화면에는 그대로)
+  const byline = r => {
+    const unit = t => '<span class="nw">' + esc(t) + '</span>';
+    const pub = (r.pub || '').replace(/\s*[(\[][^)\]]*[)\]]/g, '').trim() || r.pub;
+    const second = [r.translator && few(r.translator) + ' 옮김', pub].filter(Boolean).map(unit).join('<i> · </i>');
+    return (r.author ? '<span class="who">' + unit(few(r.author)) + '</span>' : '') + (second ? '<span class="sub">' + second + '</span>' : '');
+  };
   const whenWhere = r => esc(fmtDate(r.date)) + (r.time ? ' ' + esc(r.time) : '') + '<br>' + esc(r.place || '장소 미정');
   const memoOf = r => {
     const names = (r.people || '').split(',').map(n => n.trim()).filter(Boolean);
-    return (names.length ? '<p class="came"><span>참석</span>' + names.map(n => '<b>' + esc(n) + '</b>').join(' · ') + '</p>' : '') +
-      (r.memo ? '<p class="memo">' + esc(r.memo) + '</p>' : '');
+    // 메모는 카드에 넣지 않는다(회차 화면에 있다). 한 회차만 메모가 있어도 모든 카드가 그만큼 길어진다
+    return names.length ? '<p class="came"><span>참석</span>' + names.map(n => '<b>' + esc(n) + '</b>').join(' · ') + '</p>' : '';
   };
 
   /** arg.no: 책장에서 고른 모임. 없으면 다음 모임(없으면 가장 최근 모임) */
