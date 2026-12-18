@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-  <meta name="build" content="mxtc3wrc">
+  <meta name="build" content="mxtc6p8f">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>정씨문학당</title>
   <meta name="robots" content="noindex, nofollow">
@@ -1864,7 +1864,8 @@ const Rich = (function () {
       const W = now.offsetWidth, H = now.offsetHeight, X0 = now.offsetLeft, Y0 = now.offsetTop;
       const at = 'left:' + X0 + 'px;top:' + Y0 + 'px;width:' + W + 'px;height:' + H + 'px;';
       leaf.classList.add('leaf');
-      leaf.style.cssText = at + 'overflow:hidden;z-index:' + (dir > 0 ? 2 : 0);
+      // box-sizing: 높이에 안쪽 여백까지 넣어 원래 장과 똑같은 크기로(안 그러면 글줄이 아래로 밀려 보인다)
+      leaf.style.cssText += at + 'box-sizing:border-box;overflow:hidden;z-index:' + (dir > 0 ? 2 : 0);
       box.append(leaf);
       const top = dir > 0 ? leaf : now; // 넘어가는 장
       if (dir < 0) now.style.zIndex = 2;
@@ -1917,6 +1918,7 @@ const Rich = (function () {
       };
       frame(dir > 0 ? 0 : 1);
       requestAnimationFrame(step);
+      setTimeout(done, T + 500); // 화면이 가려져 그리기가 멈춰도 넘긴 상태로 끝낸다
     };
     if (r) {
       paint();
