@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
+  <meta name="build" content="mxtc22l1">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>정씨문학당</title>
   <meta name="robots" content="noindex, nofollow">
@@ -28,6 +29,17 @@ window.google = { script: {
   },
   url: { getLocation: f => f({ hash: location.hash.slice(1), parameter: {} }) },
 } };
+// 깃허브는 화면을 기기에 10분(홈 화면 앱은 더 오래) 저장해 둔다. 열 때마다 새 화면이 있는지 보고, 있으면 한 번 새로 연다.
+addEventListener('load', () => {
+  const mine = (document.querySelector('meta[name=build]') || {}).content;
+  if (!mine || /^https?://localhost/.test(location.href)) return;
+  fetch(location.pathname, { cache: 'reload' }).then(r => r.text()).then(t => {
+    const m = /<meta name="build" content="([^"]+)"/.exec(t);
+    if (!m || m[1] === mine || sessionStorage.getItem('jm_build') === m[1]) return;
+    sessionStorage.setItem('jm_build', m[1]); // 혹시 저장본이 계속 남아도 한 번만
+    location.reload();
+  }).catch(() => { /* 인터넷이 없으면 지금 화면으로 */ });
+});
 </script>
   
   <meta charset="utf-8">
