@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-  <meta name="build" content="mxu7gcm4">
+  <meta name="build" content="mxu7orfo">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>정씨문학당</title>
   <meta name="robots" content="noindex, nofollow">
@@ -1496,7 +1496,7 @@ const Rich = (function () {
   // 서버는 클라우드플레어(worker/, 빠르다). ''로 비우면 예전처럼 구글 서버(Code.js)로 간다(README '구글로 되돌리기').
   // 클라우드플레어에 바로 닿지 않으면 구글 서버로 보낸다: 옮긴 뒤의 구글은 받은 요청을 클라우드플레어에 대신 전하고,
   // 거기도 안 되면 읽기만 시트 사본으로 답한다. 저장은 요청이 아예 나가지 못했을 때만 구글로 다시 보낸다(두 번 저장되지 않게).
-  const API = ''; // 옮기는 날 'https://munhakdang.jsw4795.workers.dev'로
+  const API = 'https://munhakdang.jsw4795.workers.dev';
   const READS = /^(start|login|overview|all|round|covers|search|exportAll)$/;
   let direct = true; // 이 화면에서 클라우드플레어에 바로 닿는지(막히면 이번에는 계속 구글을 거친다)
   function viaGoogle(action, token, payload) {
