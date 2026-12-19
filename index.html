@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-  <meta name="build" content="mxtd0s6w">
+  <meta name="build" content="mxtxvnnc">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>정씨문학당</title>
   <meta name="robots" content="noindex, nofollow">
@@ -1882,11 +1882,11 @@ const Rich = (function () {
       if (dir < 0) { now.style.zIndex = 2; now.style.willChange = 'transform'; }
       const layer = cls => { const d = document.createElement('div'); d.className = cls; d.style.cssText = at; box.append(d); return d; };
       const shadow = layer('pg-shadow'), wrap = layer('pg-flapwrap'), flap = document.createElement('div');
-      // 뒷면은 왼쪽·위로만 넘어간다. 그쪽만 열어 두고 카드 오른쪽·아래에서 자른다(삐져나와 화면을 넓히지 않게)
+      // 뒷면은 위로만 살짝 들린다. 카드 왼쪽 끝(책등)에서 잘라, 다 넘어간 장이 카드 밖 왼쪽에 초록으로 걸려 보이지 않게
       const UP = Math.round(H * .3);
-      wrap.style.cssText = 'left:' + (X0 - W) + 'px;top:' + (Y0 - UP) + 'px;width:' + 2 * W + 'px;height:' + (H + UP) + 'px;overflow:hidden';
+      wrap.style.cssText = 'left:' + X0 + 'px;top:' + (Y0 - UP) + 'px;width:' + W + 'px;height:' + (H + UP) + 'px;overflow:hidden';
       flap.className = 'pg-flap';
-      flap.style.cssText = 'left:' + W + 'px;top:' + UP + 'px;width:' + W + 'px;height:' + H + 'px';
+      flap.style.cssText = 'left:0;top:' + UP + 'px;width:' + W + 'px;height:' + H + 'px';
       wrap.append(flap);
       const band = (parent, cls) => { const b = document.createElement('i'); b.className = 'pg-band ' + cls; parent.append(b); return b; };
       const dark = band(shadow, 'dark'), fold = band(flap, 'fold');
