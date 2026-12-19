@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-  <meta name="build" content="mxu91khe">
+  <meta name="build" content="mxu9dgck">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>정씨문학당</title>
   <meta name="robots" content="noindex, nofollow">
@@ -148,10 +148,15 @@ addEventListener('load', () => {
   .nums span { font-size: 15px; color: var(--muted); }
   /* 그때 나는 이렇게 썼어요: 원고지에 적힌 한 문장처럼 */
   .memory { position: relative; margin-top: 34px; }
-  #memory { display: block; width: 100%; text-align: left; background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 20px 52px 22px 22px; }
-  #memory .from { display: block; font-size: 15px; color: var(--muted); margin-bottom: 10px; }
+  #memory { display: block; width: 100%; text-align: left; background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 20px 22px 22px; }
+  #memory .from { display: block; font-size: 15px; color: var(--muted); margin-bottom: 12px; padding-right: 34px; } /* 오른쪽 위 ↻ 자리 */
   #memory .q { display: block; font-family: var(--serif); font-size: 19px; line-height: 1.7; color: var(--ink); }
   #memory .q::before { content: '“'; color: var(--green); margin-right: 2px; } #memory .q::after { content: '”'; color: var(--green); margin-left: 2px; }
+  #memory { display: grid; grid-template-columns: 72px 1fr; column-gap: 16px; align-items: center; }
+  #memory .from { grid-column: 1 / -1; }
+  #memory .bk { width: 72px; box-shadow: 0 4px 10px -5px rgba(33, 50, 42, .45); } /* 높이 108px = 문장 네 줄 */
+  #memory .q { font-size: 17px; line-height: 1.6; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 4; overflow: hidden; }
+  ::highlight(found) { background-color: rgba(230, 211, 163, .75); }
   #another { position: absolute; top: 10px; right: 8px; width: 40px; height: 40px; border-radius: 50%; color: var(--muted); font-size: 20px; }
   .us .first { text-align: center; font-size: 15px; margin: 6px 0 0; }
   .us .thick { margin: 0; padding: 15px 0; border-top: 1px solid var(--line); text-align: center; font-size: 16px; }
@@ -1631,6 +1636,7 @@ const Rich = (function () {
   }
 
   function render(state) {
+    if (window.CSS && CSS.highlights) CSS.highlights.delete('found'); // '그때 나는 이렇게 썼어요'로 찾아 칠한 문장
     if (!S.user) return showLogin();
     if (S.user.mustChange) return showFirstPin();
     const name = VIEWS[state && state.v] ? state.v : 'home';
@@ -1813,7 +1819,7 @@ const Rich = (function () {
   }
 
   /**
-   * 그때 나는 이렇게 썼어요: 지난 모임의 내 독후감(기기에 받아 둔 것)에서 한 문장을 골라 보여 준다.
+   * 그때 나는 이렇게 썼어요: 지난 모임의 내 독후감(기기에 받아 둔 것)에서 한 문장을 골라 보여 준다. 화면에는 표지 높이(네 줄)까지만 보이고 넘치면 …로 줄인다(누르면 글에서 전체를 찾아 칠해 준다).
    * 홈에 들어올 때마다 새로 고르고(showHome), 최신 자료로 다시 그려도 같은 문장이다. ↻를 누르면 다른 문장.
    */
   function pickLine(d, skip) {
@@ -1834,8 +1840,9 @@ const Rich = (function () {
     if (!S.line || S.line.who !== S.user.name || !roundOf(S.line.no)) S.line = Object.assign({ who: S.user.name }, pickLine(d, S.seenLine));
     const q = S.line;
     if (!q.text) return '';
-    return '<section class="memory"><button type="button" id="memory"><span class="from">제' + q.no + '회 『' + esc(bookOf(roundOf(q.no))) + '』에 이렇게 썼어요</span>' +
-      '<span class="q">' + esc(q.text) + '</span></button><button type="button" id="another" aria-label="다른 문장 보기">↻</button></section>';
+    const r = roundOf(q.no);
+    return '<section class="memory"><button type="button" id="memory"><span class="from">제' + q.no + '회 『' + esc(bookOf(r)) + '』에 이렇게 썼어요</span>' +
+      bk(r) + '<span class="q">' + esc(q.text) + '</span></button><button type="button" id="another" aria-label="다른 문장 보기">↻</button></section>';
   }
 
   /** 우리 문학당: 넷이 함께 쌓은 기록. 사람마다 나누지 않는다. */
@@ -2066,7 +2073,7 @@ const Rich = (function () {
     };
     const bindLine = () => {
       if (!$('#memory')) return;
-      $('#memory').onclick = () => go('round', { no: S.line.no, member: S.user.name });
+      $('#memory').onclick = () => go('round', { no: S.line.no, member: S.user.name, find: S.line.text });
       $('#another').onclick = () => {
         const next = pickLine(d, S.line);
         if (!next) return;
@@ -2381,8 +2388,9 @@ const Rich = (function () {
       view.querySelectorAll('[data-who]').forEach(b => { b.onclick = () => pick(b.dataset.who); });
       if (order.length) {
         const asked = order.some(x => x.member === arg.member);
-        show(asked ? arg.member : order[0].member, asked);
+        show(asked ? arg.member : order[0].member, asked && !arg.find);
       }
+      if (arg && arg.find) { findIn($('.essay:not(.off) .text'), arg.find); delete arg.find; } // 홈의 '그때 나는 이렇게 썼어요'에서 왔을 때
       if ($('#wr')) $('#wr').onclick = () => go('write', { no: r.no });
       if ($('#ed')) $('#ed').onclick = () => go('editRound', { no: r.no });
       view.querySelectorAll('[data-edit]').forEach(b => { b.onclick = () => go('write', { no: r.no, id: b.dataset.edit, member: d.reviews.find(v => v.id === b.dataset.edit).member }); });
@@ -2400,6 +2408,28 @@ const Rich = (function () {
       });
     }, 'round', 'round_' + (arg && arg.no));
   }
+  /** 글 속에서 문장을 찾아 화면 가운데로 옮기고 칠해 둔다. 줄바꿈·띄어쓰기·꾸밈이 달라도 글자만 맞으면 찾는다. */
+  function findIn(box, text) {
+    if (!box) return;
+    const want = text.replace(/\s+/g, '');
+    const at = [];
+    const walk = document.createTreeWalker(box, NodeFilter.SHOW_TEXT);
+    for (let n = walk.nextNode(); n; n = walk.nextNode()) {
+      for (let i = 0; i < n.data.length; i++) if (!/\s/.test(n.data[i])) at.push([n, i]);
+    }
+    const start = at.map(x => x[0].data[x[1]]).join('').indexOf(want);
+    if (start < 0) return;
+    const range = document.createRange();
+    range.setStart(at[start][0], at[start][1]);
+    const end = at[start + want.length - 1];
+    range.setEnd(end[0], end[1] + 1);
+    const rect = range.getBoundingClientRect();
+    window.scrollTo({ top: window.scrollY + rect.top - innerHeight * 0.35 });
+    if (window.Highlight && CSS.highlights) {
+      CSS.highlights.set('found', new Highlight(range)); // 이 글을 보는 동안 남겨 두고, 다른 화면으로 가면 지운다(render)
+    }
+  }
+
   function essay(x) {
     const can = S.user.admin || x.member === S.user.name;
     return '<article class="essay" data-member="' + esc(x.member) + '"><div class="line"><h3>' + esc(x.member) + '</h3>' +
