@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-  <meta name="build" content="mxu82yor">
+  <meta name="build" content="mxu8rv17">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>정씨문학당</title>
   <meta name="robots" content="noindex, nofollow">
@@ -146,6 +146,16 @@ addEventListener('load', () => {
   .nums b { display: block; font-family: var(--serif); font-size: 25px; line-height: 1.3; }
   .nums i { font-style: normal; font-size: 17px; font-weight: 400; margin-left: 2px; }
   .nums span { font-size: 15px; color: var(--muted); }
+  /* 그때 나는 이렇게 썼어요: 원고지에 적힌 한 문장처럼 */
+  .memory { position: relative; margin-top: 34px; }
+  #memory { display: block; width: 100%; text-align: left; background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 20px 52px 22px 22px; }
+  #memory .from { display: block; font-size: 15px; color: var(--muted); margin-bottom: 10px; }
+  #memory .q { display: block; font-family: var(--serif); font-size: 19px; line-height: 1.7; color: var(--ink); }
+  #memory .q::before { content: '“'; color: var(--green); margin-right: 2px; } #memory .q::after { content: '”'; color: var(--green); margin-left: 2px; }
+  #another { position: absolute; top: 10px; right: 8px; width: 40px; height: 40px; border-radius: 50%; color: var(--muted); font-size: 20px; }
+  .us .first { text-align: center; font-size: 15px; margin: 6px 0 0; }
+  .us .thick { margin: 0; padding: 15px 0; border-top: 1px solid var(--line); text-align: center; font-size: 16px; }
+  .us .thick b { font-family: var(--serif); color: var(--green); }
   #longest { width: 100%; padding: 15px 0; border-top: 1px solid var(--line); display: flex; justify-content: space-between; align-items: baseline; gap: 16px; text-align: left; }
   #longest span { font-size: 16px; white-space: nowrap; }
   #longest strong { font-family: var(--serif); font-size: 18px; text-align: right; }
@@ -1781,19 +1791,64 @@ const Rich = (function () {
     refresh();
   }
 
-  /** 내 기록과 모임 기록. 회원끼리 비교하는 숫자는 일부러 넣지 않았다. */
+  /** 내 기록. 회원끼리 비교하는 숫자는 일부러 넣지 않았다(모임 전체 숫자는 usHtml). */
   function statsHtml(d) {
     const mine = d.reviews.filter(x => x.member === S.user.name && roundOf(x.no));
-    const read = d.rounds.filter(r => r.book && r.date && r.date <= d.today);
     const year = d.today.slice(0, 4);
     const thisYear = mine.filter(x => roundOf(x.no).date.slice(0, 4) === year).length;
     const pages = Math.ceil(mine.reduce((a, x) => a + x.len, 0) / 200);
     const longest = mine.slice().sort((a, b) => b.len - a.len)[0];
     const num = (n, unit, label) => '<div><b>' + n.toLocaleString() + '<i>' + unit + '</i></b><span>' + label + '</span></div>';
+    const minutes = Math.ceil(mine.reduce((a, x) => a + x.len, 0) / 500); // 소리 내지 않고 읽으면 1분에 500자쯤
+    const readTime = minutes >= 100
+      ? num(Math.round(minutes / 6) / 10, '시간', '다 읽는 데') : num(minutes, '분', '다 읽는 데');
     return '<h2>나의 기록</h2><section class="stats">' +
       (mine.length ? '<p class="total">지금까지 독후감 <b>' + mine.length + '</b>편을 썼어요</p>' : '<p class="total">아직 쓴 독후감이 없어요.<br>첫 글을 남겨 보세요.</p>') +
-      '<div class="nums">' + num(thisYear, '편', '올해 쓴 글') + num(pages, '장', '원고지로') + num(read.length, '권', '함께 읽은 책') + '</div>' +
+      '<div class="nums">' + num(thisYear, '편', '올해 쓴 글') + num(pages, '장', '원고지로') + readTime + '</div>' +
       (longest ? '<button type="button" id="longest"><span class="muted">가장 길게 쓴 글</span><strong>' + esc(bookOf(roundOf(longest.no))) + '</strong></button>' : '') +
+      '</section>';
+  }
+
+  /**
+   * 그때 나는 이렇게 썼어요: 지난 모임의 내 독후감(기기에 받아 둔 것)에서 한 문장을 골라 보여 준다.
+   * 앱을 열 때마다 새로 고르고, 그동안 다시 그려도 같은 문장이다. ↻를 누르면 다른 문장.
+   */
+  function pickLine(d, skip) {
+    const pool = [];
+    d.rounds.filter(r => r.date && r.date < d.today).forEach(r => {
+      const x = readJson('round_' + r.no);
+      const mine = x && x.reviews && x.reviews.find(v => v.member === S.user.name);
+      if (!mine) return;
+      mine.body.replace(/\s+/g, ' ').split(/(?<=[.!?…])\s+/).map(t => t.trim())
+        .filter(t => t.length >= 25 && t.length <= 120).forEach(t => pool.push({ no: r.no, text: t }));
+    });
+    const left = pool.filter(p => !skip || p.text !== skip.text);
+    return left.length ? left[Math.floor(Math.random() * left.length)] : null;
+  }
+  function lineHtml(d) {
+    if (!S.line || S.line.who !== S.user.name || !roundOf(S.line.no)) S.line = Object.assign({ who: S.user.name }, pickLine(d));
+    const q = S.line;
+    if (!q.text) return '';
+    return '<section class="memory"><button type="button" id="memory"><span class="from">제' + q.no + '회 『' + esc(bookOf(roundOf(q.no))) + '』에 이렇게 썼어요</span>' +
+      '<span class="q">' + esc(q.text) + '</span></button><button type="button" id="another" aria-label="다른 문장 보기">↻</button></section>';
+  }
+
+  /** 우리 문학당: 넷이 함께 쌓은 기록. 사람마다 나누지 않는다. */
+  function usHtml(d) {
+    const met = d.rounds.filter(r => r.date && r.date <= d.today);
+    if (!met.length) return '';
+    const first = met.map(r => r.date).sort()[0];
+    const [y0, m0, d0] = first.split('-').map(Number), [y1, m1, d1] = d.today.split('-').map(Number);
+    const months = (y1 - y0) * 12 + (m1 - m0) - (d1 < d0 ? 1 : 0);
+    const since = months >= 12 ? Math.floor(months / 12) + '</b>년' + (months % 12 ? ' <b>' + (months % 12) + '</b>개월' : '') : months ? months + '</b>개월' : '1</b>개월';
+    const chars = d.reviews.reduce((a, x) => a + x.len, 0);
+    const pages = Math.ceil(chars / 600); // 보통 단행본 한 쪽에 600자쯤
+    const num = (n, unit, label) => '<div><b>' + n.toLocaleString() + '<i>' + unit + '</i></b><span>' + label + '</span></div>';
+    return '<h2>우리 문학당</h2><section class="stats us">' +
+      '<p class="total">함께한 지 <b>' + since + '</p>' +
+      '<p class="first muted">' + Number(y0) + '년 ' + m0 + '월 ' + d0 + '일 첫 모임부터</p>' +
+      '<div class="nums">' + num(met.filter(r => r.book).length, '권', '함께 읽은 책') + num(d.reviews.length, '편', '함께 쓴 글') + num(pages, '쪽', '책으로 엮으면') + '</div>' +
+      (pages >= 100 ? '<p class="thick">우리 글을 묶으면 <b>' + (pages >= 250 ? '단행본 ' + (Math.round(pages / 250 * 10) / 10) + '권' : '얇은 책 한 권') + '</b> 두께예요</p>' : '') +
       '</section>';
   }
 
@@ -1833,7 +1888,7 @@ const Rich = (function () {
       // 다음 모임 소식은 카드 위가 아니라 여기에(카드 위에 두면 모임마다 카드 자리가 오르내린다)
       (d.nextNo == null ? '<p class="turn">다음 모임은 아직 정해지지 않았어요.' + (d.turn ? '<br>제' + d.turn.no + '회 책 추천은 <b>' + (d.turn.name === S.user.name ? '내' : esc(d.turn.name) + '님') + ' 차례</b>예요' : '') + '</p>' : '') +
       '<div id="peopleBox"></div>' : '<h1>다음 모임</h1><p class="muted">아직 등록된 모임이 없어요.</p>') +
-      statsHtml(d) +
+      lineHtml(d) + statsHtml(d) + usHtml(d) +
       (S.user.admin ? '<h2>모임 관리</h2><div class="tools">' + (r ? '<button class="btn sub" id="ed"></button>' : '') +
         '<button class="btn sub" id="nw">새 회차 등록</button></div>' : '');
 
@@ -2004,6 +2059,18 @@ const Rich = (function () {
       const x = d.reviews.filter(v => v.member === S.user.name && roundOf(v.no)).sort((a, b) => b.len - a.len)[0];
       go('round', { no: x.no, member: x.member });
     };
+    const bindLine = () => {
+      if (!$('#memory')) return;
+      $('#memory').onclick = () => go('round', { no: S.line.no, member: S.user.name });
+      $('#another').onclick = () => {
+        const next = pickLine(d, S.line);
+        if (!next) return;
+        S.line = Object.assign({ who: S.user.name }, next);
+        $('.memory').outerHTML = lineHtml(d);
+        bindLine();
+      };
+    };
+    bindLine();
     if ($('#ed')) $('#ed').onclick = () => go('editRound', { no: r.no });
     if ($('#nw')) $('#nw').onclick = () => go('editRound');
   }
