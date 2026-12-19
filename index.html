@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-  <meta name="build" content="mxtxvnnc">
+  <meta name="build" content="mxtybrf1">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>정씨문학당</title>
   <meta name="robots" content="noindex, nofollow">
@@ -457,7 +457,7 @@ addEventListener('load', () => {
   .hero.shown { animation: none; } /* 넘긴 뒤에는 다시 펼치지 않는다 */
   /* 종이 넘기기(App.html turn): 오른쪽 아래 귀퉁이가 들려 왼쪽으로 넘어간다. 접힌 뒷면(flap)과 그 그늘, 드러난 밑장의 그림자 */
   /* 휴대폰에서도 부드럽게: 움직이는 것은 각자 따로 그리고(will-change), 매번 다시 그려야 하는 무늬·필터는 쓰지 않는다 */
-  .hero.leaf { position: absolute; pointer-events: none; will-change: transform; }
+  .hero.leaf { position: absolute; pointer-events: none; } /* 따로 그리기(will-change)를 켜고 끄면 글자 그리는 방식이 바뀌어 움찔하므로 두 장은 그냥 둔다 */
   .pg-shadow, .pg-flapwrap { position: absolute; pointer-events: none; will-change: transform; }
   .pg-shadow { z-index: 3; overflow: hidden; } /* 그늘 띠가 카드 밖으로 나가 화면을 넓히지 않게 */
   .pg-flapwrap { z-index: 4; }
@@ -1869,17 +1869,22 @@ const Rich = (function () {
       if (!old || matchMedia('(prefers-reduced-motion: reduce)').matches) return paint();
       const leaf = old.cloneNode(true), me = ++turning;
       box.querySelectorAll('.leaf, .pg-shadow, .pg-flapwrap').forEach(e => e.remove());
+      const B = box.getBoundingClientRect(), R0 = old.getBoundingClientRect(); // 베낀 장은 원래 장이 있던 자리·크기 그대로
       box.classList.add('turning');
       paint();
       const now = box.querySelector('.hero');
-      const W = now.offsetWidth, H = now.offsetHeight, X0 = now.offsetLeft, Y0 = now.offsetTop;
+      // 소수점까지 그대로 잰다(반올림하면 베낀 장의 글자가 원래 장보다 1px 안쪽으로 어긋나 넘길 때마다 움찔한다)
+      const R = now.getBoundingClientRect();
+      const W = R.width, H = R.height, X0 = R.left - B.left, Y0 = R.top - B.top;
       const at = 'left:' + X0 + 'px;top:' + Y0 + 'px;width:' + W + 'px;height:' + H + 'px;';
       leaf.classList.add('leaf');
       // box-sizing: 높이에 안쪽 여백까지 넣어 원래 장과 똑같은 크기로(안 그러면 글줄이 아래로 밀려 보인다)
-      leaf.style.cssText += at + 'box-sizing:border-box;overflow:hidden;z-index:' + (dir > 0 ? 2 : 0);
+      leaf.style.cssText += 'left:' + (R0.left - B.left) + 'px;top:' + (R0.top - B.top) + 'px;width:' + R0.width + 'px;height:' + R0.height + 'px;box-sizing:border-box;overflow:hidden;z-index:' + (dir > 0 ? 2 : 0);
       box.append(leaf);
       const top = dir > 0 ? leaf : now; // 넘어가는 장
-      if (dir < 0) { now.style.zIndex = 2; now.style.willChange = 'transform'; }
+      // 넘어가는 장은 그림자를 끈다(밑장 그림자와 겹쳐 카드 밑 그림자가 순간 진해지지 않게). 밑장 그림자만 늘 그대로 보인다
+      top.style.boxShadow = 'none';
+      if (dir < 0) now.style.zIndex = 2;
       const layer = cls => { const d = document.createElement('div'); d.className = cls; d.style.cssText = at; box.append(d); return d; };
       const shadow = layer('pg-shadow'), wrap = layer('pg-flapwrap'), flap = document.createElement('div');
       // 뒷면은 위로만 살짝 들린다. 카드 왼쪽 끝(책등)에서 잘라, 다 넘어간 장이 카드 밖 왼쪽에 초록으로 걸려 보이지 않게
@@ -1922,7 +1927,7 @@ const Rich = (function () {
         if (me !== turning || finish !== done) return;
         finish = null;
         leaf.remove(); shadow.remove(); wrap.remove();
-        now.style.clipPath = now.style.zIndex = now.style.willChange = '';
+        now.style.clipPath = now.style.zIndex = now.style.boxShadow = '';
         box.classList.remove('turning');
       };
       const step = t => {
