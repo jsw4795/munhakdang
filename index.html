@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-  <meta name="build" content="mxu74h7r">
+  <meta name="build" content="mxu7gcm4">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>정씨문학당</title>
   <meta name="robots" content="noindex, nofollow">
@@ -1494,9 +1494,11 @@ const Rich = (function () {
   }
 
   // 서버는 클라우드플레어(worker/, 빠르다). ''로 비우면 예전처럼 구글 서버(Code.js)로 간다(README '구글로 되돌리기').
-  // 클라우드플레어에 닿지 않으면 읽기만 구글에서 한다: 구글 시트는 클라우드플레어가 뒤에서 맞춰 주는 사본이고, 저장은 막혀 있다.
+  // 클라우드플레어에 바로 닿지 않으면 구글 서버로 보낸다: 옮긴 뒤의 구글은 받은 요청을 클라우드플레어에 대신 전하고,
+  // 거기도 안 되면 읽기만 시트 사본으로 답한다. 저장은 요청이 아예 나가지 못했을 때만 구글로 다시 보낸다(두 번 저장되지 않게).
   const API = ''; // 옮기는 날 'https://munhakdang.jsw4795.workers.dev'로
   const READS = /^(start|login|overview|all|round|covers|search|exportAll)$/;
+  let direct = true; // 이 화면에서 클라우드플레어에 바로 닿는지(막히면 이번에는 계속 구글을 거친다)
   function viaGoogle(action, token, payload) {
     return new Promise((ok, bad) => { google.script.run.withSuccessHandler(ok).withFailureHandler(bad).api(action, token, payload); });
   }
@@ -1505,11 +1507,18 @@ const Rich = (function () {
     return fetch(API, {
       method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, signal: stop.signal,
       body: JSON.stringify({ a: [action, token, payload] }),
-    }).then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); }).finally(() => clearTimeout(timer));
+    }).then(r => {
+      if (!r.ok) throw Object.assign(new Error('HTTP ' + r.status), { sent: true });
+      return r.json().catch(() => { throw Object.assign(new Error('답을 읽지 못함'), { sent: true }); });
+    }, e => { throw Object.assign(e, { sent: e.name === 'AbortError' }); }).finally(() => clearTimeout(timer));
   }
   function send(action, token, payload) {
-    if (!API) return viaGoogle(action, token, payload);
-    return viaApi(action, token, payload).catch(e => { if (READS.test(action)) return viaGoogle(action, token, payload); throw e; });
+    if (!API || !direct) return viaGoogle(action, token, payload);
+    return viaApi(action, token, payload).catch(e => {
+      if (!e.sent && location.hostname.endsWith('googleusercontent.com')) direct = false; // 예전 구글 주소 화면에서 막힘
+      if (READS.test(action) || !e.sent) return viaGoogle(action, token, payload);
+      throw e;
+    });
   }
 
   function call(action, payload, token) {
