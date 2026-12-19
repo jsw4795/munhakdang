@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-  <meta name="build" content="mxu8rv17">
+  <meta name="build" content="mxu91khe">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>정씨문학당</title>
   <meta name="robots" content="noindex, nofollow">
@@ -1785,6 +1785,9 @@ const Rich = (function () {
   /** arg.no: 책장에서 고른 모임. 없으면 다음 모임(없으면 가장 최근 모임) */
   function showHome(arg) {
     const home = { no: arg && arg.no };
+    // 홈에 들어올 때마다 '그때 나는 이렇게 썼어요'는 방금 본 것과 다른 문장으로(최신 자료로 다시 그릴 때는 그대로)
+    if (S.line && S.line.text) S.seenLine = S.line;
+    S.line = null;
     // 가지고 있는 자료로 먼저 그리고, 최신 자료가 오면 바꿔 그린다.
     drawHome(home);
     S.redraw = () => drawHome(home);
@@ -1811,7 +1814,7 @@ const Rich = (function () {
 
   /**
    * 그때 나는 이렇게 썼어요: 지난 모임의 내 독후감(기기에 받아 둔 것)에서 한 문장을 골라 보여 준다.
-   * 앱을 열 때마다 새로 고르고, 그동안 다시 그려도 같은 문장이다. ↻를 누르면 다른 문장.
+   * 홈에 들어올 때마다 새로 고르고(showHome), 최신 자료로 다시 그려도 같은 문장이다. ↻를 누르면 다른 문장.
    */
   function pickLine(d, skip) {
     const pool = [];
@@ -1819,14 +1822,16 @@ const Rich = (function () {
       const x = readJson('round_' + r.no);
       const mine = x && x.reviews && x.reviews.find(v => v.member === S.user.name);
       if (!mine) return;
-      mine.body.replace(/\s+/g, ' ').split(/(?<=[.!?…])\s+/).map(t => t.trim())
-        .filter(t => t.length >= 25 && t.length <= 120).forEach(t => pool.push({ no: r.no, text: t }));
+      // 옮겨 온 옛 글 머리의 '♣책이름: …', '[글 중에서]' 같은 줄과 인용문은 빼고 본문 문장만
+      mine.body.split('\n').filter(line => !/[♣■●◆▶※]|^\s*[\[(<「『"“'‘]|^\s*[^\s:]{1,10}\s*:/.test(line)).join(' ')
+        .replace(/\s+/g, ' ').split(/(?<=[.!?…])\s+/).map(t => t.trim())
+        .filter(t => t.length >= 25 && t.length <= 120 && !/[♣:\[\]]/.test(t)).forEach(t => pool.push({ no: r.no, text: t }));
     });
     const left = pool.filter(p => !skip || p.text !== skip.text);
     return left.length ? left[Math.floor(Math.random() * left.length)] : null;
   }
   function lineHtml(d) {
-    if (!S.line || S.line.who !== S.user.name || !roundOf(S.line.no)) S.line = Object.assign({ who: S.user.name }, pickLine(d));
+    if (!S.line || S.line.who !== S.user.name || !roundOf(S.line.no)) S.line = Object.assign({ who: S.user.name }, pickLine(d, S.seenLine));
     const q = S.line;
     if (!q.text) return '';
     return '<section class="memory"><button type="button" id="memory"><span class="from">제' + q.no + '회 『' + esc(bookOf(roundOf(q.no))) + '』에 이렇게 썼어요</span>' +
