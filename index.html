@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-  <meta name="build" content="mxtygnar">
+  <meta name="build" content="mxu660kg">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>정씨문학당</title>
   <meta name="robots" content="noindex, nofollow">
@@ -2094,6 +2094,19 @@ const Rich = (function () {
   }
 
   const kyobo = isbn => 'https://contents.kyobobook.co.kr/sih/fit-in/300x0/pdt/' + isbn + '.jpg';
+  // 책 찾기는 먼저 클라우드플레어 워커(worker/, 서울 가까이에서 교보 검색 화면을 대신 읽는다)에 묻는다. 구글을 거치면 3~5초, 워커는 1초 안팎.
+  // 워커가 안 되거나 느리면(5초) 예전처럼 구글(findBooks)로 찾는다. 0권이면 혹시 몰라 구글로 한 번 더 확인한다.
+  const BOOKS = 'https://munhakdang-books.jsw4795.workers.dev';
+  const findBooks = async q => {
+    try {
+      const stop = new AbortController(), timer = setTimeout(() => stop.abort(), 5000);
+      const res = await fetch(BOOKS + '?q=' + encodeURIComponent(q), { signal: stop.signal });
+      clearTimeout(timer);
+      const list = res.ok ? await res.json() : null;
+      if (Array.isArray(list) && list.length) return list;
+    } catch (e) { /* 아래 구글로 */ }
+    return call('findBooks', { q: q });
+  };
   /** 아래에서 올라오는 책 찾기 창. 고르면 {book, cover}, 닫으면 null */
   function pickBook(first) {
     return new Promise(resolve => {
@@ -2121,7 +2134,7 @@ const Rich = (function () {
         box.scrollTop = 0;
         waiting(box, '책을 찾고 있어요', GHOST.books);
         let list;
-        try { list = await call('findBooks', { q: word }); } catch (e) { if (mine === turn) say(e.message); return; }
+        try { list = await findBooks(word); } catch (e) { if (mine === turn) say(e.message); return; }
         if (mine !== turn) return;
         if (!list.length) { say('찾는 책이 없어요.', '제목을 짧게 적거나 저자 이름을 함께 적어 보세요.'); return; }
         box.scrollTop = 0;
