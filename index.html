@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-  <meta name="build" content="mxu660kg">
+  <meta name="build" content="mxu6d7e5">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>정씨문학당</title>
   <meta name="robots" content="noindex, nofollow">
@@ -2097,15 +2097,39 @@ const Rich = (function () {
   // 책 찾기는 먼저 클라우드플레어 워커(worker/, 서울 가까이에서 교보 검색 화면을 대신 읽는다)에 묻는다. 구글을 거치면 3~5초, 워커는 1초 안팎.
   // 워커가 안 되거나 느리면(5초) 예전처럼 구글(findBooks)로 찾는다. 0권이면 혹시 몰라 구글로 한 번 더 확인한다.
   const BOOKS = 'https://munhakdang-books.jsw4795.workers.dev';
+  // 워커에 묻기. 목록(0권이면 빈 목록) 또는 실패면 null. 같은 검색어는 한 번만 묻고 그 답을 함께 쓴다(미리 찾기와 버튼이 겹쳐도)
+  const asked = new Map();
+  const askWorker = q => {
+    if (!asked.has(q)) {
+      if (asked.size > 20) asked.clear();
+      asked.set(q, (async () => {
+        try {
+          const stop = new AbortController(), timer = setTimeout(() => stop.abort(), 5000);
+          const res = await fetch(BOOKS + '?q=' + encodeURIComponent(q), { signal: stop.signal });
+          clearTimeout(timer);
+          const list = res.ok ? await res.json() : null;
+          if (Array.isArray(list)) return list;
+        } catch (e) { /* 아래에서 실패로 */ }
+        asked.delete(q); // 실패는 기억하지 않는다(다음에 다시 묻게)
+        return null;
+      })());
+    }
+    return asked.get(q);
+  };
   const findBooks = async q => {
-    try {
-      const stop = new AbortController(), timer = setTimeout(() => stop.abort(), 5000);
-      const res = await fetch(BOOKS + '?q=' + encodeURIComponent(q), { signal: stop.signal });
-      clearTimeout(timer);
-      const list = res.ok ? await res.json() : null;
-      if (Array.isArray(list) && list.length) return list;
-    } catch (e) { /* 아래 구글로 */ }
+    const list = await askWorker(q);
+    if (list && list.length) return list;
     return call('findBooks', { q: q });
+  };
+  // 회차 화면을 열면 워커와 미리 연결해 둔다(처음 연결에 0.4초쯤 든다). 빈 검색은 교보에 묻지 않고 바로 끝난다.
+  const warmBooks = () => { fetch(BOOKS + '?q=').catch(() => {}); };
+  // 책 제목을 적다가 잠깐(0.6초) 멈추면 미리 찾아 둔다. '책 찾아서 채우기'를 누르면 그 답이 바로 뜬다.
+  const prefind = input => {
+    let timer;
+    input.addEventListener('input', () => {
+      clearTimeout(timer);
+      timer = setTimeout(() => { const q = input.value.trim(); if (q.length >= 2) askWorker(q); }, 600);
+    });
   };
   /** 아래에서 올라오는 책 찾기 창. 고르면 {book, cover}, 닫으면 null */
   function pickBook(first) {
@@ -2171,6 +2195,7 @@ const Rich = (function () {
       document.documentElement.style.overflow = 'hidden'; // 뒤 화면이 함께 움직이지 않게
       d.showModal();
       input.value = first;
+      prefind(input); // 창 안에서 고쳐 적어도 멈추면 미리 찾아 둔다
       search();
     });
   }
@@ -2609,6 +2634,8 @@ const Rich = (function () {
       $('#bkNow').innerHTML = cover ? '<span class="bk">' + coverImg(cover) + '</span>' : bk({ no: r.no, book: $('#book').value });
       $('#bkDrop').hidden = !cover;
     };
+    warmBooks();
+    prefind($('#book'));
     $('#find').onclick = async () => {
       const got = await pickBook($('#book').value.trim());
       if (!got || !$('#find')) return;
