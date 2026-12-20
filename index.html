@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-  <meta name="build" content="mxuajvmz">
+  <meta name="build" content="mxvog8vh">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>정씨문학당</title>
   <meta name="robots" content="noindex, nofollow">
@@ -40,6 +40,8 @@ addEventListener('load', () => {
     location.reload();
   }).catch(() => { /* 인터넷이 없으면 지금 화면으로 */ });
 });
+// 인터넷이 없어도 열리게 화면을 기기에 저장해 둔다(sw.js). 글과 표지는 원래부터 기기에 있다.
+if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
 </script>
   
   <meta charset="utf-8">
@@ -305,6 +307,15 @@ addEventListener('load', () => {
   .menu { background: var(--card); border: 1px solid var(--line); border-radius: 18px; overflow: hidden; }
   .menu > * + * { border-top: 1px solid var(--line); }
   .menu > button, .menu summary { display: grid; grid-template-columns: 26px minmax(0, 1fr) 22px; gap: 15px; align-items: center; width: 100%; min-height: 78px; padding: 14px 18px; text-align: left; cursor: pointer; list-style: none; }
+  .menu > .row { display: grid; grid-template-columns: 26px minmax(0, 1fr) 22px; gap: 15px; align-items: center; min-height: 78px; padding: 14px 18px; }
+  .menu > .row.warn small { color: #a3402c; font-weight: 600; }
+  .note.warn { background: #f6e4dc; color: #6e2a1c; }
+  /* 새 글: 아직 열어 보지 않은 남의 글 */
+  .new { display: inline-block; padding: 1px 7px; border-radius: 99px; background: #c8553d; color: #fffdf8; font-size: 13px; font-weight: 700; line-height: 1.5; vertical-align: 1px; }
+  .people .new { font-size: 13px; }
+  .shelf .dot { display: inline-block; width: 8px; height: 8px; margin-left: 4px; border-radius: 50%; background: #c8553d; vertical-align: 2px; }
+  .chips .fresh { position: relative; }
+  .chips .fresh::after { content: ''; position: absolute; top: 5px; right: 5px; width: 9px; height: 9px; border-radius: 50%; background: #c8553d; border: 2px solid var(--paper); }
   .menu summary::-webkit-details-marker { display: none; }
   .menu :focus-visible { outline-offset: -3px; }
   .menu b { display: block; line-height: 1.4; }
@@ -1453,6 +1464,9 @@ const Rich = (function () {
   }
   /** 한 번에 받은 자료(all)를 기기에 둔다. 무엇이든 달라졌으면 true. */
   function takeAll(d) {
+    const reads = readJson('reads') || []; // 읽었다고 아직 서버에 못 알린 글
+    if (d.data && d.data.unread) d.data.unread = d.data.unread.filter(id => !reads.includes(id));
+    if (d.drafts) takeDrafts(d.drafts);
     let changed = !same(S.data, d.data);
     setData(d.data);
     if (d.tags) { // 서버는 달라진 회차만 보낸다. tags에 없는 회차는 지워진 것
@@ -1489,9 +1503,37 @@ const Rich = (function () {
   function refresh() {
     if (pulling === gen || Date.now() - S.at <= 10000) return;
     const g = pulling = gen;
+    sendReads();
     call('all', have()).then(d => { if (g === gen) freshen(d); }, () => { /* 이미 그려 둔 화면을 유지 */ })
       .finally(() => { if (pulling === g) pulling = -1; });
   }
+  const mineOf = d => ({ unread: (d && d.unread) || [], sheet: d && d.sheet });
+
+  // ---------- 새 글 표시 ----------
+  // 서버가 남이 쓴 글 가운데 아직 열어 보지 않은 것(unread)을 알려 준다. 이 기능을 넣기 전에 올라온 글은 모두 읽은 것으로 친다.
+  const isNew = id => !!(S.data && S.data.unread && S.data.unread.includes(id));
+  const roundHasNew = no => S.data.reviews.some(x => x.no === no && isNew(x.id));
+  const newTag = '<b class="new">새 글</b>';
+  /** 글을 화면에 띄우면 읽은 것. 인터넷이 없으면 기억해 두었다가 다음에 알린다. */
+  function markRead(id) {
+    if (!isNew(id)) return;
+    S.data.unread = S.data.unread.filter(x => x !== id);
+    keep();
+    const reads = readJson('reads') || [];
+    store.set('reads', JSON.stringify(reads.concat(id).slice(-50)));
+    sendReads();
+  }
+  let sendingReads = false;
+  function sendReads() {
+    const ids = readJson('reads') || [];
+    if (!ids.length || sendingReads) return;
+    sendingReads = true;
+    call('markRead', { ids: ids }).then(() => {
+      const left = (readJson('reads') || []).filter(id => !ids.includes(id));
+      if (left.length) store.set('reads', JSON.stringify(left)); else store.del('reads');
+    }, () => { /* 다음에 다시 */ }).finally(() => { sendingReads = false; });
+  }
+
   function keep() {
     if (S.user && S.data && !S.user.mustChange) store.set('kept', JSON.stringify({ t: S.token, members: S.members, user: S.user, data: S.data }));
   }
@@ -1512,7 +1554,7 @@ const Rich = (function () {
   // 클라우드플레어에 바로 닿지 않으면 구글 서버로 보낸다: 옮긴 뒤의 구글은 받은 요청을 클라우드플레어에 대신 전하고,
   // 거기도 안 되면 읽기만 시트 사본으로 답한다. 저장은 요청이 아예 나가지 못했을 때만 구글로 다시 보낸다(두 번 저장되지 않게).
   const API = 'https://munhakdang.jsw4795.workers.dev';
-  const READS = /^(start|login|overview|all|round|covers|search|exportAll)$/;
+  const READS = /^(start|login|overview|all|round|covers|search|exportAll|backupAll)$/;
   let direct = true; // 이 화면에서 클라우드플레어에 바로 닿는지(막히면 이번에는 계속 구글을 거친다)
   function viaGoogle(action, token, payload) {
     return new Promise((ok, bad) => { google.script.run.withSuccessHandler(ok).withFailureHandler(bad).api(action, token, payload); });
@@ -1903,13 +1945,14 @@ const Rich = (function () {
 
   function peopleHtml(r) {
     const has = m => S.data.reviews.some(x => x.no === r.no && x.member === m);
+    const fresh = m => S.data.reviews.some(x => x.no === r.no && x.member === m && isNew(x.id));
     const n = S.members.filter(has).length;
     return '<h2>' + (n === S.members.length ? '독후감이 모두 모였어요' : n ? '독후감 ' + n + '편이 모였어요' : '아직 모인 독후감이 없어요') + '</h2><div class="people">' +
       S.members.map(m => {
         const mine = m === S.user.name;
         const c = has(m) ? 'in' : mine ? 'todo' : '';
         return '<button type="button" class="' + c + '" data-m="' + esc(m) + '"' + (c ? '' : ' disabled') + '><span class="face" aria-hidden="true">' + esc(m[0]) + '</span>' +
-          esc(m) + '<small>' + (has(m) ? '읽기' : mine ? '쓰기' : '아직') + '</small></button>';
+          esc(m) + '<small>' + (fresh(m) ? newTag : has(m) ? '읽기' : mine ? '쓰기' : '아직') + '</small></button>';
       }).join('') + '</div>';
   }
 
@@ -1917,9 +1960,11 @@ const Rich = (function () {
     const d = S.data;
     const scrolled = $('.shelf') ? $('.shelf').scrollLeft : null;
     let r = roundOf(home.no) || defaultRound(d);
-    view.innerHTML = (r ? '<div id="heroBox"></div>' +
+    // 관리자에게만: 구글 시트 사본이 하루 넘게 멈췄으면 맨 위에
+    view.innerHTML = (S.user.admin && sheetStuck(d.sheet) ? '<div class="note warn"><b>구글 시트 사본이 멈췄어요.</b> ' + (d.sheet.okAt ? esc(whenText(d.sheet.okAt)) + ' 뒤로' : '한동안') + ' 시트에 옮겨 적지 못하고 있어요. 앱은 그대로 쓸 수 있으니, 만든 사람에게 알려 주세요.</div>' : '') +
+      (r ? '<div id="heroBox"></div>' +
       (d.rounds.length > 1 ? '<div class="shelfbox"><div class="shelf" role="group" aria-label="다른 모임 보기">' +
-        d.rounds.map(x => '<button type="button" data-pick="' + x.no + '" aria-label="제' + x.no + '회 ' + esc(bookOf(x)) + '">' + bk(x) + '<small>' + x.no + '회</small></button>').join('') + '</div>' +
+        d.rounds.map(x => '<button type="button" data-pick="' + x.no + '" aria-label="제' + x.no + '회 ' + esc(bookOf(x)) + (roundHasNew(x.no) ? ', 새 글 있음' : '') + '">' + bk(x) + '<small>' + x.no + '회' + (roundHasNew(x.no) ? '<i class="dot" aria-hidden="true"></i>' : '') + '</small></button>').join('') + '</div>' +
         '<button type="button" class="slide" data-to="-1" aria-label="앞쪽 책 보기">‹</button><button type="button" class="slide" data-to="1" aria-label="뒤쪽 책 보기">›</button></div>' : '') +
       // 다음 모임 소식은 카드 위가 아니라 여기에(카드 위에 두면 모임마다 카드 자리가 오르내린다)
       (d.nextNo == null ? '<p class="turn">다음 모임은 아직 정해지지 않았어요.' + (d.turn ? '<br>제' + d.turn.no + '회 책 추천은 <b>' + (d.turn.name === S.user.name ? '내' : esc(d.turn.name) + '님') + ' 차례</b>예요' : '') + '</p>' : '') +
@@ -2332,7 +2377,7 @@ const Rich = (function () {
   function roundItem(r) {
     const n = S.data.reviews.filter(x => x.no === r.no).length;
     return '<li><button type="button" data-no="' + r.no + '">' + bk(r) + '<span><span class="nth">제' + r.no + '회</span><strong>' + esc(bookOf(r)) + '</strong>' +
-      '<span class="muted">' + [few(r.author), shortDate(r.date), n ? '독후감 ' + n + '편' : ''].filter(Boolean).map(esc).join(' · ') + '</span></span></button></li>';
+      '<span class="muted">' + [few(r.author), shortDate(r.date), n ? '독후감 ' + n + '편' : ''].filter(Boolean).map(esc).join(' · ') + (roundHasNew(r.no) ? ' ' + newTag : '') + '</span></span></button></li>';
   }
   function bindItems() {
     view.querySelectorAll('[data-no]').forEach(b => {
@@ -2380,7 +2425,7 @@ const Rich = (function () {
         creditHtml(r) + '</section>' + meetHtml(r) +
         (S.user.admin ? '<div class="actions noprint"><button class="link" id="ed">모임 정보 고치기</button></div>' : '') +
         (mineDone ? '' : '<div class="noprint"><br><button class="btn" id="wr">독후감 쓰기</button></div>') +
-        (order.length ? '<div class="chips noprint">' + order.map(x => '<button type="button" data-who="' + esc(x.member) + '">' + (x.member === S.user.name ? '내 글' : esc(x.member)) + '</button>').join('') + '</div>' : '') +
+        (order.length ? '<div class="chips noprint">' + order.map(x => '<button type="button" data-who="' + esc(x.member) + '"' + (isNew(x.id) ? ' class="fresh" aria-label="' + esc(x.member) + ', 새 글"' : '') + '>' + (x.member === S.user.name ? '내 글' : esc(x.member)) + '</button>').join('') + '</div>' : '') +
         (d.reviews.length ? d.reviews.map(essay).join('') + '<button class="btn sub noprint" id="next"></button>' : '<p class="empty">아직 올라온 독후감이 없어요.</p>');
       if (d.reviews.some(x => x.font !== FONTS[0] || x.marks.some(m => /\d/.test(m[2])))) loadFonts();
       loadCovers([r]);
@@ -2393,8 +2438,12 @@ const Rich = (function () {
       });
       const show = (who, jump) => {
         view.querySelectorAll('.essay').forEach(e => e.classList.toggle('off', e.dataset.member !== who));
-        view.querySelectorAll('[data-who]').forEach(b => b.setAttribute('aria-pressed', b.dataset.who === who));
+        view.querySelectorAll('[data-who]').forEach(b => {
+          b.setAttribute('aria-pressed', b.dataset.who === who);
+          if (b.dataset.who === who) { b.classList.remove('fresh'); b.removeAttribute('aria-label'); }
+        });
         const at = order.findIndex(x => x.member === who);
+        if (order[at]) markRead(order[at].id);
         const next = order[at + 1];
         $('#next').hidden = !next;
         if (next) {
@@ -2476,6 +2525,41 @@ const Rich = (function () {
   // 한 사람이 한 모임에 쓰는 글은 하나다. 모임(관리자는 작성자도)을 고르면 그 자리에 이미 있는 글을 불러온다.
   const draftKey = (no, member, id) => 'draft_' + S.user.name + '_' + (id || 'new_' + no + '_' + member);
 
+  // 쓰던 글은 이 기기에 두고, 몇 초 뒤 서버에도 보관한다(본인만 받는다). 다른 기기에서 들어오면 더 나중에 고친 쪽을 쓴다.
+  // 서버의 자리 이름은 draftKey에서 'draft_이름_'을 뗀 것. 지운 자리는 {gone}으로 와서 이 기기의 것도 지운다.
+  const draftSlot = key => key.slice(('draft_' + S.user.name + '_').length);
+  const pushing = {};
+  function pushDraft(key, draft, now) {
+    clearTimeout(pushing[key]);
+    const send = () => {
+      delete pushing[key];
+      call('saveDraft', { key: draftSlot(key), at: draft ? draft.at : Date.now(), draft: draft || null }).catch(() => { /* 이 기기에는 남아 있다 */ });
+    };
+    if (now) send(); else pushing[key] = setTimeout(send, 3000);
+  }
+  function takeDrafts(drafts) {
+    if (!S.user) return;
+    Object.keys(drafts).forEach(slot => {
+      const key = 'draft_' + S.user.name + '_' + slot, there = drafts[slot], here = readJson(key);
+      if (here && (here.at || 0) >= there.at) return;
+      if (there.gone) { if (here) store.del(key); return; }
+      store.set(key, JSON.stringify({ body: there.body, marks: there.marks, font: there.font, base: there.base, at: there.at }));
+    });
+    // 이 기능 전에 이 기기에만 보관된 글은 한 번 올려 둔다
+    if (S.draftsUp) return;
+    S.draftsUp = true;
+    const mine = 'draft_' + S.user.name + '_';
+    const keys = [];
+    try { keys.push(...Object.keys(localStorage).filter(k => k.startsWith('jm_' + mine)).map(k => k.slice(3))); } catch (e) { /* 없음 */ }
+    keys.filter(k => !drafts[draftSlot(k)]).forEach(k => {
+      const v = readJson(k);
+      if (v && v.body) pushDraft(k, Object.assign(v, { at: v.at || Date.now() }), true);
+    });
+  }
+  addEventListener('visibilitychange', () => { // 앱을 닫거나 다른 앱으로 가기 전에 바로 보낸다
+    if (document.visibilityState === 'hidden') Object.keys(pushing).forEach(k => { const v = readJson(k); pushDraft(k, v, true); });
+  });
+
   /** arg: {no?, member?, id?, from?}. id가 있으면 '고치기'를 눌러 들어온 것, from은 방금까지 새 글을 쓰던 자리 */
   function showWrite(arg) {
     arg = arg || {};
@@ -2526,7 +2610,7 @@ const Rich = (function () {
       '<div class="fonts" id="fonts6" role="group" aria-label="글꼴" hidden>' + FONTS.map(f => '<button type="button" data-font="' + f + '">' + f + '</button>').join('') + '</div></div></div>' +
       '<div id="body" class="body" contenteditable="true" role="textbox" aria-multiline="true" aria-labelledby="bodyLabel" data-hint="책을 읽고 느낀 점을 편하게 적어 주세요."></div>' +
       '<p class="muted small tip">꾸미고 싶은 글자를 길게 눌러 고른 다음 위의 단추를 누르세요. 고른 글자가 없으면 커서가 있는 자리부터 새로 쓰는 글자에 적용돼요. 글 전체를 바꾸려면 <button type="button" class="link" data-cmd="all">전체 고르기</button></p>' +
-      '<p class="muted small">쓰는 동안 이 기기에 자동으로 보관돼요.</p>' +
+      '<p class="muted small">쓰는 동안 자동으로 보관돼요. 다른 기기에서 들어와도 이어 쓸 수 있어요.</p>' +
       '<p class="error" role="alert"></p><button class="btn">저장하기</button>' +
       (old ? '<button type="button" class="link" id="move">모임을 잘못 골랐어요</button>' : '') + '</form>';
 
@@ -2551,6 +2635,7 @@ const Rich = (function () {
     let moving = false;
 
     const forget = () => {
+      if (readJson(key)) pushDraft(key, null, true);
       store.del(key);
       const last = readJson('last_' + S.user.name);
       if (last && last.no === no && last.member === member) store.del('last_' + S.user.name);
@@ -2559,7 +2644,9 @@ const Rich = (function () {
     const keep = () => {
       const v = now();
       if (!v.body) return forget();
-      store.set(key, JSON.stringify(Object.assign(v, { base: base })));
+      const d = Object.assign(v, { base: base, at: Date.now() });
+      store.set(key, JSON.stringify(d));
+      pushDraft(key, d);
       if (!old) store.set('last_' + S.user.name, JSON.stringify({ no: no, member: member }));
     };
 
@@ -2637,8 +2724,11 @@ const Rich = (function () {
       go('write', to, true);
     };
     if ($('#bring')) $('#bring').onclick = () => {
-      store.set(key, JSON.stringify(Object.assign(moved, { base: '' })));
+      const d = Object.assign(moved, { base: '', at: Date.now() });
+      store.set(key, JSON.stringify(d));
+      pushDraft(key, d, true);
       store.set('last_' + S.user.name, JSON.stringify({ no: no, member: member }));
+      pushDraft(draftKey(from.no, from.member), null, true);
       store.del(draftKey(from.no, from.member));
       go('write', { no: no, member: member }, true);
       $('#note').hidden = true;
@@ -2815,7 +2905,7 @@ const Rich = (function () {
         p.rec = on('rec').join(', ');
         p.people = on('people').concat(split($('#guests').value)).join(', ');
         const saved = await call('saveRound', p);
-        setData(await call('overview'));
+        setData(Object.assign(mineOf(S.data), await call('overview')));
         toast('저장했어요.');
         go('round', { no: saved.no }, true);
       });
@@ -2824,11 +2914,21 @@ const Rich = (function () {
       if (!await ask('제' + r.no + '회를 지울까요?', '지우기')) return;
       busy($('#rm'), '지우는 중…', async () => {
         await call('deleteRound', { no: r.no });
-        setData(await call('overview'));
+        setData(Object.assign(mineOf(S.data), await call('overview')));
         toast('지웠어요.');
         go('history', null, true);
       });
     };
+  }
+
+  // ---------- 구글 시트 사본(관리자만) ----------
+  // 자료는 클라우드플레어에 있고, 구글 시트는 바뀔 때마다 뒤따라 맞춰지는 사본이다. 하루 넘게 못 맞추면 관리자 홈에 알린다.
+  const whenText = t => { const k = new Date(t + 9 * 36e5).toISOString(); return Number(k.slice(5, 7)) + '월 ' + Number(k.slice(8, 10)) + '일 ' + k.slice(11, 16); };
+  const sheetStuck = s => !!s && s.fails > 0 && Date.now() - s.okAt > 864e5;
+  function sheetText(s) {
+    if (!s) return '';
+    if (!s.okAt) return s.fails ? '아직 한 번도 맞추지 못했어요' : '곧 처음으로 맞춰요';
+    return whenText(s.okAt) + '에 맞췄어요' + (s.fails ? ' · 그 뒤 ' + s.fails + '번 실패' : '');
   }
 
   // ---------- 내 정보 ----------
@@ -2840,6 +2940,7 @@ const Rich = (function () {
     const fold = (id, ic, title, sub, body) => '<details name="me"><summary>' + icon(ic) + text(title, sub) + icon('<path d="M7 10l5 5 5-5"/>') + '</summary><form id="' + id + '">' + body +
       '<p class="error" role="alert"></p><button class="btn">' + title + '</button></form></details>';
     const XLSX = '모임, 독후감, 회원 명단을 파일 하나로';
+    const BACKUP = '표지, 글자 꾸밈, 지운 글까지 모두(비밀번호는 빼고)';
     const mine = S.data.reviews.filter(x => x.member === S.user.name).length;
     view.innerHTML = '<section class="who in"><span class="face" aria-hidden="true">' + esc(S.user.name[0]) + '</span><div><h1>' + esc(S.user.name) + '님</h1>' +
       '<p>' + (S.user.admin ? '<em>관리자</em>' : '') + '독후감 ' + mine + '편</p></div></section>' +
@@ -2847,11 +2948,13 @@ const Rich = (function () {
       text('휴대폰 홈 화면에 추가하기', '아이콘만 누르면 바로 열려요') + icon('<path d="M10 7l5 5-5 5"/>') + '</button>' +
       fold('chg', '<rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/>', '비밀번호 바꾸기', '들어올 때 쓰는 숫자 4자리', pin('p0', '지금 비밀번호') + pin('p1', '새 비밀번호 (숫자 4자리)')) + '</div>' +
       (S.user.admin ? '<h2 class="group">관리자 메뉴</h2><div class="menu">' +
-        fold('rst', '<circle cx="9.5" cy="8" r="3.8"/><path d="M2.5 20c0-3.9 3-6.3 7-6.3 1.7 0 3.2.4 4.3 1.2M15 18.5l2 2 4-4.5"/>', '회원 비밀번호 다시 정하기', '회원이 잊었거나 잠겼을 때',
+        fold('rst', '<circle cx="9.5" cy="8" r="3.8"/><path d="M2.5 20c0-3.9 3-6.3 7-6.3 1.7 0 3.2.4 4.3 1.2M15 18.5l2 2 4-4.5"/>', '회원 비밀번호 다시 정하기', '회원이 비밀번호를 잊었을 때',
           '<label for="who">회원</label><select id="who">' + S.members.filter(m => m !== S.user.name).map(m => '<option>' + esc(m) + '</option>').join('') + '</select>' +
           '<label for="p2">새 비밀번호 (숫자 4자리)</label><input id="p2" class="pin" inputmode="numeric" maxlength="4" autocomplete="off">' +
           '<p class="muted small">0000으로 정하면 그 회원이 들어올 때 직접 새로 정하게 돼요.</p>') +
-        '<button type="button" id="xlsx">' + icon('<path d="M12 3.5v11M7.5 10.5L12 15l4.5-4.5M4.5 19.5h15"/>') + text('엑셀로 내려받기', XLSX) + icon('<path d="M10 7l5 5-5 5"/>') + '</button></div>' : '') +
+        '<button type="button" id="xlsx">' + icon('<path d="M12 3.5v11M7.5 10.5L12 15l4.5-4.5M4.5 19.5h15"/>') + text('엑셀로 내려받기', XLSX) + icon('<path d="M10 7l5 5-5 5"/>') + '</button>' +
+        '<button type="button" id="bak">' + icon('<path d="M4.5 7.5h15v12h-15zM3 4.5h18v3H3zM10 11.5h4"/>') + text('전체 백업 내려받기', BACKUP) + icon('<path d="M10 7l5 5-5 5"/>') + '</button>' +
+        (S.data.sheet ? '<div class="row' + (sheetStuck(S.data.sheet) ? ' warn' : '') + '">' + icon('<rect x="4" y="3.5" width="16" height="17" rx="2"/><path d="M4 9h16M4 14.5h16M10 9v11.5"/>') + text('구글 시트 사본', sheetText(S.data.sheet)) + '<span></span></div>' : '') + '</div>' : '') +
       '<button class="link del" id="out">이 기기에서 로그아웃</button>';
     $('#inst').onclick = () => go('install');
     const done = (form, message) => { form.reset(); form.parentNode.open = false; toast(message); };
@@ -2872,6 +2975,21 @@ const Rich = (function () {
         await call('resetPin', { name: who, pin: $('#p2').value });
         done(form, who + '님의 비밀번호를 새로 정했어요.');
       });
+    };
+    if ($('#bak')) $('#bak').onclick = async () => {
+      const b = $('#bak'), sub = b.querySelector('small');
+      b.disabled = true;
+      sub.classList.add('busy');
+      sub.textContent = '자료를 모으는 중…';
+      try {
+        const d = await call('backupAll');
+        saveFile('정씨문학당_백업_' + d.at.slice(0, 10) + '.json', JSON.stringify(d), 'application/json');
+        toast('백업 파일을 만들었어요. 잘 보관해 주세요.');
+      } catch (e) { toast(e.message); } finally {
+        b.disabled = false;
+        sub.classList.remove('busy');
+        sub.textContent = BACKUP;
+      }
     };
     if ($('#xlsx')) $('#xlsx').onclick = async () => {
       const b = $('#xlsx'), sub = b.querySelector('small');
@@ -2906,9 +3024,9 @@ const Rich = (function () {
     ]);
   }
 
-  function saveFile(name, bytes) {
+  function saveFile(name, bytes, type) {
     const a = document.createElement('a');
-    a.href = URL.createObjectURL(new Blob([bytes], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' }));
+    a.href = URL.createObjectURL(new Blob([bytes], { type: type || 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' }));
     a.download = name;
     a.target = '_self'; // 페이지 전체에 걸린 target=_top을 피한다
     document.body.append(a);
