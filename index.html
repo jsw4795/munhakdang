@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-  <meta name="build" content="mxvog8vh">
+  <meta name="build" content="mxvq3roj">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>정씨문학당</title>
   <meta name="robots" content="noindex, nofollow">
@@ -1578,12 +1578,15 @@ const Rich = (function () {
     });
   }
 
+  // 모임이나 글이 바뀌는 요청. 이때만 기기에 둔 회차 사본을 버리고 새로 받는다.
+  // 쓰던 글 보관(saveDraft)과 읽음 표시(markRead)는 아니다: 쓰는 동안 몇 초마다 부르므로, 버리면 받아 둔 글이 계속 사라진다.
+  const CHANGES = /^(saveReview|saveRound|deleteReview|deleteRound)$/;
   function call(action, payload, token) {
-    if (/^(save|delete)/.test(action)) { gen++; dropRounds(); } // 글이나 모임이 바뀌면 기기에 둔 사본은 버린다
+    if (CHANGES.test(action)) { gen++; dropRounds(); } // 글이나 모임이 바뀌면 기기에 둔 사본은 버린다
     return new Promise((resolve, reject) => {
       send(action, token === undefined ? S.token : token, payload || {}).then(res => {
         if (res && res.ok) {
-          if (/^(save|delete)/.test(action)) setTimeout(() => { S.at = 0; refresh(); }, 0); // 버린 사본을 다시 채운다
+          if (CHANGES.test(action)) setTimeout(() => { S.at = 0; refresh(); }, 0); // 버린 사본을 다시 채운다
           return resolve(res.data);
         }
         const err = new Error(res ? res.error : '응답이 없어요. 다시 해 주세요.');
