@@ -12,7 +12,7 @@ self.addEventListener('fetch', e => {
   const page = url.origin === location.origin && (req.mode === 'navigate' || url.pathname.endsWith('/') || url.pathname.endsWith('/index.html'));
   if (page) {
     e.respondWith(caches.open(PAGE).then(c => {
-      const net = fetch(req, { cache: 'no-store' }).then(r => { if (r.ok) c.put('./', r.clone()); return r; });
+      const net = fetch(req, { cache: 'no-store' }).then(r => { if (r.ok) { c.put('./', r.clone()); return r; } return c.match('./').then(old => old || r); });
       const late = new Promise(ok => setTimeout(ok, 4000)).then(() => c.match('./'));
       return Promise.race([net, late.then(r => r || net)]).then(r => r || net).catch(() => c.match('./').then(r => r || Response.error()));
     }));
