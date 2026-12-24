@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-  <meta name="build" content="my18t7ub">
+  <meta name="build" content="my19lsnx">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
   <title>정씨문학당</title>
   <meta name="robots" content="noindex, nofollow">
@@ -615,6 +615,22 @@ if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.se
 
 </head>
 <body>
+  <!-- 앱(App.html)이 열리기 전에 난 오류를 받아 둔다. 앱이 끝내 열리지 않으면 기기에 적어 두었다가 다음에 열렸을 때 보낸다. 오래된 브라우저도 읽게 옛 문법으로 -->
+  <script>
+  window.jmErrs = [];
+  addEventListener('error', function (e) { window.jmErrs.push(e); });
+  addEventListener('unhandledrejection', function (e) { window.jmErrs.push(e); });
+  addEventListener('load', function () {
+    if (!Array.isArray(window.jmErrs) || !window.jmErrs.length) return;
+    try {
+      localStorage.setItem('jm_errs_', JSON.stringify(window.jmErrs.slice(0, 5).map(function (e, i) {
+        var x = e.reason || e.error || {}, m = document.querySelector('meta[name=build]');
+        return { id: 'early-' + Date.now() + '-' + i + '-' + Math.random().toString(36).slice(2), at: Date.now(), n: 1, kind: 'screen', action: '앱 열기', message: ((x.name || '') + ' ' + String(x.message || e.message || x)).slice(0, 500),
+          stack: String(x.stack || (e.filename || '') + ':' + (e.lineno || '')).slice(0, 1500), screen: '', build: m ? m.content : '' };
+      })));
+    } catch (err) { /* 저장소를 막아 둔 브라우저 */ }
+  });
+  </script>
   <!-- 아이콘 원본은 design/icon.svg, 아래 제목 그림은 design/title.svg. 여기 한 번 두고 여러 화면에서 불러 쓴다 -->
   <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="logo" viewBox="0 0 512 512"><defs><linearGradient id="lg-g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a6754"/><stop offset="1" stop-color="#1d382d"/></linearGradient><linearGradient id="lg-p" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fffdf6"/><stop offset="1" stop-color="#eee6d0"/></linearGradient><clipPath id="lg-b"><rect x="120" y="236" width="272" height="184"/></clipPath></defs><rect width="512" height="512" fill="url(#lg-g)"/><rect x="120" y="240" width="62" height="176" rx="7" fill="#fffdf6"/><rect x="120" y="300" width="62" height="10" fill="#2b4a3d"/><rect x="120" y="374" width="62" height="10" fill="#2b4a3d"/><rect x="190" y="240" width="62" height="176" rx="7" fill="#d0694d"/><rect x="190" y="300" width="62" height="10" fill="#f8e3bd"/><rect x="190" y="374" width="62" height="10" fill="#f8e3bd"/><rect x="260" y="240" width="62" height="176" rx="7" fill="#8fb09a"/><rect x="260" y="300" width="62" height="10" fill="#1d382d"/><rect x="260" y="374" width="62" height="10" fill="#1d382d"/><rect x="330" y="240" width="62" height="176" rx="7" fill="#e3ae4c"/><rect x="330" y="300" width="62" height="10" fill="#2b4a3d"/><rect x="330" y="374" width="62" height="10" fill="#2b4a3d"/><rect x="84" y="420" width="344" height="20" rx="10" fill="#fffdf6"/><path clip-path="url(#lg-b)" d="M256 200 C212 250 142 270 78 262 L78 290 C150 298 214 288 256 256 C298 288 362 298 434 290 L434 262 C370 270 300 250 256 200Z" fill="#142a21" opacity=".42"/><path d="M256 128 C212 180 140 210 44 200 C44 232 56 256 80 266 C150 274 214 258 256 222 C298 258 362 274 432 266 C456 256 468 232 468 200 C372 210 300 180 256 128Z" fill="url(#lg-p)"/><path d="M62 228 C146 236 214 212 256 170 C298 212 366 236 450 228 M74 248 C150 256 214 236 256 197 C298 236 362 256 438 248" fill="none" stroke="#b9ad8c" stroke-width="5" stroke-linecap="round"/><path d="M36 186 C130 198 206 164 243 110 Q256 94 269 110 C306 164 382 198 476 186" fill="none" stroke="#e3ae4c" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/></symbol></svg>
   <header class="top"><div>
@@ -638,7 +654,7 @@ if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.se
  */
 const FileText = (function () {
   'use strict';
-  const stop = msg => { const e = new Error(msg); e.forUser = true; throw e; };
+  const stop = (msg, cause) => { const e = new Error(msg); e.forUser = true; e.cause = cause; throw e; }; // cause: 원래 오류(오류 기록에 남긴다)
   const MAX_OUT = 60 * 1024 * 1024;
   const UNKNOWN = '이 파일은 읽을 수 없어요. 한글(hwp), 워드(docx), PDF, 텍스트(txt) 파일을 골라 주세요.';
 
@@ -1287,7 +1303,7 @@ const FileText = (function () {
     } catch (e) {
       forget();
       if (e.forUser) throw e;
-      stop('파일을 읽지 못했어요. 파일이 깨졌을 수 있어요. 글을 복사해서 붙여 넣어 주세요.');
+      stop('파일을 읽지 못했어요. 파일이 깨졌을 수 있어요. 글을 복사해서 붙여 넣어 주세요.', e);
     }
     if (notes.length) text = text.trimEnd() + '\n\n' + notes.join('\n');
     text = text.normalize('NFC').replace(/\r\n?/g, '\n').replace(/[ \t ]+$/gm, '').replace(/\n{3,}/g, '\n\n')
@@ -1319,7 +1335,7 @@ const PdfText = (function () {
     'pdf.min.mjs': 'ROxvARAn7nd5E4a2bBSHal/CniC/BDPAfGcm//chK3I=',
     'pdf.worker.min.mjs': 'vYiAUXiibHKduMAQeltjDLkA7AcPTYx1KaPkVTCv1B0=',
   };
-  const stop = msg => { const e = new Error(msg); e.forUser = true; throw e; };
+  const stop = (msg, cause) => { const e = new Error(msg); e.forUser = true; e.cause = cause; throw e; }; // cause: 원래 오류(오류 기록에 남긴다)
 
   async function fetchTool(name) {
     for (const host of HOSTS) {
@@ -1365,7 +1381,7 @@ const PdfText = (function () {
     } catch (e) {
       if (e.forUser) throw e;
       if (e.name === 'PasswordException') stop('암호가 걸린 PDF예요. 암호를 풀고 다시 저장한 뒤 골라 주세요.');
-      return stop('PDF를 읽지 못했어요. 글을 복사해서 붙여 넣어 주세요.');
+      return stop('PDF를 읽지 못했어요. 글을 복사해서 붙여 넣어 주세요.', e);
     } finally {
       if (doc) doc.destroy();
     }
@@ -2306,6 +2322,7 @@ const Rich = (function () {
         try { if (k !== 'covers') { localStorage.removeItem('jm_covers'); localStorage.setItem('jm_' + k, v); return true; } } catch (e2) { /* mem */ }
       }
       onlyMem.add(k);
+      if (!k.startsWith('errs')) noteErr('store', '기기에 적기', { message: '저장 공간이 부족하거나 막혀 있음: ' + k.split('_')[0] + ' ' + String(v).length + '자' });
       return false;
     },
     del(k) { delete mem[k]; onlyMem.delete(k); try { localStorage.removeItem('jm_' + k); } catch (e) { /* 무시 */ } },
@@ -2372,6 +2389,7 @@ const Rich = (function () {
     if (got.length) changed = true;
     saveCovers();
     keep();
+    sendErrors();
     return changed;
   }
   /** 최신 자료를 받아, 달라졌으면 보던 자리 그대로 다시 그린다. */
@@ -2453,6 +2471,55 @@ const Rich = (function () {
     dropRounds();
   }
 
+  // ---------- 오류 기록 ----------
+  // 앱에서 난 오류를 기기에 모아 두었다가 서버에 보낸다(src/Errors.js, 30일 보관). 인터넷이 없어서 난 것도 남도록 연결되면 보낸다. 화면에는 나오지 않는다.
+  // 글 내용, 비밀번호, 어느 책을 보고 있었는지는 담지 않는다. 화면 이름(home, write 등)만 적는다.
+  // kind — screen: 화면 오류, net: 서버에 닿지 못함, direct: 클라우드플레어에 바로 못 닿아 구글을 거침, server: 서버가 받지 못함, file: 파일 읽기, book: 문집 만들기, store: 기기 저장 공간
+  const BUILD = (document.querySelector('meta[name=build]') || {}).content || 'google';
+  const errKey = () => 'errs_' + (S.user ? S.user.name : ''); // 로그인 전에 난 것은 다음에 들어오는 사람의 것으로 보낸다
+  let errTimer, sendingErrors = false, storeNoted = false;
+  function noteErr(kind, action, e) {
+    try {
+      if (kind === 'store') { if (storeNoted) return; storeNoted = true; } // 저장이 막힌 기기에서는 적을 때마다 난다. 한 번만
+      const why = e && e.cause, name = x => (x && x.name && x.name !== 'Error' ? x.name + ': ' : '') + String((x && x.message) || x);
+      const x = {
+        kind: kind, action: String(action).slice(0, 40), message: (name(e) + (why ? ' ← ' + name(why) : '')).slice(0, 500),
+        stack: String((why && why.stack) || (e && e.stack) || '').slice(0, 1500), screen: S.where ? S.where.v : '', build: BUILD, device: device(),
+      };
+      const list = readJson(errKey()) || [], old = list.find(v => ['kind', 'action', 'message', 'screen', 'build'].every(k => v[k] === x[k]));
+      if (old) { old.n++; old.at = Date.now(); } else list.push(Object.assign(x, { id: newId(), at: Date.now(), n: 1 }));
+      store.set(errKey(), JSON.stringify(list.slice(-30)));
+      clearTimeout(errTimer);
+      errTimer = setTimeout(sendErrors, 3000);
+    } catch (e2) { /* 오류를 적다가 난 오류로 앱을 멈추지 않는다 */ }
+  }
+  function sendErrors() {
+    if (sendingErrors || !S.user || S.user.mustChange) return;
+    const key = errKey(), early = readJson('errs_');
+    if (early) { store.set(key, JSON.stringify((readJson(key) || []).concat(early.map(x => Object.assign(x, { device: device() }))).slice(-30))); store.del('errs_'); }
+    const list = readJson(key) || [];
+    if (!list.length) return;
+    sendingErrors = true;
+    call('logErrors', { list: list }).then(() => {
+      // 보내는 동안 또 난 것은 남긴다. 같은 번호(id)로 다시 보내면 서버가 횟수만 고친다
+      const left = (readJson(key) || []).filter(x => !list.some(s => s.id === x.id && s.n === x.n));
+      if (left.length) store.set(key, JSON.stringify(left)); else store.del(key);
+    }, () => { /* 다음에 다시 */ }).finally(() => { sendingErrors = false; });
+  }
+  /** 잡아서 안내한 오류 가운데 앱의 잘못인 것(TypeError 등)만 남긴다. 우리가 쓴 안내 글(Error)과 창을 그냥 닫은 것은 뺀다. */
+  function oops(action, e) {
+    if (e && !e.known && e.name !== 'Error' && e.name !== 'AbortError') noteErr('screen', action, e);
+    return e;
+  }
+  /** 아무도 잡지 않은 오류(Index.html이 받아 준다) */
+  function caught(ev) {
+    const e = ev.reason || ev.error || { message: ev.message, stack: (ev.filename || '') + ':' + (ev.lineno || '') };
+    const text = String(e.message || e) + '\n' + String(e.stack || '');
+    // 브라우저가 스스로 알리는 것, 다른 곳(확장 프로그램, 카카오톡 등)이 끼워 넣은 스크립트의 것은 뺀다
+    if (e.known || e.name === 'AbortError' || /ResizeObserver loop|^Script error\.?\s|-extension:\/\//.test(text)) return;
+    noteErr('screen', '화면', e);
+  }
+
   // 서버는 클라우드플레어(worker/, 빠르다). ''로 비우면 예전처럼 구글 서버(Code.js)로 간다(README '구글로 되돌리기').
   // 클라우드플레어에 바로 닿지 않으면 구글 서버로 보낸다: 옮긴 뒤의 구글은 받은 요청을 클라우드플레어에 대신 전하고,
   // 거기도 안 되면 읽기만 시트 사본으로 답한다. 저장은 시간이 다 되어 끊은 것(AbortError)이 아니면 구글로 한 번 더 보낸다.
@@ -2474,11 +2541,17 @@ const Rich = (function () {
       return r.json().catch(() => { throw Object.assign(new Error('답을 읽지 못함'), { sent: true }); });
     }, e => { throw Object.assign(e, { sent: e.name === 'AbortError' }); }).finally(() => clearTimeout(timer));
   }
+  /** 남길 만한 연결 실패인지. 인터넷이 꺼져 있거나 앱을 내려 둔 동안 새 자료를 못 받은 것은 흔한 일이라 뺀다. 저장은 늘 남긴다. */
+  const worth = action => /^(save|delete|restore)/.test(action) || (navigator.onLine !== false && !document.hidden);
   function send(action, token, payload) {
     if (!API || !direct) return viaGoogle(action, token, payload);
     return viaApi(action, token, payload).catch(e => {
-      if (!e.sent && location.hostname.endsWith('googleusercontent.com')) direct = false; // 예전 구글 주소 화면에서 막힘
-      if (READS.test(action) || !e.sent) return viaGoogle(action, token, payload);
+      const google = location.hostname.endsWith('googleusercontent.com');
+      if (!e.sent && google) direct = false; // 예전 구글 주소 화면에서 막힘
+      if (READS.test(action) || !e.sent) return viaGoogle(action, token, payload).then(res => { // 구글로도 안 되면 call()이 한 줄로 남긴다
+        if (!google && action !== 'logErrors' && worth(action)) noteErr('direct', action, e);
+        return res;
+      });
       throw e;
     });
   }
@@ -2498,9 +2571,15 @@ const Rich = (function () {
         const err = new Error(res ? res.error : '응답이 없어요. 다시 해 주세요.');
         err.code = res && res.code;
         err.data = res && res.data;
+        err.known = true;
+        // 서버 안에서 난 오류는 서버가 남긴다. 구글을 거치다 막혔거나 답이 이상한 것은 여기서만 안다
+        if (action !== 'logErrors' && (!res || err.code === 'BUSY' || (err.code === 'SERVER' && /저장할 수 없/.test(err.message)))) noteErr('server', action, err);
         if (err.code === 'LOGIN' && S.user) loginLost(err.message);
         reject(err);
-      }, () => reject(Object.assign(new Error('연결이 잘 되지 않아요. 인터넷을 확인하고 다시 해 주세요.'), { offline: true })));
+      }, e => {
+        if (action !== 'logErrors' && worth(action)) noteErr('net', action, e);
+        reject(Object.assign(new Error('연결이 잘 되지 않아요. 인터넷을 확인하고 다시 해 주세요.'), { offline: true, known: true }));
+      });
     });
   }
   /** 기기에 둔 회차 사본에서 바뀐 곳만 고친다. 꼬리표(t)를 떼어 두면 서버가 그 회차를 새로 보내 준다. */
@@ -2571,6 +2650,13 @@ const Rich = (function () {
   const PHONE = IOS || /Android/.test(UA);
   const KAKAO = /KAKAOTALK/i.test(UA);
   const asApp = () => navigator.standalone === true || matchMedia('(display-mode: standalone)').matches; // 홈 화면 아이콘으로 열었는지
+  /** 오류 기록에 적을 기기: '아이폰 18.2 홈 화면 앱' */
+  function device() {
+    const v = re => ((re.exec(UA) || [])[1] || '').replace(/_/g, '.');
+    const what = IOS ? (/iPhone/.test(UA) ? '아이폰 ' : '아이패드 ') + (v(/OS (\d+[_\d]*) like/) || v(/Version\/([\d.]+)/)) : /Android/.test(UA) ? '안드로이드 ' + v(/Android ([\d.]+)/) : /Windows/.test(UA) ? '윈도우' : /Macintosh/.test(UA) ? '맥' : '기타';
+    const how = asApp() ? '홈 화면 앱' : KAKAO ? '카카오톡' : /SamsungBrowser/.test(UA) ? '삼성 인터넷' : /Edg/.test(UA) ? '엣지' : /CriOS|Chrome/.test(UA) ? '크롬 ' + v(/(?:CriOS|Chrome)\/(\d+)/) : /Safari/.test(UA) ? '사파리' : '';
+    return (what.trim() + ' ' + how).trim();
+  }
   const WEB = /(^|\.)github\.io$|^localhost$|^127\./.test(location.hostname) ? location.origin + location.pathname : 'https://jsw4795.github.io/munhakdang/';
   /** 글이나 모임으로 바로 가는 주소. 글 내용이나 로그인 정보는 넣지 않는다. */
   const linkTo = (no, member) => WEB + '#r=' + no + (member ? '&m=' + encodeURIComponent(member) : '');
@@ -2645,6 +2731,7 @@ const Rich = (function () {
     try {
       await fn();
     } catch (e) {
+      oops(before, e);
       if (box && box.isConnected) box.textContent = e.message; else toast(e.message);
     } finally {
       btn.disabled = false;
@@ -2752,6 +2839,7 @@ const Rich = (function () {
       done(d);
       if (key && !still) S.redraw = again;
     } catch (e) {
+      oops(action, e);
       if (seq !== S.seq || !S.user) return;
       if (spare) return spare();
       view.innerHTML = '<p class="error">' + esc(e.message) + '</p><button class="btn" id="retry">다시 불러오기</button>';
@@ -3634,14 +3722,14 @@ const Rich = (function () {
       fixReview(x);
       toast('되살렸어요.');
       go('round', { no: x.no, member: x.member }, S.where && S.where.v === 'round');
-    } catch (e) { toast(e.message); }
+    } catch (e) { toast(oops('되살리기', e).message); }
   }
 
   /** 고치기 전의 글들. 서버가 최근 다섯 벌을 보관한다. */
   async function oldVersions(x, btn) {
     btn.disabled = true;
     let list;
-    try { list = (await call('history', { id: x.id })).versions; } catch (e) { return toast(e.message); } finally { btn.disabled = false; }
+    try { list = (await call('history', { id: x.id })).versions; } catch (e) { return toast(oops('고치기 전 글', e).message); } finally { btn.disabled = false; }
     if (!list.length) return toast('남아 있는 고치기 전 글이 없어요.');
     const name = v => (v.at ? fmtDate(v.at.slice(0, 10)) + ' ' + v.at.slice(11, 16) : '예전 글');
     let i = 0;
@@ -3657,7 +3745,7 @@ const Rich = (function () {
         fixReview(saved);
         toast('되돌렸어요. 바로 전의 글도 ‘고치기 전 글’에 남아 있어요.');
         return go('round', { no: x.no, member: x.member }, true);
-      } catch (e) { return toast(e.message); }
+      } catch (e) { return toast(oops('이 글로 되돌리기', e).message); }
     }
   }
 
@@ -3911,7 +3999,7 @@ const Rich = (function () {
       try {
         const all = readJson('round_' + to.no) || await call('round', { no: to.no });
         base = all.reviews.find(v => v.id === posted.id).updatedAt;
-      } catch (e) { return toast(e.message); }
+      } catch (e) { return toast(oops('이 글로 이어 쓰기', e).message); }
     }
     const key = draftKey(to.no, to.member, posted && posted.id), now = readJson(key);
     const others = [];
@@ -4121,6 +4209,7 @@ const Rich = (function () {
         toast('글을 불러왔어요. 확인하고 저장해 주세요.');
         if (about) { $('#fileNote').textContent = about; $('#fileNote').hidden = false; }
       } catch (e) {
+        noteErr('file', '파일 읽기 ' + ((/\.\w{1,5}$/.exec(f.name) || [''])[0]) + ' ' + Math.ceil(f.size / 1024) + 'KB', e); // 파일 이름은 적지 않는다
         box.textContent = e.message;
         box.scrollIntoView({ block: 'center' });
       } finally {
@@ -4431,7 +4520,7 @@ const Rich = (function () {
       const f = $('#bkFile').files[0];
       $('#bkFile').value = '';
       if (!f) return;
-      try { cover = await shrink(f); showCover(); } catch (e) { toast(e.message); }
+      try { cover = await shrink(f); showCover(); } catch (e) { noteErr('file', '표지 사진', e); toast(e.message); }
     };
     $('#bkDrop').onclick = () => { cover = ''; showCover(); };
     /** 이상한 날짜나 번호는 한 번 물어본다. */
@@ -4513,7 +4602,7 @@ const Rich = (function () {
       keep();
       toast('제' + r.no + '회를 되살렸어요.');
       go('round', { no: r.no });
-    } catch (e) { toast(e.message); }
+    } catch (e) { toast(oops('회차 되살리기', e).message); }
   }
 
   /** 지운 글 보기. 회원은 자기 글, 관리자는 모두와 지운 회차까지 */
@@ -4633,7 +4722,7 @@ const Rich = (function () {
             file = f;
             sub.innerHTML = '<b class="ready">다 모았어요. 한 번 더 누르면 저장하거나 보낼 수 있어요.</b>';
           } else handOver(f);
-        } catch (e) { sub.textContent = sub0; toast(e.message); } finally {
+        } catch (e) { sub.textContent = sub0; toast(oops('내려받기', e).message); } finally {
           b.disabled = false;
           sub.classList.remove('busy');
         }
@@ -4731,6 +4820,7 @@ const Rich = (function () {
         btn.disabled = false;
         btn.textContent = 'PDF 만들기';
       } catch (e) {
+        oops('문집 엮기', e);
         if (!here()) return;
         err.textContent = e.message;
         btn.disabled = false;
@@ -4763,6 +4853,7 @@ const Rich = (function () {
         btn.textContent = '저장하기 · 보내기';
         toast('다 엮었어요. 한 번 더 눌러 주세요.');
       } catch (e) {
+        noteErr('book', '문집 PDF', e);
         if (!here()) return;
         view.querySelector('.error').textContent = '문집을 만들지 못했어요. 다시 해 주세요.';
         btn.textContent = '다시 엮기';
@@ -4803,6 +4894,9 @@ const Rich = (function () {
   addEventListener('resize', () => { if (S.refit && $('#heroBox')) S.refit(); });
 
   // ---------- 시작 ----------
+  const waitingErrs = window.jmErrs;
+  window.jmErrs = { push: caught }; // 이제부터 나는 오류는 바로
+  if (Array.isArray(waitingErrs)) waitingErrs.forEach(caught);
   $('#home').onclick = () => S.user && go('home');
   $('#me').onclick = () => go('me');
   $('#back').onclick = () => { if (S.where && S.where.d > 0) history.back(); else go('home', null, true); };
@@ -4885,6 +4979,7 @@ const Rich = (function () {
         enter();
       } else freshen(d);
     } catch (e) {
+      oops('앱 열기', e);
       if (early) { S.at = 0; if (e.offline) wentOff(); return toast(e.message); }
       view.innerHTML = '<p class="error">' + esc(e.message) + '</p><button class="btn">다시 불러오기</button>';
       view.querySelector('.btn').onclick = () => start(hash);
