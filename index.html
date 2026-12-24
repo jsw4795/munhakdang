@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-  <meta name="build" content="my014i30">
+  <meta name="build" content="my0z59v4">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
   <title>정씨문학당</title>
   <meta name="robots" content="noindex, nofollow">
@@ -3641,12 +3641,12 @@ const Rich = (function () {
     btn.disabled = true;
     let list;
     try { list = (await call('history', { id: x.id })).versions; } catch (e) { return toast(e.message); } finally { btn.disabled = false; }
-    if (!list.length) return toast('보관된 이전 글이 없어요.');
+    if (!list.length) return toast('남아 있는 고치기 전 글이 없어요.');
     const name = v => (v.at ? fmtDate(v.at.slice(0, 10)) + ' ' + v.at.slice(11, 16) : '예전 글');
     let i = 0;
     for (;;) {
       const v = list[i];
-      const got = await choose('이전 글 ' + (i + 1) + ' / ' + list.length + ' · ' + name(v), [['back', '이 글로 되돌리기', '']].concat(i + 1 < list.length ? [['older', '더 이전 글', 'sub']] : [], i ? [['newer', '더 나중 글', 'sub']] : [], [['', '닫기', 'sub']]),
+      const got = await choose('고치기 전 글 ' + (i + 1) + ' / ' + list.length + ' · ' + name(v), [['back', '이 글로 되돌리기', '']].concat(i + 1 < list.length ? [['older', '더 예전 글', 'sub']] : [], i ? [['newer', '더 나중 글', 'sub']] : [], [['', '닫기', 'sub']]),
         '<div class="text" data-font="' + esc(v.font) + '">' + Rich.html(v.body, v.marks || []) + '</div>');
       if (got === 'older') { i++; continue; }
       if (got === 'newer') { i--; continue; }
@@ -3654,7 +3654,7 @@ const Rich = (function () {
       try {
         const saved = await call('saveReview', { id: x.id, no: x.no, member: x.member, body: v.body, marks: v.marks || [], font: v.font, baseUpdatedAt: x.updatedAt });
         fixReview(saved);
-        toast('이전 글로 되돌렸어요.');
+        toast('되돌렸어요. 바로 전의 글도 ‘고치기 전 글’에 남아 있어요.');
         return go('round', { no: x.no, member: x.member }, true);
       } catch (e) { return toast(e.message); }
     }
@@ -3716,8 +3716,8 @@ const Rich = (function () {
     const changed = x.updatedAt && x.updatedAt !== x.createdAt;
     const by = x.updatedBy && x.updatedBy !== x.member ? x.updatedBy + '님이 ' : '';
     return '<article class="essay" data-member="' + esc(x.member) + '"><div class="line"><h3>' + esc(x.member) + '</h3>' +
-      '<span class="muted">' + esc(fmtDate(day)) + (changed && (last !== day || by) ? '<small>' + esc(by) + '고침 ' + esc(shortDate(last)) + '</small>' : '') + '</span></div>' +
-      '<div class="own noprint">' + (can ? '<button class="link" data-edit="' + esc(x.id) + '">고치기</button>' + (changed ? '<button class="link" data-old="' + esc(x.id) + '">이전 글</button>' : '') + '<button class="link del" data-del="' + esc(x.id) + '">삭제</button>' : '') +
+      '<span class="muted">' + esc(fmtDate(day)) + (changed && (last !== day || by) ? '<small>' + esc(by + shortDate(last)) + ' 고침</small>' : '') + '</span></div>' +
+      '<div class="own noprint">' + (can ? '<button class="link" data-edit="' + esc(x.id) + '">고치기</button>' + (x.old ? '<button class="link" data-old="' + esc(x.id) + '">고치기 전 글</button>' : '') + '<button class="link del" data-del="' + esc(x.id) + '">삭제</button>' : '') +
       '<button type="button" class="link size" data-size aria-label="글자 크기 바꾸기">글자 크기</button></div>' +
       '<div class="text" data-font="' + esc(x.font) + '">' + Rich.html(x.body, x.marks) + '</div></article>';
   }
@@ -4176,7 +4176,7 @@ const Rich = (function () {
       go('write', { no: no, member: member, id: old ? old.id : undefined }, true);
     };
 
-    /** 저장이 막혔을 때(그 자리에 다른 글이 있거나, 그사이 누가 고쳤을 때) 어떻게 할지 묻는다. 내 글로 바꾸면 앞의 글은 '이전 글'에 남는다. */
+    /** 저장이 막혔을 때(그 자리에 다른 글이 있거나, 그사이 누가 고쳤을 때) 어떻게 할지 묻는다. 내 글로 바꾸면 앞의 글은 '고치기 전 글'에 남는다. */
     async function settle(e, sent) {
       const c = e.data && e.data.current;
       if (!c || !/^(CONFLICT|DUPLICATE)$/.test(e.code)) throw e;
