@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-  <meta name="build" content="my19lsnx">
+  <meta name="build" content="my1atcfy">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
   <title>정씨문학당</title>
   <meta name="robots" content="noindex, nofollow">
@@ -150,6 +150,12 @@ if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.se
   .note.go { display: flex; justify-content: space-between; align-items: center; gap: 14px; width: 100%; margin: 0 0 10px; text-align: left; line-height: 1.45; }
   .note.go > b { flex: none; color: var(--green); text-decoration: underline; text-underline-offset: 5px; }
 
+  /* 새해 첫 달의 지난해 문집(App.html yearHtml) */
+  .yearbook { display: flex; align-items: center; gap: 20px; width: 100%; padding: 18px 20px; border-radius: 16px; text-align: left; background: linear-gradient(100deg, #f3e6c2, #fbf5e3); border: 1px solid var(--gold); }
+  .yearbook .spine { flex: none; display: grid; place-items: center; width: 58px; height: 84px; border-radius: 2px 6px 6px 2px; color: var(--gold); font: 700 17px/1 var(--serif); background: linear-gradient(90deg, rgba(0, 0, 0, .28), transparent 9px), var(--green); box-shadow: 3px 3px 0 #fffdf6, 4px 4px 0 #d8ceb6, 0 10px 16px -8px rgba(33, 59, 48, .6); }
+  .yearbook b { display: block; font-family: var(--serif); font-size: calc(20px * var(--t, 1)); line-height: 1.35; }
+  .yearbook small { display: block; color: var(--muted); font-size: calc(15px * var(--t, 1)); }
+  .yearbook em { display: inline-block; margin-top: 4px; font-style: normal; font-weight: 700; color: var(--green); text-decoration: underline; text-underline-offset: 5px; }
   /* 네 사람 */
   #tops:not(:empty) { margin-bottom: 18px; }
   .off { margin: 0 0 14px; }
@@ -188,7 +194,6 @@ if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.se
   #another { position: absolute; top: 8px; right: 6px; width: 46px; height: 46px; border-radius: 50%; color: var(--muted); font-size: calc(20px * var(--t, 1)); }
   .us .first { text-align: center; font-size: calc(15px * var(--t, 1)); margin: 6px 0 0; }
   .us .thick { margin: 0; padding: 15px 0; border-top: 1px solid var(--line); text-align: center; font-size: calc(16px * var(--t, 1)); }
-  #make { width: 100%; min-height: 54px; border-top: 1px solid var(--line); color: var(--green); font-weight: 700; font-size: calc(17px * var(--t, 1)); }
   .bound { margin: 26px 0 8px; }
   .bound b { font-size: calc(30px * var(--t, 1)); }
   .us .thick b { font-family: var(--serif); color: var(--green); }
@@ -240,6 +245,7 @@ if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.se
 
   /* 목록 */
   .year { font-size: calc(17px * var(--t, 1)); color: var(--muted); margin: 34px 0 2px; }
+  .year { display: flex; justify-content: space-between; align-items: center; min-height: 48px; } .year .link { padding: 0; font-family: -apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif; }
   .list { list-style: none; margin: 0; padding: 0; }
   .list li + li { border-top: 1px solid var(--line); }
   .list button { width: 100%; text-align: left; padding: 18px 0; display: grid; grid-template-columns: 58px 1fr; column-gap: 18px; align-items: center; }
@@ -573,6 +579,20 @@ if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.se
   .pg-band.dark { background: linear-gradient(90deg, rgba(10, 20, 15, .5), rgba(10, 20, 15, .15) 26px, transparent 70px); }
   .pg-band.fold { background: linear-gradient(90deg, rgba(0, 0, 0, .4), rgba(255, 255, 255, .1) 34px, transparent 120px); }
   @media (prefers-reduced-motion: reduce) { *:not(.finding i) { transition: none !important; animation: none !important; } }
+  /* 문집 읽어 보기(App.html showBookRead): 표지와 차례는 종이 한 장처럼 */
+  @media screen {
+    .reading .front, .reading .toc { background: #fffefa; border: 1px solid var(--line); border-radius: 3px 8px 8px 3px; box-shadow: 0 14px 28px -18px rgba(33, 59, 48, .5); }
+    .reading .front { display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 66vh; padding: 30px 20px; text-align: center; font-family: var(--serif); }
+    .reading .front p { margin: 0; } .reading .front h1 { font-size: calc(44px * var(--t, 1)); margin: 8px 0; }
+    .reading .front .yr { font-size: calc(26px * var(--t, 1)); color: var(--green); } .reading .front .by { margin-top: 15vh; color: var(--muted); }
+    .reading .toc { margin-top: 22px; padding: 26px 20px 14px; scroll-margin-top: 12px; } .reading .toc h2 { margin: 0 0 10px; }
+    .reading .toc ol { list-style: none; margin: 0; padding: 0; } .reading .toc li + li { border-top: 1px solid var(--line); }
+    .reading .toc button { display: grid; grid-template-columns: auto 1fr; column-gap: 12px; align-items: baseline; width: 100%; min-height: 56px; padding: 10px 0; text-align: left; }
+    .reading .toc span { font-size: calc(15px * var(--t, 1)); color: var(--green); font-weight: 600; } .reading .toc b { font-family: var(--serif); }
+    .reading .toc i { grid-column: 2; font-style: normal; font-size: calc(15px * var(--t, 1)); color: var(--muted); }
+    .reading .vol { margin-top: 56px; padding-top: 30px; border-top: 1px solid var(--line); }
+    .reading #top { margin-top: 40px; }
+  }
   .bindery { display: none; } /* 문집(App.html showBook): 인쇄할 때만 보인다 */
   @page { size: A4; margin: 24mm 22mm; @bottom-center { content: counter(page); font-size: 10pt; color: #666; } }
   @page :first { @bottom-center { content: none; } }
@@ -580,6 +600,7 @@ if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.se
     body { background: #fff; color: #000; font-size: 11pt; }
     *, *::before { animation: none !important; transition: none !important; } /* 나타나는 움직임의 첫 장면(투명)이 찍히지 않게 */
     .bindery { display: block; }
+    .toc button { display: contents; }
     .front { text-align: center; padding-top: 62mm; font-family: var(--serif); }
     .front h1 { font-size: 40pt; margin: 6mm 0; }
     .front p { font-size: 15pt; margin: 0; }
@@ -593,8 +614,8 @@ if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.se
     .toc b { flex: 1; font-family: var(--serif); font-size: 13pt; }
     .toc i { font-style: normal; color: #555; }
     .vol { break-before: page; }
-    .bindery .title { padding: 0; } /* 책 소개는 한 장에 들어가게 */
-    .bindery .title .bk { width: 42mm; margin-bottom: 6mm; }
+    .bindery .title, .reading .title { padding: 0; } /* 책 소개는 한 장에 들어가게 */
+    .bindery .title .bk, .reading .title .bk { width: 42mm; margin-bottom: 6mm; }
     .meet { break-inside: avoid; }
     .top, nav, #toast, .backrow, .noprint, .about > summary { display: none !important; }
     .about { border: 0; background: none; }
@@ -2758,7 +2779,7 @@ const Rich = (function () {
   const VIEWS = {
     home: showHome, history: showHistory, round: showRound, write: showWrite,
     search: showSearch, editRound: showEditRound, me: showMe, install: showInstall, book: showBook,
-    mine: showMine, drafts: showDrafts, trash: showTrash,
+    bookRead: showBookRead, mine: showMine, drafts: showDrafts, trash: showTrash,
   };
 
   function go(name, arg, replace) {
@@ -2784,7 +2805,7 @@ const Rich = (function () {
     const name = VIEWS[state && state.v] ? state.v : 'home';
     S.where = { v: name, a: state ? state.a : null, d: (state && state.d) || 0 };
     document.querySelectorAll('dialog[open]').forEach(d => d.close()); // 뒤로 가기를 누르면 열린 창도 닫는다
-    const tab = { round: 'history', editRound: 'history', mine: 'history', book: 'history' }[name] || name;
+    const tab = { round: 'history', editRound: 'history', mine: 'history', book: 'history', bookRead: 'history' }[name] || name;
     document.querySelectorAll('#nav button').forEach(b => {
       const on = b.dataset.go === tab;
       b.classList.toggle('on', on);
@@ -3065,7 +3086,6 @@ const Rich = (function () {
       '<p class="first muted">' + Number(y0) + '년 ' + m0 + '월 ' + d0 + '일 첫 모임부터</p>' +
       '<div class="nums">' + num(met.filter(r => r.book).length, '권', '함께 읽은 책') + num(d.reviews.length, '편', '함께 쓴 글') + num(pages, '쪽', '책으로 엮으면') + '</div>' +
       (pages >= 100 ? '<p class="thick">우리 글을 묶으면 <b>' + (pages >= 250 ? '단행본 ' + (Math.round(pages / 250 * 10) / 10) + '권' : '얇은 책 한 권') + '</b> 두께예요</p>' : '') +
-      '<button type="button" id="make">문집 PDF 만들기</button>' +
       '</section>';
   }
 
@@ -3087,6 +3107,14 @@ const Rich = (function () {
     return '<button type="button" class="note go" data-news="' + x.no + '" data-by="' + esc(x.member) + '"><span>' + (list.length > 1
       ? '<b class="new">새 글 ' + list.length + '편</b> ' + [...new Set(list.map(v => v.member))].map(m => esc(m) + '님').join(', ')
       : newTag + ' ' + esc(x.member) + '님이 제' + x.no + '회 『' + esc(bookOf(roundOf(x.no))) + '』에 썼어요') + '</span><b>읽기</b></button>';
+  }
+
+  /** 새해 첫 달에는 지난해 문집이 나왔다고 알린다(12월 모임 글까지 모이게 연말이 아니라 1월에). 한 번 열면 그 사람의 그 기기에서는 사라진다. */
+  const yearKey = () => 'yearbook_' + S.user.name;
+  function yearHtml(d) {
+    const y = String(Number(d.today.slice(0, 4)) - 1), rounds = d.rounds.filter(r => (r.date || '').startsWith(y)), n = d.reviews.filter(x => rounds.some(r => r.no === x.no)).length;
+    if (d.today.slice(5, 7) !== '01' || !n || store.get(yearKey()) === y) return '';
+    return '<button type="button" class="yearbook" data-year="' + y + '"><span class="spine" aria-hidden="true">' + y + '</span><span><b>' + y + '년 문집이 나왔어요</b><small>책 ' + rounds.filter(r => r.book).length + '권, 우리가 쓴 글 ' + n + '편</small><em>열어 보기</em></span></button>';
   }
 
   /** 저장을 누르지 않은 글. 카드의 단추가 이미 알려 주는 것(다음 모임에 새로 쓰던 글)은 뺀다. 여러 편이면 한 장으로 */
@@ -3143,7 +3171,7 @@ const Rich = (function () {
     view.innerHTML = (S.user.admin && sheetStuck(d.sheet) ? '<div class="note warn"><b>구글 시트 사본이 멈췄어요.</b> ' + (d.sheet.okAt ? esc(whenText(d.sheet.okAt)) + ' 뒤로' : '한동안') + ' 시트에 옮겨 적지 못하고 있어요. 앱은 그대로 쓸 수 있으니, 만든 사람에게 알려 주세요.</div>' : '') +
       (S.off ? '<p class="muted small off">인터넷에 연결되지 않아 ' + (S.got ? esc(whenText(S.got)) + '에 ' : '전에 ') + '받아 둔 내용이에요.</p>' : '') +
       // 알림은 한 번에 한 장만(다음 모임 카드가 첫 화면 밖으로 밀리지 않게). 새 글은 읽으면 사라지므로 먼저 보인다
-      '<div id="tops">' + (newsHtml(d) || leftHtml(d) || installHint()) + '</div>' +
+      '<div id="tops">' + (newsHtml(d) || leftHtml(d) || yearHtml(d) || installHint()) + '</div>' +
       (r ? '<div id="heroBox"></div>' +
       (d.rounds.length > 1 ? '<div class="shelfbox"><div class="shelf" role="group" aria-label="다른 모임 보기">' +
         d.rounds.map(x => '<button type="button" data-pick="' + x.no + '" aria-label="제' + x.no + '회 ' + esc(bookOf(x)) + (roundHasNew(x.no) ? ', 새 글 있음' : '') + '">' + bk(x) + '<small>' + x.no + '회' + (roundHasNew(x.no) ? '<i class="dot" aria-hidden="true"></i>' : '') + '</small></button>').join('') + '</div>' +
@@ -3330,6 +3358,7 @@ const Rich = (function () {
     view.querySelectorAll('[data-news]').forEach(b => {
       b.onclick = () => go('round', { no: Number(b.dataset.news), member: b.dataset.by });
     });
+    if ($('.yearbook')) $('.yearbook').onclick = () => { const y = $('.yearbook').dataset.year; store.set(yearKey(), y); go('book', { year: y }); };
     if ($('#hintGo')) $('#hintGo').onclick = () => { store.set('hint', '1'); go('install'); };
     if ($('#hintNo')) $('#hintNo').onclick = () => { store.set('hint', '1'); $('#hintNo').closest('.note').remove(); };
     const bindLine = () => {
@@ -3364,10 +3393,10 @@ const Rich = (function () {
     });
     view.innerHTML = '<h1>함께 읽은 책</h1><div class="chips top" role="group" aria-label="한 사람의 글만 보기">' +
       S.members.map(m => '<button type="button" data-mine="' + esc(m) + '">' + (m === S.user.name ? '내 글' : esc(m) + '님 글') + '</button>').join('') + '</div>' +
-      (years.map(g => '<h2 class="year">' + g.y + '</h2><ul class="list">' + g.items.map(roundItem).join('') + '</ul>').join('') || '<p class="empty">아직 등록된 모임이 없어요.</p>') + usHtml(d) +
+      (years.map(g => '<h2 class="year">' + g.y + (g.items.some(r => r.date && d.reviews.some(x => x.no === r.no)) ? '<button type="button" class="link" data-year="' + g.y.slice(0, 4) + '" aria-label="' + g.y + ' 문집 만들기">문집 만들기</button>' : '') + '</h2><ul class="list">' + g.items.map(roundItem).join('') + '</ul>').join('') || '<p class="empty">아직 등록된 모임이 없어요.</p>') + usHtml(d) +
       (S.user.admin ? '<br><button class="btn sub" id="nw">새 회차 등록</button>' : '');
     if ($('#nw')) $('#nw').onclick = () => go('editRound');
-    if ($('#make')) $('#make').onclick = () => go('book');
+    view.querySelectorAll('[data-year]').forEach(b => { b.onclick = () => go('book', { year: b.dataset.year }); });
     view.querySelectorAll('[data-mine]').forEach(b => { b.onclick = () => go('mine', { who: b.dataset.mine }); });
     bindItems();
     loadCovers(d.rounds);
@@ -3617,6 +3646,17 @@ const Rich = (function () {
       (r.rec ? '<p class="rec"><b>' + esc(r.rec) + '</b> 추천</p>' : '');
   }
 
+  /** '외 몇 명'을 누르면 모두 펼친다 */
+  function bindCredit() {
+    view.querySelectorAll('.credit button').forEach(b => {
+      b.onclick = () => {
+        const open = b.getAttribute('aria-expanded') !== 'true';
+        b.setAttribute('aria-expanded', open);
+        b.textContent = open ? b.dataset.all : b.dataset.short;
+      };
+    });
+  }
+
   /** 모임: 달력 한 장, 시각과 장소, 함께한 사람 */
   function meetHtml(r) {
     const icon = d => '<svg viewBox="0 0 24 24" aria-hidden="true">' + d + '</svg>';
@@ -3653,13 +3693,7 @@ const Rich = (function () {
         (d.reviews.length ? d.reviews.map(essay).join('') + '<div class="after noprint"><button type="button" class="link" id="tell">이 글을 카카오톡 등으로 알리기</button></div><button class="btn sub noprint" id="next"></button>' : '<p class="empty">아직 올라온 독후감이 없어요.</p>');
       if (d.reviews.some(x => x.font !== FONTS[0] || x.marks.some(m => /\d/.test(m[2])))) loadFonts();
       loadCovers([r]);
-      view.querySelectorAll('.credit button').forEach(b => {
-        b.onclick = () => {
-          const open = b.getAttribute('aria-expanded') !== 'true';
-          b.setAttribute('aria-expanded', open);
-          b.textContent = open ? b.dataset.all : b.dataset.short;
-        };
-      });
+      bindCredit();
       const show = (who, jump) => {
         view.querySelectorAll('.essay').forEach(e => e.classList.toggle('off', e.dataset.member !== who));
         view.querySelectorAll('[data-who]').forEach(b => {
@@ -3800,15 +3834,16 @@ const Rich = (function () {
     }
   }
 
-  function essay(x) {
+  /** plain: 문집처럼 글만(고치기, 글자 크기 단추 없이) */
+  function essay(x, plain) {
     const can = S.user.admin || x.member === S.user.name;
     const day = x.createdAt.slice(0, 10), last = (x.updatedAt || '').slice(0, 10);
     const changed = x.updatedAt && x.updatedAt !== x.createdAt;
     const by = x.updatedBy && x.updatedBy !== x.member ? x.updatedBy + '님이 ' : '';
     return '<article class="essay" data-member="' + esc(x.member) + '"><div class="line"><h3>' + esc(x.member) + '</h3>' +
       '<span class="muted">' + esc(fmtDate(day)) + (changed && (last !== day || by) ? '<small>' + esc(by + shortDate(last)) + ' 고침</small>' : '') + '</span></div>' +
-      '<div class="own noprint">' + (can ? '<button class="link" data-edit="' + esc(x.id) + '">고치기</button>' + (x.old ? '<button class="link" data-old="' + esc(x.id) + '">고치기 전 글</button>' : '') + '<button class="link del" data-del="' + esc(x.id) + '">삭제</button>' : '') +
-      '<button type="button" class="link size" data-size aria-label="글자 크기 바꾸기">글자 크기</button></div>' +
+      (plain ? '' : '<div class="own noprint">' + (can ? '<button class="link" data-edit="' + esc(x.id) + '">고치기</button>' + (x.old ? '<button class="link" data-old="' + esc(x.id) + '">고치기 전 글</button>' : '') + '<button class="link del" data-del="' + esc(x.id) + '">삭제</button>' : '') +
+      '<button type="button" class="link size" data-size aria-label="글자 크기 바꾸기">글자 크기</button></div>') +
       '<div class="text" data-font="' + esc(x.font) + '">' + Rich.html(x.body, x.marks) + '</div></article>';
   }
   document.addEventListener('click', e => {
@@ -4775,23 +4810,63 @@ const Rich = (function () {
   // 휴대폰: 앱이 PDF 파일을 직접 만들어(Bind.html) 저장·보내기 창에 넘긴다. 아이폰 홈 화면 앱에서는 인쇄 화면이 뜨지 않는다.
   // 어느 쪽이든 글꼴과 표지를 다 받은 뒤에만 단추를 누를 수 있게 한다.
   const FAMILY = ['Gowun Batang', 'Gowun Dodum', 'Nanum Myeongjo', 'Gaegu', 'Hi Melody', 'Nanum Pen Script']; // FONTS와 같은 순서
-  function showBook() {
-    const ready = S.data.rounds.filter(r => S.data.reviews.some(x => x.no === r.no)).sort((a, b) => a.no - b.no);
+  /** 문집에 들어갈 회차(글이 있는 것, 앞 회차부터). year가 ''이면 모두 */
+  const bookRounds = year => S.data.rounds.filter(r => S.data.reviews.some(x => x.no === r.no) && (r.date || '').startsWith(year)).sort((a, b) => a.no - b.no);
+  /** 그 회차들의 글. 기기에 받아 둔 것이 없으면 받는다. */
+  const volumes = rounds => Promise.all(rounds.map(r => readJson('round_' + r.no) || call('round', { no: r.no })));
+  /** 문집 한 권: 표지, 차례, 회차마다 책 소개와 글. 컴퓨터의 인쇄와 '읽어 보기'가 함께 쓴다. link: 차례를 누르면 그 책으로 */
+  const bookHtml = (all, y, link) => '<section class="front"><p>정씨문학당</p><h1>독서문집</h1>' + (y ? '<p class="yr">' + y + '</p>' : '') +
+    '<p class="by">' + S.members.filter(m => all.some(d => d.reviews.some(x => x.member === m))).map(esc).join(' · ') + '</p></section>' +
+    '<section class="toc"><h2>차례</h2><ol>' + all.map(d => '<li>' + (link ? '<button type="button" data-vol="' + d.round.no + '">' : '') + '<span>제' + d.round.no + '회</span><b>' + esc(bookOf(d.round)) + '</b><i>' + esc(few(d.round.author)) + '</i>' + (link ? '</button>' : '') + '</li>').join('') + '</ol></section>' +
+    all.map(d => '<section class="vol" id="vol' + d.round.no + '"><div class="title">' + (d.round.cover ? bk(d.round) : '') + '<div class="nth">제' + d.round.no + '회</div><h1>' + esc(bookOf(d.round)) + '</h1>' + creditHtml(d.round) + '</div>' +
+      meetHtml(d.round) + d.reviews.map(x => essay(x, true)).join('') + '</section>').join('');
+
+  /** 문집 읽어 보기: 저장하지 않고 앱에서 그대로 읽는다. A4를 줄여 보이면 휴대폰에서는 글씨가 너무 작아서, 같은 내용을 휴대폰 글씨로 보여 준다. */
+  async function showBookRead(arg) {
+    const y = (arg && arg.year) || '', seq = S.seq, rounds = bookRounds(y);
+    if (!rounds.length) { view.innerHTML = '<h1>문집</h1><p class="empty">아직 올라온 독후감이 없어요.</p>'; return; }
+    const draw = all => {
+      view.innerHTML = '<div class="reading">' + bookHtml(all, y, true) + '<button type="button" class="btn sub noprint" id="top">차례로 가기</button><button type="button" class="btn noprint" id="keep">PDF로 저장하기</button></div>';
+      if (all.some(d => d.reviews.some(x => x.font !== FONTS[0] || x.marks.some(m => /\d/.test(m[2]))))) loadFonts();
+      loadCovers(rounds);
+      bindCredit();
+      view.querySelectorAll('[data-vol]').forEach(b => { b.onclick = () => $('#vol' + b.dataset.vol).scrollIntoView(); });
+      $('#top').onclick = () => $('.toc').scrollIntoView();
+      $('#keep').onclick = () => go('book', { year: y });
+    };
+    const kept = rounds.map(r => readJson('round_' + r.no));
+    if (kept.every(Boolean)) return draw(kept); // 기기에 다 있으면 기다리지 않는다(보던 자리로도 바로 돌아간다)
+    waiting(view, '문집을 펼치고 있어요', GHOST.round);
+    try {
+      const all = await volumes(rounds);
+      if (seq === S.seq) draw(all);
+    } catch (e) {
+      oops('문집 읽어 보기', e);
+      if (seq !== S.seq || !S.user) return undefined;
+      view.innerHTML = '<p class="error">' + esc(e.message) + '</p><button class="btn" id="retry">다시 불러오기</button>';
+      $('#retry').onclick = () => showBookRead(arg);
+    }
+    return undefined;
+  }
+
+  /** arg.year: 골라 둘 해('' 이면 처음부터 모두). 없으면 가장 최근 해 */
+  function showBook(arg) {
+    const ready = bookRounds('');
     if (!ready.length) { view.innerHTML = '<h1>문집 만들기</h1><p class="empty">아직 올라온 독후감이 없어요.</p>'; return; }
     const years = [...new Set(ready.map(r => (r.date || '').slice(0, 4)).filter(Boolean))].sort().reverse();
-    const ios = IOS, phone = PHONE;
+    const ios = IOS, phone = PHONE, picked = arg && arg.year !== undefined ? arg.year : years[0];
     const how = phone ? '다 엮으면 단추가 <b>저장하기 · 보내기</b>로 바뀌어요. 한 번 더 누르고 ' + (ios ? '<b>파일에 저장</b>이나 카카오톡을' : '저장할 곳이나 카카오톡을') + ' 고르세요.'
       : '인쇄 창이 뜨면 대상(프린터)에서 <b>PDF로 저장</b>을 고르고 저장하세요. 그대로 종이에 인쇄해도 돼요.';
     view.innerHTML = '<div class="noprint"><h1>문집 만들기</h1><p>우리가 쓴 글을 표지와 차례가 있는 책처럼 엮어 드려요.</p>' +
-      '<label for="year">어느 해</label><select id="year">' + years.map(y => '<option value="' + y + '">' + y + '년</option>').join('') + '<option value="">처음부터 모두</option></select>' +
-      '<p class="total bound" id="sum"></p><p class="error" role="alert"></p><button class="btn" id="print" disabled></button>' +
+      '<label for="year">어느 해</label><select id="year">' + years.map(y => '<option value="' + y + '"' + (y === picked ? ' selected' : '') + '>' + y + '년</option>').join('') + '<option value=""' + (picked === '' ? ' selected' : '') + '>처음부터 모두</option></select>' +
+      '<p class="total bound" id="sum"></p><p class="error" role="alert"></p><button type="button" class="btn" id="read">읽어 보기</button><button class="btn sub" id="print" disabled></button>' +
       '<div class="note">' + how + '</div>' +
       kakaoHtml('여기서는 파일을 저장하지 못할 수 있어요.') + '</div><div class="bindery"></div>';
     let turn = 0, all = [], file = null; // file: 휴대폰에서 다 만든 PDF
     const name = y => (y ? y + '년 ' : '') + '정씨문학당 문집';
     const make = async () => {
       const mine = ++turn, seq = S.seq, y = $('#year').value, btn = $('#print'), err = view.querySelector('.error');
-      const rounds = ready.filter(r => !y || (r.date || '').startsWith(y));
+      const rounds = bookRounds(y);
       const here = () => mine === turn && seq === S.seq;
       err.textContent = '';
       file = null;
@@ -4800,14 +4875,10 @@ const Rich = (function () {
       btn.classList.add('busy');
       btn.textContent = '엮는 중…';
       try {
-        const got = await Promise.all(rounds.map(r => readJson('round_' + r.no) || call('round', { no: r.no })));
+        const got = await volumes(rounds);
         if (!here()) return;
         all = got;
-        if (!phone) view.querySelector('.bindery').innerHTML = '<section class="front"><p>정씨문학당</p><h1>독서문집</h1>' + (y ? '<p class="yr">' + y + '</p>' : '') +
-          '<p class="by">' + S.members.filter(m => all.some(d => d.reviews.some(x => x.member === m))).map(esc).join(' · ') + '</p></section>' +
-          '<section class="toc"><h2>차례</h2><ol>' + all.map(d => '<li><span>제' + d.round.no + '회</span><b>' + esc(bookOf(d.round)) + '</b><i>' + esc(few(d.round.author)) + '</i></li>').join('') + '</ol></section>' +
-          all.map(d => '<section class="vol"><div class="title">' + (d.round.cover ? bk(d.round) : '') + '<div class="nth">제' + d.round.no + '회</div><h1>' + esc(bookOf(d.round)) + '</h1>' + creditHtml(d.round) + '</div>' +
-            meetHtml(d.round) + d.reviews.map(essay).join('') + '</section>').join('');
+        if (!phone) view.querySelector('.bindery').innerHTML = bookHtml(all, y);
         await fetchCovers(rounds);
         const used = new Set([0]);
         all.forEach(d => d.reviews.forEach(x => { used.add(FONTS.indexOf(x.font)); x.marks.forEach(m => { const f = /\d/.exec(m[2]); if (f) used.add(Number(f[0])); }); }));
@@ -4861,7 +4932,8 @@ const Rich = (function () {
       btn.disabled = false;
       btn.classList.remove('busy');
     };
-    $('#year').onchange = make;
+    $('#year').onchange = () => { stay({ year: $('#year').value }); make(); }; // 읽어 보고 돌아와도 고른 해 그대로
+    $('#read').onclick = () => go('bookRead', { year: $('#year').value });
     $('#print').onclick = () => {
       if (view.querySelector('.error').textContent) return make();
       if (phone) return file ? handOver(file) : bind();
