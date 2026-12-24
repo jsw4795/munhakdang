@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-  <meta name="build" content="my18k4l7">
+  <meta name="build" content="my18t7ub">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
   <title>정씨문학당</title>
   <meta name="robots" content="noindex, nofollow">
@@ -2892,9 +2892,9 @@ const Rich = (function () {
     refresh();
   }
 
-  /** 내 기록('내가 쓴 글' 화면 맨 아래). 회원끼리 비교하는 숫자는 일부러 넣지 않았다(모임 전체 숫자는 usHtml). */
-  function statsHtml(d) {
-    const mine = d.reviews.filter(x => x.member === S.user.name && roundOf(x.no));
+  /** who가 쓴 글의 기록(그 사람 글을 모아 보는 화면 맨 아래). 한 사람 것만 보여 주고, 회원끼리 나란히 견주는 표나 순위는 만들지 않는다(모임 전체 숫자는 usHtml). */
+  function statsHtml(d, who) {
+    const mine = d.reviews.filter(x => x.member === who && roundOf(x.no));
     const year = d.today.slice(0, 4);
     const thisYear = mine.filter(x => roundOf(x.no).date.slice(0, 4) === year).length;
     const pages = Math.ceil(mine.reduce((a, x) => a + x.len, 0) / 200);
@@ -2903,7 +2903,7 @@ const Rich = (function () {
     const minutes = Math.ceil(mine.reduce((a, x) => a + x.len, 0) / 500); // 소리 내지 않고 읽으면 1분에 500자쯤
     const readTime = minutes >= 100
       ? num(Math.round(minutes / 6) / 10, '시간', '다 읽는 데') : num(minutes, '분', '다 읽는 데');
-    return '<h2>나의 기록</h2><section class="stats">' +
+    return '<h2>' + (who === S.user.name ? '나의 기록' : esc(who) + '님의 기록') + '</h2><section class="stats">' +
       '<p class="total">지금까지 독후감 <b>' + mine.length + '</b>편을 썼어요</p>' +
       '<div class="nums">' + num(thisYear, '편', '올해 쓴 글') + num(pages, '장', '원고지로') + readTime + '</div>' +
       '<button type="button" id="longest" data-no="' + longest.no + '" data-member="' + esc(longest.member) + '"><span class="muted">가장 길게 쓴 글</span><strong>『' + esc(bookOf(roundOf(longest.no))) + '』</strong></button>' +
@@ -3299,7 +3299,7 @@ const Rich = (function () {
             [fmtDate(r.date), '원고지 ' + Math.ceil(x.len / 200) + '장'].map(esc).join(' · ') + (isNew(x.id) ? ' ' + newTag : '') + '</span></span></button></li>';
         }).join('') + '</ul>' : '<p class="empty">아직 쓴 글이 없어요.</p>') +
         (todo.length ? '<h2>아직 안 쓴 모임 ' + todo.length + '번</h2><ul class="list">' + todo.map(roundItem).join('') + '</ul>' : '') +
-        (me && done.length ? statsHtml(d) : ''); // 숫자는 목록 화면의 우리 문학당처럼 맨 아래에. 글을 찾으러 오는 화면이다
+        (done.length ? statsHtml(d, who) : ''); // 숫자는 목록 화면의 우리 문학당처럼 맨 아래에. 글을 찾으러 오는 화면이다
       view.querySelectorAll('[data-mine]').forEach(b => { b.onclick = () => go('mine', { who: b.dataset.mine }, true); });
       bindItems();
       loadCovers(d.rounds);
