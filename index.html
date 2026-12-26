@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-  <meta name="build" content="my4hk06g">
+  <meta name="build" content="my4jxa7q">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
   <title>정씨문학당</title>
   <meta name="robots" content="noindex, nofollow">
@@ -84,7 +84,7 @@ if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.se
   .brand { min-height: 44px; min-width: 0; flex: 0 1 auto; }
   .me { flex: none; }
   .backrow { max-width: 640px; margin: 0 auto; padding: 0 22px; }
-  .backrow button { min-height: 44px; padding: 0 16px 0 0; color: var(--green); font-weight: 600; font-size: calc(17px * var(--t, 1)); }
+  .backrow button { min-height: 40px; margin: 6px 0 8px; padding: 0 16px 0 13px; border-radius: 99px; background: var(--tint); color: var(--green); font-weight: 600; font-size: calc(17px * var(--t, 1)); }
   main { max-width: 640px; margin: 0 auto; padding: 14px 22px 130px; }
   nav { position: fixed; z-index: 2; inset: auto 0 0; display: flex; justify-content: center; background: var(--card); box-shadow: 0 -1px 0 var(--line); padding-bottom: env(safe-area-inset-bottom); }
   nav button { flex: 1; max-width: 160px; min-height: 70px; color: #5e6a62; font-size: calc(14px * var(--t, 1)); font-weight: 600; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; }
@@ -124,8 +124,7 @@ if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.se
   .hero .pen small { font-size: calc(14px * var(--t, 1)); font-weight: 600; opacity: .8; }
   .hero .memo { margin: 10px 0 0; color: #d5dccf; white-space: pre-wrap; font-size: calc(17px * var(--t, 1)); display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 1; overflow: hidden; } /* 메모는 한 줄만(전체는 회차 화면에서). 길면 모든 카드가 그만큼 길어진다 */
 
-  .hero .more { display: block; width: 100%; min-height: 44px; margin: 8px 0 -14px; color: #d5dccf; font-size: calc(15px * var(--t, 1)); font-weight: 600; text-align: center; }
-  .hero .more b { color: var(--gold); }
+  .hero .book button { color: inherit; font: inherit; text-align: left; }
   .hero { cursor: pointer; }
   /* 책장: 표지를 누르면 위의 카드가 그 모임으로 바뀐다 */
   .shelf { position: relative; display: flex; gap: 14px; overflow-x: auto; margin: 16px -22px 0; padding: 12px 22px 10px; scrollbar-width: none; -webkit-overflow-scrolling: touch; overscroll-behavior-x: contain; /* 끝에서 더 밀어도 '뒤로 가기'가 되지 않게 */ }
@@ -148,14 +147,14 @@ if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.se
   #peopleBox h2 { margin-top: 32px; }
 
   .note.go { display: flex; justify-content: space-between; align-items: center; gap: 14px; width: 100%; margin: 0 0 10px; text-align: left; line-height: 1.45; }
-  .note.go > b { flex: none; color: var(--green); text-decoration: underline; text-underline-offset: 5px; }
+  .note.go > b { flex: none; padding: 7px 14px; border-radius: 99px; background: var(--card); color: var(--green); }
 
   /* 새해 첫 달의 지난해 문집(App.html yearHtml) */
   .yearbook { display: flex; align-items: center; gap: 20px; width: 100%; padding: 18px 20px; border-radius: 16px; text-align: left; background: linear-gradient(100deg, #f3e6c2, #fbf5e3); border: 1px solid var(--gold); }
   .yearbook .spine { flex: none; display: grid; place-items: center; width: 58px; height: 84px; border-radius: 2px 6px 6px 2px; color: var(--gold); font: 700 17px/1 var(--serif); background: linear-gradient(90deg, rgba(0, 0, 0, .28), transparent 9px), var(--green); box-shadow: 3px 3px 0 #fffdf6, 4px 4px 0 #d8ceb6, 0 10px 16px -8px rgba(33, 59, 48, .6); }
   .yearbook b { display: block; font-family: var(--serif); font-size: calc(20px * var(--t, 1)); line-height: 1.35; }
   .yearbook small { display: block; color: var(--muted); font-size: calc(15px * var(--t, 1)); }
-  .yearbook em { display: inline-block; margin-top: 4px; font-style: normal; font-weight: 700; color: var(--green); text-decoration: underline; text-underline-offset: 5px; }
+  .yearbook em { display: inline-block; margin-top: 8px; padding: 6px 15px; border-radius: 99px; font-style: normal; font-weight: 700; background: var(--green); color: #fffdf8; }
   /* 네 사람 */
   #tops:not(:empty) { margin-bottom: 18px; }
   .off { margin: 0 0 14px; }
@@ -191,7 +190,7 @@ if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.se
   #memory .bk { width: 72px; box-shadow: 0 4px 10px -5px rgba(33, 50, 42, .45); } /* 높이 108px = 문장 네 줄 */
   #memory .q { font-size: calc(17px * var(--t, 1)); line-height: 1.6; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 4; overflow: hidden; }
   ::highlight(found) { background-color: rgba(230, 211, 163, .75); }
-  #another { position: absolute; top: 8px; right: 6px; width: 46px; height: 46px; border-radius: 50%; color: var(--muted); font-size: calc(20px * var(--t, 1)); }
+  #another { position: absolute; top: 8px; right: 6px; width: 46px; height: 46px; border-radius: 50%; background: var(--tint); background-clip: content-box; padding: 4px; color: var(--green); font-size: calc(20px * var(--t, 1)); }
   .us .first { text-align: center; font-size: calc(15px * var(--t, 1)); margin: 6px 0 0; }
   .us .thick { margin: 0; padding: 15px 0; border-top: 1px solid var(--line); text-align: center; font-size: calc(16px * var(--t, 1)); }
   .bound { margin: 26px 0 8px; }
@@ -210,12 +209,13 @@ if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.se
   .hero.pic .nw { white-space: normal; } /* 긴 이름이 표지를 카드 밖으로 밀지 않게 */
   .hero.pic { display: grid; grid-template-columns: minmax(0, 1fr) 104px; grid-template-rows: auto auto 1fr; column-gap: 18px; }
   .hero.pic > * { grid-column: 1; }
-  .hero.pic .line, .hero.pic .when, .hero.pic .came, .hero.pic .memo, .hero.pic .pen, .hero.pic .more { grid-column: 1 / -1; }
+  .hero.pic .line, .hero.pic .when, .hero.pic .came, .hero.pic .memo, .hero.pic .pen { grid-column: 1 / -1; }
   .hero.pic .bk { grid-column: 2; grid-row: 2 / span 2; width: 104px; margin-top: 18px; align-self: start; }
   .hero.pic .line { grid-row: 1; }
   .hero.pic .author { align-self: start; }
   .slot { display: flex; align-items: flex-end; gap: 16px; }
   .slot > div { flex: 1; min-width: 0; }
+  .writer { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 14px; margin-top: 10px; } .writer label { margin: 0; }
   .slot .bk { width: 62px; flex: none; }
   .pickers { display: grid; grid-template-columns: repeat(auto-fit, minmax(3.8em, 1fr)); gap: 8px; }
   .pickers button { min-height: 54px; border-radius: 14px; background: var(--card); border: 1px solid #8f9184; font-size: calc(17px * var(--t, 1)); font-weight: 600; white-space: nowrap; }
@@ -241,12 +241,12 @@ if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.se
   .pickbk .bk { width: 100px; }
   .pickbk > div { flex: 1; min-width: 0; }
   .pickbk .btn { margin: 0 0 4px; padding: 12px 8px; }
-  .pickbk .link { display: block; min-height: 44px; padding: 0; margin: 0 auto; }
+  .pickbk .link { width: 100%; margin-top: 6px; }
 
   /* 목록 */
   .year { font-size: calc(17px * var(--t, 1)); color: var(--muted); margin: 34px 0 2px; }
   .year { display: flex; justify-content: space-between; align-items: center; min-height: 48px; }
-  .year .link { display: flex; align-items: center; gap: 7px; min-height: 44px; padding: 0 15px 0 11px; border-radius: 99px; background: var(--tint); font-family: -apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif; font-size: calc(16px * var(--t, 1)); text-decoration: none; }
+  .year .link { font-family: -apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif; }
   .year svg { flex: none; width: 23px; height: 23px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linejoin: round; stroke-linecap: round; }
   .list { list-style: none; margin: 0; padding: 0; }
   .list li + li { border-top: 1px solid var(--line); }
@@ -267,8 +267,17 @@ if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.se
   .busy::before { content: ''; display: inline-block; width: .95em; height: .95em; margin-right: .5em; vertical-align: -.2em; border: 3px solid; border-right-color: transparent; border-radius: 50%; animation: spin .9s linear infinite; }
   .tools { display: flex; gap: 10px; }
   .tools .btn { flex: 1; }
-  .link { color: var(--green); min-height: 48px; padding: 0 18px 0 0; font-weight: 600; font-size: calc(17px * var(--t, 1)); text-decoration: underline; text-decoration-color: #b9c3b4; text-underline-offset: 6px; }
-  .link.del { color: var(--red); text-decoration-color: #dfbeb7; }
+  /* 작은 단추. 밑줄 글씨는 그냥 글처럼 보여서, 연한 바탕에 아이콘(--ic)을 붙인다. 아이콘은 글자를 바꿔도(busy) 남게 여기서 그린다 */
+  .link { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 44px; padding: 5px 14px; border-radius: 22px; background: var(--tint); color: var(--green); font-weight: 600; font-size: calc(16px * var(--t, 1)); line-height: 1.3; }
+  .link[hidden] { display: none; }
+  .link.del { background: var(--red-tint); color: var(--red); }
+  .note .link { margin: 6px 0 0; background: var(--card); } .note .btn.sub { background: var(--card); } /* 안내 상자와 바탕색이 같아 단추로 안 보이던 것 */
+  :is([data-old], .actions #ed, #move, #bkPick, #bkDrop, #out).link:not(.busy)::before { content: ''; flex: none; width: 21px; height: 21px; background: currentColor; -webkit-mask: var(--ic) center / contain no-repeat; mask: var(--ic) center / contain no-repeat; }
+  :is(.actions #ed, #move).link { --ic: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 20l1-4.5L16.5 4 20 7.5 8.5 19zM14 6.5L17.5 10'/%3E%3C/svg%3E"); }
+  :is([data-old]).link { --ic: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4.5 12a7.5 7.5 0 1 0 2.4-5.5L4.5 8.8M4.5 4.5v4.3h4.3M12 8v4.3l2.8 1.7'/%3E%3C/svg%3E"); }
+  :is(#bkDrop).link { --ic: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 7h14M10 7V4.5h4V7M7 7l1 12.5h8L17 7M10.5 10.5v5.5M13.5 10.5v5.5'/%3E%3C/svg%3E"); }
+  :is(#bkPick).link { --ic: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4.5 5h15v14h-15zM4.5 16l4.5-4.5 4 4 2.5-2.5 4 4M15.5 9.5h.01'/%3E%3C/svg%3E"); }
+  :is(#out).link { --ic: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M10 4.5H5.5v15H10M14.5 8l4 4-4 4M18.5 12H9.5'/%3E%3C/svg%3E"); }
 
   /* 글쓰기의 저장 버튼은 글이 길어도 늘 보이게 아래에 붙어 있다(메뉴 바로 위. 쓰는 동안 메뉴가 숨으면 맨 아래) */
   .savebar { position: sticky; z-index: 1; bottom: calc(max(70px + env(safe-area-inset-bottom), var(--kb, 0px))); margin: 6px -22px 0; padding: 10px 22px; background: linear-gradient(transparent, var(--paper) 10px); }
@@ -328,7 +337,6 @@ if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.se
   .bar small { font-size: 15px; }
   .bar big { font-size: 24px; }
   .tip { margin: 10px 0 0; }
-  .tip .link { min-height: 44px; padding: 0; font-size: calc(16px * var(--t, 1)); }
   /* 글쓰기: 파일에서 글 불러오기 */
   .import { display: flex; align-items: center; gap: 14px; width: 100%; margin-top: 18px; padding: 14px 16px; border: 1.5px dashed #b4bea9; border-radius: 16px; background: var(--card); color: var(--green); text-align: left; }
   .import svg { width: 34px; height: 34px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
@@ -339,9 +347,8 @@ if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.se
   .import.over { border-style: solid; background: var(--tint); }
   .import.busy::before { flex: none; margin: 0; }
   .import.busy svg { display: none; }
-  .bodyhead { display: flex; justify-content: space-between; align-items: baseline; margin-top: 14px; }
+  .bodyhead { display: flex; justify-content: space-between; align-items: center; min-height: 50px; margin-top: 14px; }
   .bodyhead label { margin: 8px 0; }
-  .bodyhead .link { padding: 0; } .bodyhead .over { background: var(--tint); }
   .pin { text-align: center; font-size: calc(28px * var(--t, 1)); letter-spacing: 14px; padding-left: 30px; }
   .error { color: var(--red); font-weight: 600; margin: 14px 0 0; }
   .error:empty { display: none; }
@@ -360,7 +367,6 @@ if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.se
   .menu > * + * { border-top: 1px solid var(--line); }
   .menu > button, .menu summary { display: grid; grid-template-columns: 26px minmax(0, 1fr) 22px; gap: 15px; align-items: center; width: 100%; min-height: 78px; padding: 14px 18px; text-align: left; cursor: pointer; list-style: none; }
   .menu > .row { display: grid; grid-template-columns: 26px minmax(0, 1fr) 22px; gap: 15px; align-items: center; min-height: 78px; padding: 14px 18px; }
-  .menu > .row.warn small { color: #a3402c; font-weight: 600; }
   .note.warn { background: #f6e4dc; color: #6e2a1c; }
   /* 새 글: 아직 열어 보지 않은 남의 글 */
   .new { display: inline-block; padding: 1px 7px; border-radius: 99px; background: #b5432c; color: #fffdf8; font-size: calc(13px * var(--t, 1)); font-weight: 700; line-height: 1.5; vertical-align: 1px; }
@@ -378,7 +384,7 @@ if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.se
   .menu input, .menu select { background-color: var(--paper); }
   .menu form .muted { margin: 10px 0 0; }
   .menu .btn { margin-top: 18px; }
-  #out.link { display: block; margin: 34px auto 0; padding: 0 12px; }
+  #out.link { display: flex; margin: 34px auto 0; } #move { margin-top: 14px; }
 
   /* 로그인 */
   .hello { text-align: center; padding: 18px 0 8px; }
@@ -429,7 +435,6 @@ if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.se
   .chips [aria-pressed=true] { background: var(--green); border-color: var(--green); color: #fffdf8; }
   .chips button { min-height: 46px; padding: 0 clamp(10px, 3.6vw, 20px); border-radius: 99px; border: 1px solid #cdd2c3; color: var(--green); font-weight: 600; font-size: calc(16px * var(--t, 1)); white-space: nowrap; }
   .chips.top { justify-content: flex-start; margin: 0 0 8px; }
-  .after { text-align: center; } .after .link { padding: 0 12px; }
   /* 회차 화면: 책은 작게, 모임 이야기는 접어서. 글이 첫 화면에 보이게 */
   .title.slim { display: flex; align-items: center; gap: 18px; padding: 6px 0 14px; text-align: left; }
   .title.slim .bk { width: 74px; flex: none; margin: 0; box-shadow: 0 8px 16px -8px rgba(33, 50, 42, .6); }
@@ -437,11 +442,14 @@ if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.se
   .title.slim p { margin: 0; }
   .about { background: var(--card); border: 1px solid var(--line); border-radius: 16px; margin-bottom: 14px; }
   .about summary, .left summary { cursor: pointer; min-height: 48px; padding: 11px 18px; font-weight: 600; color: var(--green); }
+  .about summary { position: relative; list-style: none; padding-right: 58px; } .about summary::-webkit-details-marker { display: none; }
+  .about summary::after { content: ''; position: absolute; right: 24px; top: 50%; width: 11px; height: 11px; margin-top: -9px; border: solid; border-width: 0 2.5px 2.5px 0; transform: rotate(45deg); } .about[open] summary::after { margin-top: -2px; transform: rotate(225deg); }
   .about summary small { display: block; font-size: calc(15px * var(--t, 1)); font-weight: 400; color: var(--muted); }
   .about .credit, .about .rec { text-align: center; } .about .rec { margin: 8px 0 0; } .about .rec b { color: var(--green); }
+  .about .actions { margin: 0; padding: 0 18px 18px; }
   .about .meet { margin: 10px 0 0; box-shadow: none; background: none; padding: 14px 18px 18px; }
   .about .plan { padding: 0 18px 18px; } .about .plan .btn { margin: 0; text-decoration: none; }
-  .told p, .kakao p { margin: 0 0 8px; } .told .btn, .kakao .btn { margin: 0; }
+  .kakao p { margin: 0 0 8px; } .kakao .btn { margin: 0; }
   .left { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 18px; margin-top: 14px; }
   .left h2, .left h3 { margin: 0 0 4px; font-size: calc(19px * var(--t, 1)); } .left p { margin: 0; }
   .left summary { padding: 11px 0; }
@@ -454,10 +462,9 @@ if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.se
   .sizes .seg [aria-pressed=true] { background: var(--green); border-color: var(--green); color: #fffdf8; }
   .ready { color: var(--green); }
   .actions { text-align: center; margin-top: 14px; }
-  .actions .link { padding: 0 12px; }
   .essay { margin-top: 34px; }
   @media screen { .essay.off { display: none; } }
-  .own { display: flex; flex-wrap: wrap; margin-top: 2px; } .own .size { margin-left: auto; padding-right: 0; }
+  .own { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; } .own .size { margin-left: auto; } /* 글을 고치는 일과 보는 일을 떼어 놓는다 */ .own .link { min-height: 38px; padding: 3px 13px; font-size: calc(15px * var(--t, 1)); } /* 본문보다 눈에 띄지 않게 작게, 아이콘 없이 */
   #next { margin-top: 30px; }
   .essay .line { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 10px; }
   .essay h3 { font-size: calc(26px * var(--t, 1)); color: var(--green); white-space: nowrap; }
@@ -466,7 +473,7 @@ if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.se
 
   #toast { position: fixed; z-index: 3; left: 50%; bottom: 96px; transform: translate(-50%, 8px); background: var(--deep); color: #fffdf8; border-radius: 99px; padding: 12px 24px; width: max-content; max-width: 90vw; opacity: 0; pointer-events: none; transition: .2s; }
   #toast.act { display: flex; align-items: center; gap: 14px; pointer-events: auto; border-radius: 18px; }
-  #toast button { min-height: 44px; padding: 0 6px; color: var(--gold); font-weight: 700; text-decoration: underline; text-underline-offset: 5px; white-space: nowrap; }
+  #toast button { min-height: 44px; padding: 0 15px; border-radius: 99px; background: rgba(230, 211, 163, .18); color: var(--gold); font-weight: 700; white-space: nowrap; }
   #toast.on { opacity: 1; transform: translate(-50%, 0); }
   dialog { border: 0; border-radius: 20px; padding: 26px 22px 22px; width: min(360px, 90vw); background: var(--card); color: var(--ink); font-size: calc(20px * var(--t, 1)); text-align: center; }
   dialog::backdrop { background: rgba(25, 38, 31, .5); }
@@ -1608,94 +1615,6 @@ const PdfText = (function () {
 </script>
 
   <script>
-/** 표를 엑셀 파일(xlsx)로 만든다. xlsx는 정해진 xml 몇 개를 묶은 zip이라, 압축 없이 묶기만 한다. */
-const Excel = (function () {
-  'use strict';
-  const CELL = 32000; // 엑셀 한 칸은 32,767자까지. 더 긴 글은 옆 칸에 이어 적는다.
-  const enc = s => new TextEncoder().encode(s);
-  const esc = s => String(s == null ? '' : s).replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f￾￿]/g, '')
-    .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-  const HEAD = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n';
-  const MAIN = 'http://schemas.openxmlformats.org/spreadsheetml/2006/main';
-  const REL = 'http://schemas.openxmlformats.org/officeDocument/2006/relationships';
-  const PKG = 'http://schemas.openxmlformats.org/package/2006/';
-
-  const TABLE = Array.from({ length: 256 }, (_, n) => { for (let k = 0; k < 8; k++) n = n & 1 ? 0xedb88320 ^ (n >>> 1) : n >>> 1; return n >>> 0; });
-  const crc = b => { let c = ~0; for (let i = 0; i < b.length; i++) c = TABLE[(c ^ b[i]) & 255] ^ (c >>> 8); return ~c >>> 0; };
-
-  function zip(files) {
-    const parts = [], dir = [];
-    let at = 0, dirSize = 0;
-    Object.keys(files).forEach(name => {
-      const n = enc(name), b = enc(files[name]);
-      const info = new DataView(new ArrayBuffer(26)); // 두 머리말이 함께 쓰는 부분
-      [[0, 20], [2, 0x800], [4, 0], [6, 0], [8, 0x21], [22, n.length], [24, 0]].forEach(x => info.setUint16(x[0], x[1], true));
-      [[10, crc(b)], [14, b.length], [18, b.length]].forEach(x => info.setUint32(x[0], x[1], true));
-      const shared = new Uint8Array(info.buffer);
-      const tail = new DataView(new ArrayBuffer(14));
-      tail.setUint32(10, at, true);
-      parts.push(new Uint8Array([0x50, 0x4b, 3, 4]), shared, n, b);
-      dir.push(new Uint8Array([0x50, 0x4b, 1, 2, 20, 0]), shared, new Uint8Array(tail.buffer), n);
-      at += 30 + n.length + b.length;
-      dirSize += 46 + n.length;
-    });
-    const end = new DataView(new ArrayBuffer(22)), count = Object.keys(files).length;
-    end.setUint32(0, 0x06054b50, true);
-    end.setUint16(8, count, true);
-    end.setUint16(10, count, true);
-    end.setUint32(12, dirSize, true);
-    end.setUint32(16, at, true);
-    const all = parts.concat(dir, new Uint8Array(end.buffer));
-    const out = new Uint8Array(all.reduce((a, p) => a + p.length, 0));
-    let i = 0;
-    all.forEach(p => { out.set(p, i); i += p.length; });
-    return out;
-  }
-
-  function sheetXml(s) {
-    const cell = (v, style) => (typeof v === 'number' ? '<c s="' + style + '"><v>' + v + '</v></c>'
-      : '<c s="' + style + '" t="inlineStr"><is><t xml:space="preserve">' + esc(v) + '</t></is></c>');
-    const rows = s.rows.map(r => r.reduce((a, v) => {
-      if (typeof v !== 'string' || v.length <= CELL) return a.concat([v]);
-      const cut = [];
-      for (let i = 0; i < v.length;) {
-        let end = i + CELL;
-        if (/[\ud800-\udbff]/.test(v[end - 1])) end--; // 이모지가 반으로 잘리지 않게
-        cut.push(v.slice(i, end));
-        i = end;
-      }
-      return a.concat(cut);
-    }, []));
-    return HEAD + '<worksheet xmlns="' + MAIN + '"><sheetViews><sheetView workbookViewId="0"><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews>' +
-      '<cols>' + s.widths.map((w, i) => '<col min="' + (i + 1) + '" max="' + (i + 1) + '" width="' + w + '" customWidth="1"/>').join('') + '</cols><sheetData>' +
-      [s.head].concat(rows).map((r, i) => '<row>' + r.map(v => cell(v, i ? 1 : 2)).join('') + '</row>').join('') + '</sheetData></worksheet>';
-  }
-
-  /** sheets: [{name, head: [], widths: [], rows: [[]]}] → 파일 내용(Uint8Array). 긴 글이 넘칠 수 있는 열은 맨 끝에 둔다. */
-  function make(sheets) {
-    const each = fn => sheets.map((s, i) => fn(s, i + 1)).join('');
-    const files = {
-      '[Content_Types].xml': HEAD + '<Types xmlns="' + PKG + 'content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/>' +
-        '<Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>' +
-        each((s, n) => '<Override PartName="/xl/worksheets/sheet' + n + '.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>') + '</Types>',
-      '_rels/.rels': HEAD + '<Relationships xmlns="' + PKG + 'relationships"><Relationship Id="rId1" Type="' + REL + '/officeDocument" Target="xl/workbook.xml"/></Relationships>',
-      'xl/workbook.xml': HEAD + '<workbook xmlns="' + MAIN + '" xmlns:r="' + REL + '"><sheets>' + each((s, n) => '<sheet name="' + esc(s.name) + '" sheetId="' + n + '" r:id="rId' + n + '"/>') + '</sheets></workbook>',
-      'xl/_rels/workbook.xml.rels': HEAD + '<Relationships xmlns="' + PKG + 'relationships">' + each((s, n) => '<Relationship Id="rId' + n + '" Type="' + REL + '/worksheet" Target="worksheets/sheet' + n + '.xml"/>') +
-        '<Relationship Id="rId' + (sheets.length + 1) + '" Type="' + REL + '/styles" Target="styles.xml"/></Relationships>',
-      'xl/styles.xml': HEAD + '<styleSheet xmlns="' + MAIN + '"><fonts count="2"><font><sz val="11"/><name val="맑은 고딕"/></font><font><b/><sz val="11"/><name val="맑은 고딕"/></font></fonts>' +
-        '<fills count="3"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FFE7EBE0"/></patternFill></fill></fills>' +
-        '<borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders><cellStyleXfs count="1"><xf/></cellStyleXfs><cellXfs count="3"><xf xfId="0"/>' +
-        '<xf xfId="0" applyAlignment="1"><alignment vertical="top" wrapText="1"/></xf><xf xfId="0" fontId="1" fillId="2" applyFont="1" applyFill="1"/></cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>',
-    };
-    sheets.forEach((s, i) => { files['xl/worksheets/sheet' + (i + 1) + '.xml'] = sheetXml(s); });
-    return zip(files);
-  }
-
-  return { make: make };
-})();
-</script>
-
-  <script>
 /**
  * 문집을 PDF 파일로 만든다. 아이폰의 홈 화면 앱에서는 인쇄 화면(window.print)이 뜨지 않아서 앱이 직접 만든다.
  * 한 쪽씩 화면 밖 그림판(canvas)에 그려 PDF에 넣는다. 글꼴·이모지·한자는 휴대폰이 보여 주는 그대로 나온다.
@@ -2555,7 +2474,7 @@ const Rich = (function () {
   // 거기도 안 되면 읽기만 시트 사본으로 답한다. 저장은 시간이 다 되어 끊은 것(AbortError)이 아니면 구글로 한 번 더 보낸다.
   // 이때 앞의 요청이 서버에 닿았는지는 알 수 없다. 그래서 새 글에는 기기에서 만든 번호(newId)를 붙이고, 서버는 같은 글이 또 오면 저장된 것으로 답한다.
   const API = 'https://munhakdang.jsw4795.workers.dev';
-  const READS = /^(start|login|overview|all|round|covers|search|exportAll|backupAll|history|trash)$/;
+  const READS = /^(start|login|overview|all|round|covers|search|backupAll|history|trash)$/;
   let direct = true; // 이 화면에서 클라우드플레어에 바로 닿는지(막히면 이번에는 계속 구글을 거친다)
   function viaGoogle(action, token, payload) {
     return new Promise((ok, bad) => { google.script.run.withSuccessHandler(ok).withFailureHandler(bad).api(action, token, payload); });
@@ -2699,13 +2618,6 @@ const Rich = (function () {
   }
   /** 로그인한 뒤 갈 글의 주소. 다른 브라우저로 열거나 로그인 화면을 새로 열어도 그 글로 가게 */
   const goalLink = () => (S.goal && S.goal.v === 'round' ? linkTo(S.goal.a.no, S.goal.a.member) : '');
-  /** 카카오톡 등으로 보내기. 보내기 창이 없는 곳에서는 글과 주소를 복사한다. */
-  async function share(text, url) {
-    if (navigator.share) {
-      try { return await navigator.share({ text: text, url: url }); } catch (e) { if (e.name === 'AbortError') return undefined; }
-    }
-    return copy(text + '\n' + url, '주소를 복사했어요. 카카오톡에 붙여 넣으세요.');
-  }
   async function copy(text, done) {
     try { await navigator.clipboard.writeText(text); } catch (e) {
       const t = document.createElement('textarea'); // 예전 브라우저와 앱 속 브라우저
@@ -3151,12 +3063,11 @@ const Rich = (function () {
     const left = coming && r.date ? dday(r.date, d.today) : '';
     return '<h1>' + (coming ? '다음 모임' : '지난 모임') + '</h1>' +
       '<section class="hero' + (r.cover ? ' pic' : '') + '">' + (r.cover ? bk(r) : '') + '<div class="line"><span>제' + r.no + '회</span>' + (left ? '<span class="dday">' + left + '</span>' : '') + '</div>' +
-      '<p class="book">' + esc(bookOf(r)) + '</p>' + (byline(r) ? '<div class="author">' + byline(r) + '</div>' : '') +
+      '<p class="book"><button type="button">' + esc(bookOf(r)) + '</button></p>' + (byline(r) ? '<div class="author">' + byline(r) + '</div>' : '') +
       '<p class="when">' + (r.rec ? '<span class="by">' + esc(r.rec) + ' 추천</span>' : '') + whenWhere(r) + '</p>' + memoOf(r) +
       // 휴대폰에서는 네 사람 자리가 첫 화면 아래에 있어서, 아직 안 쓴 다음 모임은 카드에서 바로 쓰게 한다
       (coming && !S.data.reviews.some(x => x.no === r.no && x.member === S.user.name)
-        ? '<button type="button" class="pen">' + (unsent(r.no) ? '쓰던 글 이어 쓰기<small>아직 안 올렸어요</small>' : '독후감 쓰기') + '</button>' : '') +
-      '<button type="button" class="more">모임 자세히 보기' + (r.memo ? ' · <b>메모 있음</b>' : '') + ' ›</button></section>';
+        ? '<button type="button" class="pen">' + (unsent(r.no) ? '쓰던 글 이어 쓰기<small>아직 안 올렸어요</small>' : '독후감 쓰기') + '</button>' : '') + '</section>'; // 카드 어디를 눌러도 모임으로 간다. 책 제목은 자판과 화면 읽기 기능으로도 누를 수 있게 단추로 둔다
   }
 
   /** 휴대폰 브라우저로 처음 들어온 사람에게 한 번만: 홈 화면에 아이콘을 두는 방법. 닫거나 누르면 다시 나오지 않는다. */
@@ -3406,9 +3317,7 @@ const Rich = (function () {
     });
     view.innerHTML = '<h1>함께 읽은 책</h1><div class="chips top" role="group" aria-label="한 사람의 글만 보기">' +
       S.members.map(m => '<button type="button" data-mine="' + esc(m) + '">' + (m === S.user.name ? '내 글' : esc(m) + '님 글') + '</button>').join('') + '</div>' +
-      (years.map(g => '<h2 class="year">' + g.y + (g.items.some(r => r.date && d.reviews.some(x => x.no === r.no)) ? '<button type="button" class="link" data-year="' + g.y.slice(0, 4) + '" aria-label="' + g.y + ' 문집 만들기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 16.5V3.5H7.5a2.5 2.5 0 0 0-2.5 2.5v12.5M19 16.5H7a2 2 0 0 0 0 4h12zM9.5 7.5h5.5M9.5 10.5h3.5"/></svg>문집 만들기</button>' : '') + '</h2><ul class="list">' + g.items.map(roundItem).join('') + '</ul>').join('') || '<p class="empty">아직 등록된 모임이 없어요.</p>') + usHtml(d) +
-      (S.user.admin ? '<br><button class="btn sub" id="nw">새 회차 등록</button>' : '');
-    if ($('#nw')) $('#nw').onclick = () => go('editRound');
+      (years.map(g => '<h2 class="year">' + g.y + (g.items.some(r => r.date && d.reviews.some(x => x.no === r.no)) ? '<button type="button" class="link" data-year="' + g.y.slice(0, 4) + '" aria-label="' + g.y + ' 문집 만들기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 16.5V3.5H7.5a2.5 2.5 0 0 0-2.5 2.5v12.5M19 16.5H7a2 2 0 0 0 0 4h12zM9.5 7.5h5.5M9.5 10.5h3.5"/></svg>문집 만들기</button>' : '') + '</h2><ul class="list">' + g.items.map(roundItem).join('') + '</ul>').join('') || '<p class="empty">아직 등록된 모임이 없어요.</p>') + usHtml(d);
     view.querySelectorAll('[data-year]').forEach(b => { b.onclick = () => go('book', { year: b.dataset.year }); });
     view.querySelectorAll('[data-mine]').forEach(b => { b.onclick = () => go('mine', { who: b.dataset.mine }); });
     bindItems();
@@ -3701,9 +3610,8 @@ const Rich = (function () {
         '<details class="about"' + (coming && !order.length ? ' open' : '') + '><summary>' + (coming ? '모임 안내' : '책과 모임 이야기') + '<small>' + esc([shortDate(r.date), r.place].filter(Boolean).join(' · ')) + (r.memo ? ' · 메모 있음' : '') + '</small></summary>' + creditHtml(r) + meetHtml(r) + (coming ? planHtml(r) : '') +
         (S.user.admin ? '<div class="actions noprint"><button class="link" id="ed">모임 정보 고치기</button></div>' : '') + '</details>' +
         (mineDone ? '' : '<div class="noprint"><button class="btn" id="wr">' + (unsent(r.no) ? '쓰던 글 이어 쓰기' : '독후감 쓰기') + '</button></div>') +
-        (arg && arg.saved ? '<div class="note told noprint"><p>저장했어요. 단톡방에도 알려 볼까요?</p><button type="button" class="btn sub" data-share="' + esc(arg.member) + '">카카오톡 등으로 알리기</button></div>' : '') +
         chips +
-        (d.reviews.length ? d.reviews.map(x => essay(x)).join('') + '<div class="after noprint"><button type="button" class="link" id="tell">이 글을 카카오톡 등으로 알리기</button></div><button class="btn sub noprint" id="next"></button>' : '<p class="empty">아직 올라온 독후감이 없어요.</p>');
+        (d.reviews.length ? d.reviews.map(x => essay(x)).join('') + '<button class="btn sub noprint" id="next"></button>' : '<p class="empty">아직 올라온 독후감이 없어요.</p>');
       if (d.reviews.some(x => x.font !== FONTS[0] || x.marks.some(m => /\d/.test(m[2])))) loadFonts();
       loadCovers([r]);
       bindCredit();
@@ -3715,11 +3623,11 @@ const Rich = (function () {
         });
         const at = order.findIndex(x => x.member === who);
         if (order[at]) markRead(order[at].id);
-        // 다음에 읽을 글: 아직 안 읽은 글을 먼저, 없으면 차례대로. 마지막 글이면 다른 모임의 새 글로, 그것도 없으면 다른 책으로
+        // 다음에 읽을 글: 아직 안 읽은 글을 먼저, 없으면 차례대로. 마지막 글이면 다른 모임의 새 글로, 그것도 없으면 단추를 감춘다
         const next = order.find(x => isNew(x.id)) || order[at + 1], far = next ? null : newsOf(S.data)[0];
-        $('#next').textContent = next ? (next.member === S.user.name ? '내 글 읽기' : next.member + '님 글 읽기') : far ? '다음 새 글 읽기' : '다른 책 보기';
-        $('#next').onclick = () => (next ? pick(next.member, true) : far ? go('round', { no: far.no, member: far.member }) : go('history'));
-        $('#tell').onclick = () => tell(r, who);
+        $('#next').textContent = next ? (next.member === S.user.name ? '내 글 읽기' : next.member + '님 글 읽기') : '다음 새 글 읽기';
+        $('#next').hidden = !next && !far;
+        $('#next').onclick = () => (next ? pick(next.member, true) : go('round', { no: far.no, member: far.member }));
         if (jump) $('.chips').scrollIntoView();
       };
       // 고치기에서 돌아왔을 때도 보던 사람의 글이 나오도록 기억해 둔다.
@@ -3729,8 +3637,6 @@ const Rich = (function () {
         show(who, jump);
       };
       view.querySelectorAll('[data-who]').forEach(b => { b.onclick = () => pick(b.dataset.who); });
-      if (arg && arg.saved) stay({ no: r.no, member: arg.member }); // '저장했어요'는 이번 한 번만
-      view.querySelectorAll('[data-share]').forEach(b => { b.onclick = () => tell(r, b.dataset.share); });
       bindPlan(r);
       if (order.length) {
         const asked = order.some(x => x.member === arg.member);
@@ -3758,8 +3664,6 @@ const Rich = (function () {
       });
     }, 'round', 'round_' + (arg && arg.no));
   }
-  /** 글을 올렸다고 알리기 */
-  const tell = (r, who) => share('[정씨문학당] ' + who + '님의 『' + bookOf(r) + '』 독후감', linkTo(r.no, who));
 
   /** 지운 글 되살리기(방금 지운 것, 또는 '지운 글 보기'에서) */
   async function bringBack(id) {
@@ -3855,9 +3759,9 @@ const Rich = (function () {
     const by = x.updatedBy && x.updatedBy !== x.member ? x.updatedBy + '님이 ' : '';
     return '<article class="essay" data-member="' + esc(x.member) + '"><div class="line"><h3>' + esc(x.member) + '</h3>' +
       '<span class="muted">' + esc(fmtDate(day)) + (changed && (last !== day || by) ? '<small>' + esc(by + shortDate(last)) + ' 고침</small>' : '') + '</span></div>' +
-      (plain ? '' : '<div class="own noprint">' + (can ? '<button class="link" data-edit="' + esc(x.id) + '">고치기</button>' + (x.old ? '<button class="link" data-old="' + esc(x.id) + '">고치기 전 글</button>' : '') + '<button class="link del" data-del="' + esc(x.id) + '">삭제</button>' : '') +
+      (plain ? '' : '<div class="own noprint">' + (can ? '<button class="link" data-edit="' + esc(x.id) + '">고치기</button><button class="link del" data-del="' + esc(x.id) + '">삭제</button>' : '') +
       '<button type="button" class="link size" data-size aria-label="글자 크기 바꾸기">글자 크기</button></div>') +
-      '<div class="text" data-font="' + esc(x.font) + '">' + Rich.html(x.body, x.marks) + '</div></article>';
+      '<div class="text" data-font="' + esc(x.font) + '">' + Rich.html(x.body, x.marks) + '</div>' + (!plain && can && x.old ? '<button class="link noprint" data-old="' + esc(x.id) + '">고치기 전 글 보기</button>' : '') + '</article>';
   }
   document.addEventListener('click', e => {
     if (!(e.target.closest && e.target.closest('button[data-size]'))) return;
@@ -4112,45 +4016,34 @@ const Rich = (function () {
     view.innerHTML = '<h1>독후감 ' + (old ? '고치기' : '쓰기') + '</h1>' +
       '<form><div class="slot">' + (book && book.cover ? bk(book) : '') + '<div><label for="no">모임</label><select id="no">' +
       d.rounds.map(r => opt(r.no, '제' + r.no + '회 · ' + bookOf(r), r.no === no)).join('') + '</select></div></div>' +
-      // 관리자가 남의 글을 올리는 일은 드물어서, 작성자 칸은 누를 때만 꺼낸다
-      (S.user.admin ? '<button type="button" class="link" id="proxy"' + (member === S.user.name ? '' : ' hidden') + '>다른 분 글 대신 올리기</button><div id="memberBox"' + (member === S.user.name ? ' hidden' : '') + '><label for="member">작성자</label><select id="member">' +
+      // 관리자는 다른 사람 글도 올린다. 늘 한 줄로 보여, 지금 누구 글을 쓰는지도 알 수 있게 한다
+      (S.user.admin ? '<div class="writer"><label for="member">쓴 사람</label><select id="member">' +
         S.members.concat(S.members.includes(member) ? [] : member).map(m => opt(m, m, m === member)).join('') + '</select></div>' : '') +
       '<div class="note" id="note"' + (note ? '' : ' hidden') + '>' + note + '</div>' +
       (more ? '<div class="note" id="more">' + more + '</div>' : '') +
-      // 다들 한글·워드로 써 두었다가 불러온다. 찾기 쉽게 글 칸 바로 위에 크게 두고, 글이 들어 있으면 작은 단추로 바꾼다.
+      // 다들 한글·워드로 써 두었다가 불러온다. 찾기 쉽게 글 칸 바로 위에 크게 두고, 글이 들어 있어도 모양을 바꾸지 않는다.
       '<button type="button" class="import" id="pickFile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M12 18v-6M9 15l3 3 3-3"/></svg>' +
       '<span><strong>파일에서 글 불러오기</strong><small>한글 · 워드 · PDF · 메모장<span class="drop"> · 끌어다 놓아도 돼요</span></small></span></button><input type="file" id="file" hidden>' +
       '<div class="note" id="fileNote" hidden></div>' +
-      '<div class="bodyhead"><label id="bodyLabel">독후감</label><button type="button" class="link" id="pickSmall" hidden>파일에서 불러오기</button></div>' +
+      '<div class="bodyhead"><label id="bodyLabel">독후감</label></div>' +
       '<div class="kit"><div class="kitbox"><div class="bar" id="bar" role="group" aria-label="글자 꾸미기"><button type="button" class="fontbtn" id="fontBtn" aria-expanded="false" aria-controls="fonts6">글꼴</button>' +
       [['bold', '굵게', '<b>가</b>'], ['italic', '기울임', '<i>가</i>'], ['underline', '밑줄', '<u>가</u>'], ['strikeThrough', '취소선', '<s>가</s>'], ['smaller', '작게', '<small>가</small>−'], ['bigger', '크게', '<big>가</big>+']]
         .map(c => '<button type="button" data-cmd="' + c[0] + '" aria-label="' + c[1] + '" title="' + c[1] + '">' + c[2] + '</button>').join('') + '</div>' +
       '<div class="fonts" id="fonts6" role="group" aria-label="글꼴" hidden>' + FONTS.map(f => '<button type="button" data-font="' + f + '">' + f + '</button>').join('') + '</div></div></div>' +
       '<div id="body" class="body" contenteditable="true" role="textbox" aria-multiline="true" aria-labelledby="bodyLabel" data-hint="책을 읽고 느낀 점을 편하게 적어 주세요."></div>' +
       '<p class="muted small" id="kept"></p>' +
-      '<p class="muted small tip">꾸미고 싶은 글자를 길게 눌러 고른 다음 위의 단추를 누르세요. 고른 글자가 없으면 커서가 있는 자리부터 새로 쓰는 글자에 적용돼요. 글 전체를 바꾸려면 <button type="button" class="link" data-cmd="all">전체 고르기</button></p>' +
-      '<p class="muted small">쓰는 동안 자동으로 보관돼서 다른 기기에서도 이어 쓸 수 있어요. <b>저장하기</b>를 눌러야 다른 분들에게 보여요.</p>' +
+      '<p class="muted small tip"><b>저장하기</b>를 눌러야 다른 사람들에게 보여요.</p>' +
       '<div class="savebar"><p class="error" role="alert"></p><div class="tools"><button type="button" class="btn sub undo" id="undo" aria-label="방금 한 것 되돌리기" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 5L4 9.5 8.5 14M4.5 9.5H14a5 5 0 0 1 0 10H9"/></svg><small>되돌리기</small></button><button class="btn" id="save">저장하기</button></div></div>' +
-      (old ? '<button type="button" class="link" id="move">모임' + (S.user.admin ? '이나 작성자를' : '을') + ' 잘못 골랐어요</button>' : '') + '</form>';
+      (old ? '<button type="button" class="link" id="move">모임' + (S.user.admin ? '이나 쓴 사람을' : '을') + ' 잘못 골랐어요</button>' : '') + '</form>';
 
     loadCovers(book ? [book] : []);
     const body = $('#body');
-    /** 글이 들어 있으면 '파일에서 글 불러오기'를 작게. 쓰던 줄이 움찔하지 않게 줄어든 만큼 화면을 맞춘다. */
-    const tuck = () => {
-      if ($('#pickFile').hidden || !body.textContent.trim()) return;
-      const y = body.getBoundingClientRect().top;
-      $('#pickFile').hidden = true;
-      $('#pickSmall').hidden = false;
-      window.scrollBy(0, body.getBoundingClientRect().top - y);
-    };
     const ed = Rich.attach(body, view.querySelector('form'), shrunk => {
       keep();
-      tuck();
       if (shrunk) toast('글이 많이 지워졌어요.', { label: '되돌리기', run: () => ed.undo(true) });
     }, f => mark(f === '' ? font : FONTS[f]), can => { if ($('#undo')) $('#undo').disabled = !can; });
     const first = draft || old || { body: '' };
     ed.set(first.body, first.marks);
-    tuck();
     const base = draft && draft.base ? draft.base : old ? old.updatedAt : '';
     const nid = (draft && draft.nid) || newId();
     let font = (draft && draft.font) || (old && old.font) || FONTS[0];
@@ -4214,14 +4107,13 @@ const Rich = (function () {
     };
     if (draft) showKept();
 
-    $('#pickFile').onclick = $('#pickSmall').onclick = () => $('#file').click();
-    if ($('#proxy')) $('#proxy').onclick = () => { showMember(); $('#member').focus(); };
+    $('#pickFile').onclick = () => $('#file').click();
     $('#file').onchange = () => {
       const f = $('#file').files[0];
       $('#file').value = ''; // 같은 파일을 다시 고를 수 있게
       if (f) readFile(f);
     };
-    const over = on => ['#pickFile', '#pickSmall'].forEach(s => $(s).classList.toggle('over', on));
+    const over = on => $('#pickFile').classList.toggle('over', on);
     // 컴퓨터에서는 파일을 끌어다 놓아도 된다.
     const form = view.querySelector('form');
     form.addEventListener('dragover', e => { if ([...e.dataTransfer.types].includes('Files')) { e.preventDefault(); over(true); } });
@@ -4237,8 +4129,8 @@ const Rich = (function () {
       const box = view.querySelector('.error');
       const reading = on => {
         $('#pickFile strong').textContent = on ? '읽는 중…' : '파일에서 글 불러오기';
-        $('#pickSmall').textContent = on ? '읽는 중…' : '파일에서 불러오기';
-        ['#pickFile', '#pickSmall'].forEach(s => { $(s).disabled = on; $(s).classList.toggle('busy', on); });
+        $('#pickFile').disabled = on;
+        $('#pickFile').classList.toggle('busy', on);
       };
       box.textContent = '';
       $('#fileNote').hidden = true;
@@ -4283,13 +4175,11 @@ const Rich = (function () {
       };
     });
 
-    const showMember = () => { if ($('#proxy')) { $('#proxy').hidden = true; $('#memberBox').hidden = false; } };
     const startMove = () => {
       moving = true;
-      showMember();
       if ($('#move')) $('#move').hidden = true;
       $('#note').hidden = false;
-      $('#note').textContent = '위에서 맞는 모임' + (S.user.admin ? '과 작성자를' : '을') + ' 고르고 저장하면 이 글이 그리로 옮겨져요.';
+      $('#note').textContent = '위에서 맞는 모임' + (S.user.admin ? '과 쓴 사람을' : '을') + ' 고르고 저장하면 이 글이 그리로 옮겨져요.';
     };
     // 모임·작성자마다 글 칸이 따로 있는 것처럼 움직인다. 쓰던 글은 원래 자리에 남고, 고른 자리의 글이 나온다.
     const change = async () => {
@@ -4368,7 +4258,7 @@ const Rich = (function () {
         forget();
         fixReview(saved);
         toast('저장했어요.');
-        if (seq === S.seq) go('round', { no: saved.no, member: saved.member, saved: 1 }, true); // 그사이 다른 화면으로 갔으면 데려오지 않는다
+        if (seq === S.seq) go('round', { no: saved.no, member: saved.member }, true); // 그사이 다른 화면으로 갔으면 데려오지 않는다
       });
     };
   }
@@ -4680,11 +4570,6 @@ const Rich = (function () {
   const whenText = t => { const k = new Date(t + 9 * 36e5).toISOString(); return Number(k.slice(5, 7)) + '월 ' + Number(k.slice(8, 10)) + '일 ' + k.slice(11, 16); };
   // 날마다 새벽 4시에 전체를 보내므로, 30시간 넘게 성공이 없으면 실패로 세어지지 않았어도 멈춘 것이다. 지금이 아니라 자료를 받은 때(S.got)와 견준다(며칠 만에 열면 받아 둔 자료가 옛것이다). 한 번도 못 맞춘 것은 실패가 있을 때만
   const sheetStuck = s => !!s && (s.okAt ? S.got - s.okAt > 30 * 36e5 : s.fails > 0);
-  function sheetText(s) {
-    if (!s) return '';
-    if (!s.okAt) return s.fails ? '아직 한 번도 맞추지 못했어요' : '곧 처음으로 맞춰요';
-    return whenText(s.okAt) + '에 맞췄어요' + (s.fails ? ' · 그 뒤 ' + s.fails + '번 실패' : '');
-  }
 
   // ---------- 내 정보 ----------
   function showMe() {
@@ -4695,7 +4580,6 @@ const Rich = (function () {
     const fold = (id, ic, title, sub, body) => '<details name="me"><summary>' + icon(ic) + text(title, sub) + icon('<path d="M7 10l5 5 5-5"/>') + '</summary><form id="' + id + '">' + body +
       '<p class="error" role="alert"></p><button class="btn">' + title + '</button></form></details>';
     const link = (id, ic, title, sub) => '<button type="button" id="' + id + '">' + icon(ic) + text(title, sub) + icon('<path d="M10 7l5 5-5 5"/>') + '</button>';
-    const XLSX = '모임, 독후감, 회원 명단을 파일 하나로';
     const BACKUP = '표지, 글자 꾸밈, 지운 글까지 모두(비밀번호와 아직 저장하지 않은 글은 빼고)';
     const leftN = unsentAll().length;
     const mine = S.data.reviews.filter(x => x.member === S.user.name).length;
@@ -4706,8 +4590,7 @@ const Rich = (function () {
       fold('chg', '<rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/>', '비밀번호 바꾸기', '들어올 때 쓰는 숫자 4자리', pin('p0', '지금 비밀번호') + pin('p1', '새 비밀번호 (숫자 4자리)') + pin('p9', '새 비밀번호 한 번 더')) +
       '<div class="row sizes">' + icon('<path d="M3.5 18.5L8 7l4.5 11.5M5 15h6M14.5 18.5l3-7.5 3 7.5M15.6 16h3.8"/>') + '<span><b>글자 크기</b><span class="seg" role="group" aria-label="글자 크기">' + SIZES.map((t, i) => '<button type="button" data-zoom="' + i + '" aria-pressed="' + (i === sizeNow()) + '">' + t + '</button>').join('') + '</span></span><span></span></div>' +
       '</div><div class="note" id="pinNote" hidden></div>' +
-      '<h2 class="group">내 글</h2><div class="menu">' + link('goMine', '<path d="M5 4.5h11l3 3v12H5zM8.5 10h7M8.5 13.5h7"/>', '내가 쓴 글', '독후감 ' + mine + '편') +
-      (!leftN ? '' : link('goLeft', '<path d="M4 20l1-4.5L16.5 4l3.5 3.5L8.5 19z"/>', '보관된 쓰던 글', '아직 저장하지 않은 글 ' + leftN + '편')) +
+      '<h2 class="group">내 글</h2><div class="menu">' + (!leftN ? '' : link('goLeft', '<path d="M4 20l1-4.5L16.5 4l3.5 3.5L8.5 19z"/>', '보관된 쓰던 글', '아직 저장하지 않은 글 ' + leftN + '편')) +
       link('goTrash', '<path d="M5 7h14M10 7V4.5h4V7M7 7l1 12.5h8L17 7M10.5 10.5v5.5M13.5 10.5v5.5"/>', '지운 글 보기', S.user.admin ? '지운 글과 모임을 되살릴 수 있어요' : '지운 내 글을 되살릴 수 있어요') + '</div>' +
       (S.user.admin ? '<h2 class="group">관리자 메뉴</h2><div class="menu">' +
         fold('rst', '<circle cx="9.5" cy="8" r="3.8"/><path d="M2.5 20c0-3.9 3-6.3 7-6.3 1.7 0 3.2.4 4.3 1.2M15 18.5l2 2 4-4.5"/>', '회원 비밀번호 다시 정하기', '회원이 비밀번호를 잊었을 때',
@@ -4715,12 +4598,10 @@ const Rich = (function () {
           '<label for="p2">새 비밀번호 (숫자 4자리)</label><input id="p2" class="pin" inputmode="numeric" maxlength="4" autocomplete="off">' +
           '<p class="muted small">0000으로 정하면 그 회원이 들어올 때 직접 새로 정하게 돼요. 새로 정하면 그 회원의 다른 기기에서도 다시 들어와야 해요.</p>' +
           '<p class="muted small">여러 번 틀려서 잠겼을 뿐이면 비밀번호는 그대로 두고 잠금만 풀 수 있어요.</p><button type="button" class="btn sub" id="unlock">잠금만 풀기</button>') +
-        '<button type="button" id="xlsx">' + icon('<path d="M12 3.5v11M7.5 10.5L12 15l4.5-4.5M4.5 19.5h15"/>') + text('엑셀로 내려받기', XLSX) + icon('<path d="M10 7l5 5-5 5"/>') + '</button>' +
         '<button type="button" id="bak">' + icon('<path d="M4.5 7.5h15v12h-15zM3 4.5h18v3H3zM10 11.5h4"/>') + text('전체 백업 내려받기', BACKUP) + icon('<path d="M10 7l5 5-5 5"/>') + '</button>' +
-        (S.data.sheet ? '<div class="row' + (sheetStuck(S.data.sheet) ? ' warn' : '') + '">' + icon('<rect x="4" y="3.5" width="16" height="17" rx="2"/><path d="M4 9h16M4 14.5h16M10 9v11.5"/>') + text('구글 시트 사본', sheetText(S.data.sheet)) + '<span></span></div>' : '') + '</div>' + kakaoHtml('여기서는 파일을 저장하지 못할 수 있어요.') : '') +
+        '</div>' + kakaoHtml('여기서는 파일을 저장하지 못할 수 있어요.') : '') +
       '<button class="link del" id="out">이 기기에서 로그아웃</button>';
     if ($('#inst')) $('#inst').onclick = () => go('install');
-    $('#goMine').onclick = () => go('mine', { who: S.user.name });
     if ($('#goLeft')) $('#goLeft').onclick = () => go('drafts');
     $('#goTrash').onclick = () => go('trash');
     view.querySelectorAll('[data-zoom]').forEach(b => {
@@ -4786,28 +4667,15 @@ const Rich = (function () {
       };
     };
     fetchFile('#bak', BACKUP, async () => { const d = await call('backupAll'); return new File([JSON.stringify(d)], '정씨문학당_백업_' + d.at.slice(0, 10) + '.json', { type: 'application/json' }); });
-    fetchFile('#xlsx', XLSX, async () => { const d = await call('exportAll'); return new File([workbook(d)], '정씨문학당_' + d.today + '.xlsx', { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' }); });
     $('#out').onclick = async () => {
       if (!await ask('로그아웃할까요? 다시 들어올 때 비밀번호가 필요해요.' + (IOS ? ' 이 휴대폰을 남에게 줄 때는 홈 화면의 정씨문학당 아이콘도 지워 주세요.' : ''), '로그아웃')) return;
       busy($('#out'), '나가는 중…', logout);
     };
   }
 
-  function workbook(d) {
-    const book = {};
-    d.rounds.forEach(r => { book[r.no] = r.book; });
-    return Excel.make([
-      { name: '모임', head: ['회차', '날짜', '시각', '장소', '책 제목', '저자', '번역', '출판사', '추천', '참석', '메모'], widths: [7, 12, 11, 20, 28, 24, 16, 16, 11, 30, 40],
-        rows: d.rounds.map(r => [r.no, r.date, r.time, r.place, r.book, r.author, r.translator, r.pub, r.rec, r.people, r.memo]) },
-      { name: '독후감', head: ['회차', '책 제목', '작성자', '작성일', '수정일', '본문'], widths: [7, 28, 11, 19, 19, 100],
-        rows: d.reviews.map(r => [r.no, book[r.no] || '', r.member, r.createdAt, r.updatedAt, r.body]) },
-      { name: '회원', head: ['이름', '실명', '관리자'], widths: [12, 12, 9], rows: d.members.map(m => [m.name, m.realName, m.admin ? '예' : '']) },
-    ]);
-  }
-
   function saveFile(name, bytes, type) {
     const a = document.createElement('a');
-    a.href = URL.createObjectURL(new Blob([bytes], { type: type || 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' }));
+    a.href = URL.createObjectURL(new Blob([bytes], { type: type }));
     a.download = name;
     a.target = '_self'; // 페이지 전체에 걸린 target=_top을 피한다
     document.body.append(a);
