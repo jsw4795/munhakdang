@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-  <meta name="build" content="my1atcfy">
+  <meta name="build" content="my4e53vz">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
   <title>정씨문학당</title>
   <meta name="robots" content="noindex, nofollow">
@@ -2362,19 +2362,26 @@ const Rich = (function () {
     S.off = false;
   }
   const kstToday = () => new Date(Date.now() + 9 * 36e5).toISOString().slice(0, 10);
+  const kstNow = () => new Date(Date.now() + 9 * 36e5).toISOString().slice(0, 16).replace('T', ' ');
+  /** 끝난 모임인지. 서버(Book.js over_)와 같은 규칙: 지난 날짜이거나, 오늘 모임이면 시작하고 3시간 뒤. now: 'yyyy-MM-dd HH:mm' */
+  function isOver(r, now) {
+    if (!r.date || r.date !== now.slice(0, 10)) return !!r.date && r.date < now;
+    const c = clockOf(r.time);
+    return !!c && now.slice(11, 16) >= [c[0] + 3, c[1]].map(n => String(n).padStart(2, '0')).join(':');
+  }
   /** 다음 모임의 회차. 서버(Book.js nextRoundNo_)와 같은 규칙: 날짜가 정해진 것 중 가장 빠른 모임, 없으면 날짜를 안 정한 회차 */
-  function nextNoOf(rounds, today) {
-    const lastPast = Math.max(0, ...rounds.filter(r => r.date && r.date < today).map(r => r.no));
-    const dated = rounds.filter(r => r.date && r.date >= today).sort((a, b) => (a.date < b.date ? -1 : a.date > b.date ? 1 : a.no - b.no))[0];
+  function nextNoOf(rounds, now) {
+    const lastPast = Math.max(0, ...rounds.filter(r => isOver(r, now)).map(r => r.no));
+    const dated = rounds.filter(r => r.date && !isOver(r, now)).sort((a, b) => (a.date < b.date ? -1 : a.date > b.date ? 1 : a.no - b.no))[0];
     const open = rounds.filter(r => !r.date && r.no > lastPast).sort((a, b) => a.no - b.no)[0];
     return dated ? dated.no : open ? open.no : null;
   }
-  /** 며칠 전에 받아 둔 자료로 그릴 때도 D-day와 다음 모임은 오늘 날짜로 */
+  /** 전에 받아 둔 자료로 그릴 때도 D-day와 다음 모임은 지금 시각으로 */
   function dayFix(d) {
     const today = kstToday();
-    if (!d || !d.rounds || d.today >= today) return d;
+    if (!d || !d.rounds || d.today > today) return d;
     d.today = today;
-    d.nextNo = nextNoOf(d.rounds, today);
+    d.nextNo = nextNoOf(d.rounds, kstNow());
     return d;
   }
   /** 기기에 있는 표지와 회차의 꼬리표. 서버는 이것과 다른 것만 보낸다. */
@@ -2435,9 +2442,9 @@ const Rich = (function () {
   /** 연결이 안 되면 홈에 언제 받은 내용인지 적는다. */
   function wentOff() {
     if (!S.data) return;
-    const day = S.data.today;
+    const day = S.data.today, no = S.data.nextNo;
     dayFix(S.data); // 며칠 켜 둔 채였어도 D-day는 오늘 날짜로
-    if (S.off && S.data.today === day) return;
+    if (S.off && S.data.today === day && S.data.nextNo === no) return;
     S.off = true;
     if (S.where && S.where.v === 'home' && S.redraw) S.redraw();
   }
@@ -2996,6 +3003,7 @@ const Rich = (function () {
     if (S.line && S.line.text) S.seenLine = S.line;
     S.line = null;
     // 가지고 있는 자료로 먼저 그리고, 최신 자료가 오면 바꿔 그린다.
+    dayFix(S.data); // 앱을 켜 둔 사이에 모임이 끝났을 수 있다
     drawHome(home);
     S.redraw = () => drawHome(home);
     refresh();
@@ -4434,7 +4442,7 @@ const Rich = (function () {
 
   // ---------- 회차 등록 · 고치기 (관리자) ----------
   const ROUND_KEYS = ['date', 'time', 'place', 'book', 'author', 'translator', 'pub', 'rec', 'people', 'memo'];
-  const KEY_NAME = { date: '날짜', time: '시각', place: '장소', book: '책 제목', author: '저자', translator: '번역', pub: '출판사', rec: '추천한 사람', people: '참석한 사람', memo: '메모' };
+  const KEY_NAME = { date: '날짜', time: '시각', place: '장소', book: '책 제목', author: '저자', translator: '번역', pub: '출판사', rec: '추천한 사람', people: '참석자', memo: '메모' };
   function showEditRound(arg) {
     const old = arg && arg.no ? roundOf(arg.no) : null;
     if (arg && arg.no && !old) { view.innerHTML = '<p class="error">회차를 찾을 수 없어요.</p>'; return; }
@@ -4447,12 +4455,14 @@ const Rich = (function () {
     const r = kept ? Object.assign({}, start, kept.now) : start;
     // 회원은 단추로 고르고, 회원이 아닌 이름은 글로 적는다.
     const split = v => (v || '').split(',').map(t => t.trim()).filter(Boolean);
-    const guests = split(r.people).filter(n => !S.members.includes(n)).join(', ');
+    const guestsOf = x => split(x.people).filter(n => !S.members.includes(n));
+    const guests = guestsOf(r).join(', ');
+    const past = old && old.date && old.no !== S.data.nextNo && old.date <= S.data.today; // 끝난 모임을 고칠 때만 '참석한 사람'
     const names = (id, on) => '<div class="pickers" id="' + id + '" role="group" aria-labelledby="' + id + 'L">' +
       S.members.map(n => '<button type="button" data-v="' + esc(n) + '" aria-pressed="' + on.includes(n) + '">' + esc(n) + '</button>').join('') + '</div>';
     const f = (id, label, type) => '<div><label for="' + id + '">' + label + '</label><input id="' + id + '" type="' + type + '" value="' + esc(id === 'guests' ? guests : r[id]) + '"' +
       (id === 'no' ? ' inputmode="numeric"' : ' maxlength="' + (id === 'author' || id === 'translator' ? 2000 : 200) + '"') + '>' +
-      (id === 'time' || id === 'place' ? '<div class="hints" id="' + id + 'H" role="group" aria-label="예전에 적은 ' + label + '" hidden></div>' : '') + '</div>';
+      (id === 'time' || id === 'place' || id === 'guests' ? '<div class="hints" id="' + id + 'H" role="group" aria-label="예전에 적은 ' + label + '" hidden></div>' : '') + '</div>';
     view.innerHTML = '<h1>' + (old ? '제' + old.no + '회 정보 고치기' : '새 회차 등록') + '</h1>' +
       '<p class="muted">아직 정하지 않은 칸은 비워 두셔도 돼요.</p>' +
       (kept ? '<div class="note">적던 내용을 불러왔어요. <button type="button" class="link" id="again">지우고 ' + (old ? '원래 내용으로' : '처음부터') + '</button></div>' : '') + '<form class="cards">' +
@@ -4463,7 +4473,7 @@ const Rich = (function () {
       '<input type="file" id="bkFile" accept="image/*" hidden></div>' +
       f('book', '책 제목', 'text') + f('author', '저자', 'text') + f('translator', '번역', 'text') + f('pub', '출판사', 'text') +
       '<label id="recL">추천한 사람</label>' + names('rec', split(r.rec)) + '</section>' +
-      '<section><h2 id="peopleL">참석한 사람</h2>' + names('people', split(r.people)) + f('guests', '그 밖에 온 사람', 'text') + '</section>' +
+      '<section><h2 id="peopleL">' + (past ? '참석한 사람' : '참석할 사람') + '</h2>' + names('people', split(r.people)) + f('guests', past ? '그 밖에 온 사람' : '그 밖에 올 사람', 'text') + '</section>' +
       '<section><h2 id="memoL">메모</h2><textarea id="memo" rows="3" maxlength="4000" aria-labelledby="memoL">' + esc(r.memo) + '</textarea></section>' +
       '<p class="error" role="alert"></p><button class="btn">저장하기</button>' +
       (old && !S.data.reviews.some(x => x.no === old.no) ? '<button type="button" class="btn del" id="rm">이 회차 지우기</button>' : '') + '</form>';
@@ -4476,23 +4486,29 @@ const Rich = (function () {
         hold();
       };
     });
-    // 시각·장소: 예전에 적은 것을 많이 쓴 차례(같으면 최근 것 먼저)로 몇 개 보여 주고, 누르면 그대로 넣는다.
-    ['time', 'place'].forEach(id => {
-      const seen = {};
+    // 시각·장소·그 밖의 사람: 예전에 적은 것을 많이 쓴 차례(같으면 최근 것 먼저)로 몇 개 보여 주고, 누르면 그대로 넣는다.
+    // 그 밖의 사람은 쉼표로 여럿을 적으므로 한 명씩 보여 주고, 누를 때마다 넣거나 뺀다.
+    ['time', 'place', 'guests'].forEach(id => {
+      const many = id === 'guests', seen = {};
       S.data.rounds.forEach((x, i) => { // 목록은 최근 회차부터
-        const v = String(x[id] || '').trim();
-        if (v) (seen[v] = seen[v] || { n: 0, i: i }).n++;
+        (many ? guestsOf(x) : [String(x[id] || '').trim()]).forEach(v => { if (v) (seen[v] = seen[v] || { n: 0, i: i }).n++; });
       });
       const all = Object.keys(seen).sort((a, b) => seen[b].n - seen[a].n || seen[a].i - seen[b].i);
       const input = $('#' + id), box = $('#' + id + 'H');
       const draw = () => {
-        const q = input.value.trim();
+        const q = (many ? input.value.split(',').pop() : input.value).trim(), on = many ? split(input.value) : [q];
         const picked = all.includes(q); // 고른 뒤에도 다른 것으로 바로 바꿀 수 있게 그대로 둔다
-        const list = all.filter(v => !q || picked || v.includes(q)).slice(0, 4); // 적는 중이면 그 글자가 든 것만
+        const list = all.filter(v => !q || picked || v.includes(q)).slice(0, many ? 8 : 4); // 적는 중이면 그 글자가 든 것만
         if (picked && !list.includes(q)) list[list.length - 1] = q;
         box.hidden = !list.length || (list.length === 1 && list[0] === q);
-        box.innerHTML = list.map(v => '<button type="button" aria-pressed="' + (v === q) + '">' + esc(v) + '</button>').join('');
-        box.querySelectorAll('button').forEach((b, k) => { b.onclick = () => { input.value = list[k]; draw(); hold(); }; });
+        box.innerHTML = list.map(v => '<button type="button" aria-pressed="' + on.includes(v) + '">' + esc(v) + '</button>').join('');
+        box.querySelectorAll('button').forEach((b, k) => { b.onclick = () => {
+          const v = list[k];
+          if (!many) input.value = v;
+          else input.value = (on.includes(v) ? on.filter(n => n !== v) : (q && !picked ? on.slice(0, -1) : on).concat(v)).join(', '); // 적다 만 글자는 고른 이름으로 바꾼다
+          draw();
+          hold();
+        }; });
       };
       input.addEventListener('input', draw);
       draw();
@@ -4576,7 +4592,7 @@ const Rich = (function () {
       }
       if (cover && covers) { covers[saved.no] = { v: saved.cover, d: cover }; saveCovers(); }
       d.rounds = d.rounds.filter(x => x.no !== saved.no && !(before && x.no === before.no)).concat(saved).sort((x, y) => y.no - x.no);
-      d.nextNo = nextNoOf(d.rounds, d.today);
+      d.nextNo = nextNoOf(d.rounds, kstNow());
       if (d.turn && d.turn.no === saved.no && saved.rec) d.turn = null; // 새 차례는 서버가 곧 알려 준다
       fixRound(saved.no, x => { x.round = saved; });
       keep();
@@ -4621,7 +4637,7 @@ const Rich = (function () {
         store.del(keepKey);
         store.del('round_' + old.no);
         S.data.rounds = S.data.rounds.filter(x => x.no !== old.no);
-        S.data.nextNo = nextNoOf(S.data.rounds, S.data.today);
+        S.data.nextNo = nextNoOf(S.data.rounds, kstNow());
         keep();
         toast('지웠어요.', { label: '되돌리기', run: () => bringRound(old.no) });
         if (seq === S.seq) go('history', null, true);
@@ -4633,7 +4649,7 @@ const Rich = (function () {
       const r = await call('restoreRound', { no: no });
       if (!S.user) return;
       S.data.rounds = S.data.rounds.filter(x => x.no !== r.no).concat(r).sort((x, y) => y.no - x.no);
-      S.data.nextNo = nextNoOf(S.data.rounds, S.data.today);
+      S.data.nextNo = nextNoOf(S.data.rounds, kstNow());
       keep();
       toast('제' + r.no + '회를 되살렸어요.');
       go('round', { no: r.no });
