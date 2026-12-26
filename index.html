@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-  <meta name="build" content="my4e53vz">
+  <meta name="build" content="my4hk06g">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
   <title>정씨문학당</title>
   <meta name="robots" content="noindex, nofollow">
@@ -245,7 +245,9 @@ if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.se
 
   /* 목록 */
   .year { font-size: calc(17px * var(--t, 1)); color: var(--muted); margin: 34px 0 2px; }
-  .year { display: flex; justify-content: space-between; align-items: center; min-height: 48px; } .year .link { padding: 0; font-family: -apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif; }
+  .year { display: flex; justify-content: space-between; align-items: center; min-height: 48px; }
+  .year .link { display: flex; align-items: center; gap: 7px; min-height: 44px; padding: 0 15px 0 11px; border-radius: 99px; background: var(--tint); font-family: -apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif; font-size: calc(16px * var(--t, 1)); text-decoration: none; }
+  .year svg { flex: none; width: 23px; height: 23px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linejoin: round; stroke-linecap: round; }
   .list { list-style: none; margin: 0; padding: 0; }
   .list li + li { border-top: 1px solid var(--line); }
   .list button { width: 100%; text-align: left; padding: 18px 0; display: grid; grid-template-columns: 58px 1fr; column-gap: 18px; align-items: center; }
@@ -3097,10 +3099,13 @@ const Rich = (function () {
       '</section>';
   }
 
-  /** 책 추천 차례. 다음 모임을 날짜만 등록해 두고 책을 아직 안 정했을 때도 알려 준다. */
+  /**
+   * 책 추천 차례. 다음 모임이 잡혀 있으면 그 모임에 집중하도록 그다음 회차의 차례는 알리지 않는다(사용자 결정, 2026-12-14와 12-26).
+   * 그 모임의 책을 아직 안 정했을 때와, 다음 모임이 없을 때만 알린다.
+   */
   function turnHtml(d) {
     const t = d.turn, r = t && roundOf(t.no);
-    const open = !r || !r.rec; // 이미 추천한 사람이 적혀 있으면 알릴 것이 없다
+    const open = (d.nextNo == null || (t && t.no === d.nextNo)) && (!r || (!r.rec && !r.book)); // 이미 추천한 사람이나 책이 적혀 있으면 알릴 것이 없다
     const whose = t && open ? '제' + t.no + '회 책 추천은 <b>' + (t.name === S.user.name ? '내' : esc(t.name) + '님') + ' 차례</b>예요' : '';
     const text = [d.nextNo == null ? '다음 모임은 아직 정해지지 않았어요.' : '', whose].filter(Boolean).join('<br>');
     return text ? '<p class="turn">' + text + '</p>' : '';
@@ -3401,7 +3406,7 @@ const Rich = (function () {
     });
     view.innerHTML = '<h1>함께 읽은 책</h1><div class="chips top" role="group" aria-label="한 사람의 글만 보기">' +
       S.members.map(m => '<button type="button" data-mine="' + esc(m) + '">' + (m === S.user.name ? '내 글' : esc(m) + '님 글') + '</button>').join('') + '</div>' +
-      (years.map(g => '<h2 class="year">' + g.y + (g.items.some(r => r.date && d.reviews.some(x => x.no === r.no)) ? '<button type="button" class="link" data-year="' + g.y.slice(0, 4) + '" aria-label="' + g.y + ' 문집 만들기">문집 만들기</button>' : '') + '</h2><ul class="list">' + g.items.map(roundItem).join('') + '</ul>').join('') || '<p class="empty">아직 등록된 모임이 없어요.</p>') + usHtml(d) +
+      (years.map(g => '<h2 class="year">' + g.y + (g.items.some(r => r.date && d.reviews.some(x => x.no === r.no)) ? '<button type="button" class="link" data-year="' + g.y.slice(0, 4) + '" aria-label="' + g.y + ' 문집 만들기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 16.5V3.5H7.5a2.5 2.5 0 0 0-2.5 2.5v12.5M19 16.5H7a2 2 0 0 0 0 4h12zM9.5 7.5h5.5M9.5 10.5h3.5"/></svg>문집 만들기</button>' : '') + '</h2><ul class="list">' + g.items.map(roundItem).join('') + '</ul>').join('') || '<p class="empty">아직 등록된 모임이 없어요.</p>') + usHtml(d) +
       (S.user.admin ? '<br><button class="btn sub" id="nw">새 회차 등록</button>' : '');
     if ($('#nw')) $('#nw').onclick = () => go('editRound');
     view.querySelectorAll('[data-year]').forEach(b => { b.onclick = () => go('book', { year: b.dataset.year }); });
@@ -3698,7 +3703,7 @@ const Rich = (function () {
         (mineDone ? '' : '<div class="noprint"><button class="btn" id="wr">' + (unsent(r.no) ? '쓰던 글 이어 쓰기' : '독후감 쓰기') + '</button></div>') +
         (arg && arg.saved ? '<div class="note told noprint"><p>저장했어요. 단톡방에도 알려 볼까요?</p><button type="button" class="btn sub" data-share="' + esc(arg.member) + '">카카오톡 등으로 알리기</button></div>' : '') +
         chips +
-        (d.reviews.length ? d.reviews.map(essay).join('') + '<div class="after noprint"><button type="button" class="link" id="tell">이 글을 카카오톡 등으로 알리기</button></div><button class="btn sub noprint" id="next"></button>' : '<p class="empty">아직 올라온 독후감이 없어요.</p>');
+        (d.reviews.length ? d.reviews.map(x => essay(x)).join('') + '<div class="after noprint"><button type="button" class="link" id="tell">이 글을 카카오톡 등으로 알리기</button></div><button class="btn sub noprint" id="next"></button>' : '<p class="empty">아직 올라온 독후감이 없어요.</p>');
       if (d.reviews.some(x => x.font !== FONTS[0] || x.marks.some(m => /\d/.test(m[2])))) loadFonts();
       loadCovers([r]);
       bindCredit();
@@ -3732,7 +3737,7 @@ const Rich = (function () {
         const fresh = order.find(x => isNew(x.id)); // 고른 사람이 없으면 아직 안 읽은 글부터
         const who = asked ? arg.member : fresh ? fresh.member : order[0].member;
         if (!arg.member) arg.member = who; // 읽는 동안 새 글이 올라와 다시 그려도 보던 글이 그대로 있게
-        show(who, (asked || !!fresh) && !arg.find && !arg.saved);
+        show(who); // 글로 저절로 내려가지 않는다. 모임 정보를 지나쳐 버려서 못 찾는 분이 있었다
       }
       if (arg && arg.find) { findIn($('.essay:not(.off) .text'), arg.find); delete arg.find; } // 홈의 '그때 나는 이렇게 썼어요'에서 왔을 때
       if ($('#wr')) $('#wr').onclick = () => go('write', { no: r.no });
@@ -4450,7 +4455,7 @@ const Rich = (function () {
     const keepKey = 'edit_' + S.user.name + '_' + (old ? old.no : 'new');
     const kept = readJson(keepKey), turn = S.data.turn;
     const next = (S.data.rounds[0] ? S.data.rounds[0].no : 0) + 1;
-    const start = old || { no: next, date: '', time: '', place: '', book: '', author: '', translator: '', pub: '', rec: turn && turn.no === next ? turn.name : '', people: '', memo: '' };
+    const start = old || { no: next, date: '', time: '', place: '', book: '', author: '', translator: '', pub: '', rec: turn && turn.no === next ? turn.name : '', people: S.members.join(', '), memo: '' }; // 새 모임에는 모두 온다고 보고, 못 오는 사람만 뺀다
     const was = (kept && kept.was) || ROUND_KEYS.reduce((o, k) => { o[k] = start[k] || ''; return o; }, {});
     const r = kept ? Object.assign({}, start, kept.now) : start;
     // 회원은 단추로 고르고, 회원이 아닌 이름은 글로 적는다.
