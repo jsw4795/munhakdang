@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-  <meta name="build" content="my4jxa7q">
+  <meta name="build" content="my5hhw4c">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
   <title>정씨문학당</title>
   <meta name="robots" content="noindex, nofollow">
@@ -3637,7 +3637,6 @@ const Rich = (function () {
         show(who, jump);
       };
       view.querySelectorAll('[data-who]').forEach(b => { b.onclick = () => pick(b.dataset.who); });
-      bindPlan(r);
       if (order.length) {
         const asked = order.some(x => x.member === arg.member);
         const fresh = order.find(x => isNew(x.id)); // 고른 사람이 없으면 아직 안 읽은 글부터
@@ -3700,8 +3699,8 @@ const Rich = (function () {
     }
   }
 
-  // ---------- 다가오는 모임: 달력과 지도 ----------
-  /** '오후 2시 30분' → [14, 30]. 못 알아들으면 null(하루 종일로 넣는다). 오전·오후 없이 적은 1~7시는 오후로 본다(모임이 새벽일 리 없다). */
+  // ---------- 다가오는 모임: 시각과 지도 ----------
+  /** '오후 2시 30분' → [14, 30]. 못 알아들으면 null. 오전·오후 없이 적은 1~7시는 오후로 본다(모임이 새벽일 리 없다). */
   function clockOf(t) {
     const m = /(오전|오후|새벽|아침|낮|저녁|밤)?\s*(\d{1,2})\s*(?:시|:)\s*(반|\d{1,2})?/.exec(t || '');
     if (!m) return /정오/.test(t || '') ? [12, 0] : null;
@@ -3711,23 +3710,8 @@ const Rich = (function () {
     if (m[1] === '오전' && h === 12) h = 0;
     return h > 23 ? null : [h, m[3] === '반' ? 30 : Number(m[3] || 0)];
   }
-  /** 휴대폰 달력이 알아듣는 파일(.ics) */
-  function icsOf(r) {
-    const p2 = n => String(n).padStart(2, '0'), day = r.date.replace(/-/g, ''), c = clockOf(r.time);
-    const clean = t => String(t || '').replace(/[\\;,]/g, '\\$&').replace(/\n/g, '\\n');
-    const next = new Date(Date.parse(r.date) + 864e5).toISOString().slice(0, 10).replace(/-/g, '');
-    const when = c ? ['DTSTART;TZID=Asia/Seoul:' + day + 'T' + p2(c[0]) + p2(c[1]) + '00', 'DURATION:PT2H'] : ['DTSTART;VALUE=DATE:' + day, 'DTEND;VALUE=DATE:' + next];
-    return ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//jeongssi-munhakdang//KO', 'BEGIN:VTIMEZONE', 'TZID:Asia/Seoul', 'BEGIN:STANDARD', 'DTSTART:19700101T000000', 'TZOFFSETFROM:+0900', 'TZOFFSETTO:+0900', 'END:STANDARD', 'END:VTIMEZONE',
-      'BEGIN:VEVENT', 'UID:munhakdang-' + r.no + '@jsw4795.github.io', 'DTSTAMP:' + new Date().toISOString().replace(/[-:]|\.\d+/g, ''), ...when,
-      'SUMMARY:' + clean('정씨문학당 제' + r.no + '회 『' + bookOf(r) + '』'), 'LOCATION:' + clean(r.place), 'DESCRIPTION:' + clean(r.memo),
-      'BEGIN:VALARM', 'ACTION:DISPLAY', 'DESCRIPTION:' + clean('정씨문학당 모임'), 'TRIGGER:-P1D', 'END:VALARM', 'END:VEVENT', 'END:VCALENDAR', ''].join('\r\n');
-  }
   // 누구네 집은 지도에서 찾을 수 없어서 단추를 두지 않는다
-  const planHtml = r => '<div class="tools plan noprint">' + (r.date ? '<button type="button" class="btn sub" id="cal">달력에 넣기</button>' : '') +
-    (r.place && !/집/.test(r.place) ? '<a class="btn sub" href="https://map.kakao.com/link/search/' + encodeURIComponent(r.place) + '" target="_blank" rel="noopener">지도에서 보기</a>' : '') + '</div>';
-  function bindPlan(r) {
-    if ($('#cal')) $('#cal').onclick = () => handOver(new File([icsOf(r)], '정씨문학당_' + r.no + '회.ics', { type: 'text/calendar' }), '달력 파일을 받았어요. 그 파일을 열면 달력에 들어가요.', IOS && !asApp());
-  }
+  const planHtml = r => (r.place && !/집/.test(r.place) ? '<div class="tools plan noprint"><a class="btn sub" href="https://map.kakao.com/link/search/' + encodeURIComponent(r.place) + '" target="_blank" rel="noopener">지도에서 보기</a></div>' : '');
 
   /** 글 속에서 문장을 찾아 화면 가운데로 옮기고 칠해 둔다. 줄바꿈·띄어쓰기·꾸밈이 달라도 글자만 맞으면 찾는다. */
   function findIn(box, text) {
@@ -4685,13 +4669,13 @@ const Rich = (function () {
   }
 
   /** 만든 파일을 건넨다. 휴대폰이면 저장·보내기 창, 컴퓨터면 내려받기 */
-  function handOver(file, said, direct) { // direct: 보내기 창 대신 바로 내려받기(사파리는 달력 파일을 받으면 달력에 넣을지 묻는다)
+  function handOver(file) {
     const save = () => {
       saveFile(file.name, file, file.type);
-      toast(said || '파일을 내려받았어요. 내려받은 곳에 파일이 있는지 꼭 확인해 주세요.');
+      toast('파일을 내려받았어요. 내려받은 곳에 파일이 있는지 꼭 확인해 주세요.');
     };
-    if (direct || !PHONE || !navigator.canShare || !navigator.canShare({ files: [file] })) return save();
-    return navigator.share({ files: [file] }).then(() => { if (said) toast('파일에 저장했다면 그 파일을 여세요. 달력에 들어가요.'); }).catch(e => { if (e.name !== 'AbortError') save(); }); // AbortError: 창을 그냥 닫음
+    if (!PHONE || !navigator.canShare || !navigator.canShare({ files: [file] })) return save();
+    return navigator.share({ files: [file] }).catch(e => { if (e.name !== 'AbortError') save(); }); // AbortError: 창을 그냥 닫음
   }
 
   // ---------- 문집 PDF ----------
