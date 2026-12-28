@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-  <meta name="build" content="my5hsx8y">
+  <meta name="build" content="my6umylf">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
   <title>정씨문학당</title>
   <meta name="robots" content="noindex, nofollow">
@@ -405,13 +405,21 @@ if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.se
   .hero .came b { color: #f8f4e8; }
   .hero .came span { color: #b9c6b8; }
   .hero .by { display: block; color: var(--gold); }
-  .credit { margin: 14px 0 0; font-family: var(--serif); font-size: calc(18px * var(--t, 1)); line-height: 1.7; }
-  .credit span { display: inline-block; margin: 0 9px; }
-  .credit button { min-height: 44px; font-weight: 400; line-height: 1.7; text-decoration: underline dotted #9aa79c; text-underline-offset: 6px; }
-  .credit button[aria-expanded=true] { text-decoration: none; }
-  .credit button::after { content: ''; display: inline-block; width: 7px; height: 7px; margin: 0 4px 4px 8px; border: solid var(--green); border-width: 0 2px 2px 0; transform: rotate(45deg); }
-  .credit button[aria-expanded=true]::after { margin-bottom: 0; transform: rotate(225deg); }
+  .credit { display: flex; flex-wrap: wrap; justify-content: center; gap: 3px 18px; margin: 14px 0 0; font-family: var(--serif); font-size: calc(18px * var(--t, 1)); line-height: 1.7; }
+  .credit > span { display: inline-block; min-width: 0; }
   .credit small { font-size: calc(15px * var(--t, 1)); color: var(--muted); }
+  .credit button { position: relative; min-height: 0; padding: 0; font: inherit; color: inherit; line-height: inherit; text-align: inherit; }
+  .credit button::before { content: ''; position: absolute; inset: -7px -8px; } /* 눈에 보이는 것보다 넓게 눌린다 */
+  .credit button small { white-space: nowrap; }
+  .credit button i { display: inline-grid; place-items: center; width: 1.5em; height: 1.5em; margin-left: 7px; border-radius: 50%; background: var(--tint); color: var(--green); vertical-align: middle; position: relative; top: -2px; }
+  .credit button i::after { content: ''; width: 6px; height: 6px; margin-top: -3px; border: solid; border-width: 0 2px 2px 0; transform: rotate(45deg); }
+  .credit [aria-expanded=true] i::after { margin-top: 3px; transform: rotate(225deg); }
+  .folks { padding: 13px 18px 15px; border-radius: 14px; background: var(--tint); text-align: left; }
+  .folks b { display: block; margin-bottom: 5px; font-size: calc(15px * var(--t, 1)); font-weight: 600; color: var(--green); }
+  .folks div { display: grid; grid-template-columns: repeat(auto-fill, minmax(4.6em, 1fr)); gap: 3px 10px; font-family: var(--serif); font-size: calc(17px * var(--t, 1)); line-height: 1.6; }
+  .folks .long { grid-column: 1 / -1; }
+  .folks[hidden] { display: none; }
+  .title:not(.slim) .folks { margin-top: 14px; }
   .title .rec { display: inline-block; margin: 16px 0 0; padding: 5px 17px; border-radius: 99px; background: var(--tint); color: var(--green); font-size: calc(16px * var(--t, 1)); }
   .meet { margin-top: 30px; background: var(--card); border-radius: 20px; padding: 20px; box-shadow: 0 1px 0 var(--line), 0 14px 30px -20px rgba(33, 50, 42, .45); }
   .meet .when { display: flex; align-items: center; gap: 20px; }
@@ -436,18 +444,23 @@ if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.se
   .chips button { min-height: 46px; padding: 0 clamp(10px, 3.6vw, 20px); border-radius: 99px; border: 1px solid #cdd2c3; color: var(--green); font-weight: 600; font-size: calc(16px * var(--t, 1)); white-space: nowrap; }
   .chips.top { justify-content: flex-start; margin: 0 0 8px; }
   /* 회차 화면: 책은 작게, 모임 이야기는 접어서. 글이 첫 화면에 보이게 */
-  .title.slim { display: flex; align-items: center; gap: 18px; padding: 6px 0 14px; text-align: left; }
-  .title.slim .bk { width: 74px; flex: none; margin: 0; box-shadow: 0 8px 16px -8px rgba(33, 50, 42, .6); }
+  .title.slim { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 14px 18px; padding: 6px 0 18px; text-align: left; }
+  .title.slim .folks { flex-basis: 100%; }
+  .title.slim > div:not(.folks) { flex: 1; min-width: 0; }
+  .title.slim .bk { width: 84px; flex: none; margin: 0; box-shadow: 0 8px 16px -8px rgba(33, 50, 42, .6); }
   .title.slim h1 { font-size: calc(27px * var(--t, 1)); margin: 2px 0; }
-  .title.slim p { margin: 0; }
+  .title.slim .nth { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; }
+  .title.slim .rec { margin: 0; padding: 1px 12px; font-size: calc(15px * var(--t, 1)); }
+  .title.slim .credit { justify-content: flex-start; gap: 3px 14px; margin: 0; font-size: calc(16px * var(--t, 1)); color: var(--muted); }
+  .title.slim .by { flex-basis: 100%; font-size: calc(18px * var(--t, 1)); color: var(--ink); } /* 지은이는 한 줄, 옮긴이와 출판사는 그 아래 작게 */
   .about { background: var(--card); border: 1px solid var(--line); border-radius: 16px; margin-bottom: 14px; }
   .about summary, .left summary { cursor: pointer; min-height: 48px; padding: 11px 18px; font-weight: 600; color: var(--green); }
   .about summary { position: relative; list-style: none; padding-right: 58px; } .about summary::-webkit-details-marker { display: none; }
   .about summary::after { content: ''; position: absolute; right: 24px; top: 50%; width: 11px; height: 11px; margin-top: -9px; border: solid; border-width: 0 2.5px 2.5px 0; transform: rotate(45deg); } .about[open] summary::after { margin-top: -2px; transform: rotate(225deg); }
   .about summary small { display: block; font-size: calc(15px * var(--t, 1)); font-weight: 400; color: var(--muted); }
-  .about .credit, .about .rec { text-align: center; } .about .rec { margin: 8px 0 0; } .about .rec b { color: var(--green); }
+  .about[open] summary small { display: none; } /* 펼치면 바로 아래에 크게 나온다 */
   .about .actions { margin: 0; padding: 0 18px 18px; }
-  .about .meet { margin: 10px 0 0; box-shadow: none; background: none; padding: 14px 18px 18px; }
+  .about .meet { margin: 0; box-shadow: none; background: none; padding: 6px 18px 18px; }
   .about .plan { padding: 0 18px 18px; } .about .plan .btn { margin: 0; text-decoration: none; }
   .kakao p { margin: 0 0 8px; } .kakao .btn { margin: 0; }
   .left { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 18px; margin-top: 14px; }
@@ -628,7 +641,8 @@ if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.se
     .meet { break-inside: avoid; }
     .top, nav, #toast, .backrow, .noprint, .about > summary { display: none !important; }
     .about { border: 0; background: none; }
-    .title.slim { display: block; text-align: center; } .title.slim .bk { margin: 0 auto 8mm; }
+    .title.slim { display: block; text-align: center; } .title.slim .bk { margin: 0 auto 8mm; } .title.slim .nth, .title.slim .credit { justify-content: center; }
+    .folks, .credit button i { display: none; }
     main { max-width: none; padding: 0; }
     .title { padding: 30mm 0 0; }
     .title .bk { width: 55mm; box-shadow: none; }
@@ -3558,23 +3572,26 @@ const Rich = (function () {
   // ---------- 회차 상세 ----------
   const names = v => (v || '').split(',').map(t => t.trim()).filter(Boolean);
 
-  /** 책 속표지처럼: 누가 짓고, 옮기고, 펴냈는지 */
+  /** 책 속표지처럼: 누가 짓고, 옮기고, 펴냈는지. 세 명부터는 '김난도 외 12명 지음'으로 줄이고, 누르면 아래에 모두 나온다(folksHtml) */
+  const manyOf = v => { const m = few(v) !== v && / 외 (\d+)명$/.exec(few(v)); return m ? Number(m[1]) + 1 : 0; };
   function creditHtml(r) {
-    const on = [[r.author, '지음'], [r.translator, '옮김'], [r.pub, '펴냄']].filter(x => x[0]);
-    return (on.length ? '<p class="credit">' + on.map(x => {
-      const short = x[1] === '펴냄' ? x[0] : few(x[0]);
-      return '<span>' + (short === x[0] ? esc(x[0]) : '<button type="button" aria-expanded="false" data-short="' + esc(short) + '" data-all="' + esc(x[0]) + '">' + esc(short) + '</button>') + ' <small>' + x[1] + '</small></span>';
-    }).join('') + '</p>' : '') +
-      (r.rec ? '<p class="rec"><b>' + esc(r.rec) + '</b> 추천</p>' : '');
+    const people = (k, t) => (manyOf(r[k])
+      ? '<button type="button" aria-expanded="false" data-folks="' + k + '">' + esc(few(r[k])) + ' <small>' + t + '<i aria-hidden="true"></i></small></button>'
+      : esc(r[k]) + ' <small>' + t + '</small>');
+    const on = [r.author && '<span class="by">' + people('author', '지음') + '</span>', r.translator && '<span>' + people('translator', '옮김') + '</span>', r.pub && '<span>' + esc(r.pub) + ' <small>펴냄</small></span>'].filter(Boolean);
+    return on.length ? '<div class="credit">' + on.join('') + '</div>' : '';
   }
+  /** 줄여 적은 지은이·옮긴이의 이름 모두. 줄을 맞춰 놓고, 긴 이름은 한 줄을 다 쓴다 */
+  const folksHtml = r => [['author', '지은이'], ['translator', '옮긴이']].filter(x => manyOf(r[x[0]])).map(x =>
+    '<div class="folks" data-of="' + x[0] + '" hidden><b>' + x[1] + ' ' + manyOf(r[x[0]]) + '명</b><div>' + names(r[x[0]]).map(n => '<span' + (n.length > 5 ? ' class="long"' : '') + '>' + esc(n) + '</span>').join('') + '</div></div>').join('');
+  const recHtml = r => (r.rec ? '<span class="rec"><b>' + esc(r.rec) + '</b> 추천</span>' : '');
 
-  /** '외 몇 명'을 누르면 모두 펼친다 */
   function bindCredit() {
-    view.querySelectorAll('.credit button').forEach(b => {
+    view.querySelectorAll('[data-folks]').forEach(b => {
       b.onclick = () => {
         const open = b.getAttribute('aria-expanded') !== 'true';
         b.setAttribute('aria-expanded', open);
-        b.textContent = open ? b.dataset.all : b.dataset.short;
+        b.closest('.title').querySelector('[data-of=' + b.dataset.folks + ']').hidden = !open;
       };
     });
   }
@@ -3605,9 +3622,9 @@ const Rich = (function () {
       // 고르는 순서는 내 글이 먼저. 화면에는 한 편씩, 인쇄에는 회원 순서대로 모두 나온다.
       const order = d.reviews.filter(x => x.member === S.user.name).concat(d.reviews.filter(x => x.member !== S.user.name));
       const chips = (order.length ? '<div class="chips noprint" role="group" aria-label="누구의 글을 볼지">' + order.map(x => '<button type="button" data-who="' + esc(x.member) + '">' + (x.member === S.user.name ? '내 글' : esc(x.member)) + (isNew(x.id) ? ' ' + newTag : '') + '</button>').join('') + '</div>' : '');
-      // 글을 읽으러 오는 화면이라 책과 모임 이야기는 작게 접어 둔다. 아직 글이 없는 다음 모임은 날짜와 장소를 보러 오므로 펼쳐 둔다.
-      view.innerHTML = '<section class="title slim"><p class="cover">정씨문학당 독서문집</p>' + (r.cover ? bk(r) : '') + '<div><div class="nth">제' + r.no + '회</div><h1>' + esc(bookOf(r)) + '</h1><p class="muted">' + esc(few(r.author)) + '</p></div></section>' +
-        '<details class="about"' + (coming && !order.length ? ' open' : '') + '><summary>' + (coming ? '모임 안내' : '책과 모임 이야기') + '<small>' + esc([shortDate(r.date), r.place].filter(Boolean).join(' · ')) + (r.memo ? ' · 메모 있음' : '') + '</small></summary>' + creditHtml(r) + meetHtml(r) + (coming ? planHtml(r) : '') +
+      // 글을 읽으러 오는 화면이라 모임 이야기는 작게 접어 둔다. 책 정보(지은이·옮긴이·출판사·추천)는 제목 옆에만 둔다. 아직 글이 없는 다음 모임은 날짜와 장소를 보러 오므로 펼쳐 둔다.
+      view.innerHTML = '<section class="title slim"><p class="cover">정씨문학당 독서문집</p>' + (r.cover ? bk(r) : '') + '<div><div class="nth">제' + r.no + '회' + recHtml(r) + '</div><h1>' + esc(bookOf(r)) + '</h1>' + creditHtml(r) + '</div>' + folksHtml(r) + '</section>' +
+        '<details class="about"' + (coming && !order.length ? ' open' : '') + '><summary>' + (coming ? '모임 안내' : '모임 이야기') + '<small>' + esc([shortDate(r.date), r.place].filter(Boolean).join(' · ')) + (r.memo ? ' · 메모 있음' : '') + '</small></summary>' + meetHtml(r) + (coming ? planHtml(r) : '') +
         (S.user.admin ? '<div class="actions noprint"><button class="link" id="ed">모임 정보 고치기</button></div>' : '') + '</details>' +
         (mineDone ? '' : '<div class="noprint"><button class="btn" id="wr">' + (unsent(r.no) ? '쓰던 글 이어 쓰기' : '독후감 쓰기') + '</button></div>') +
         chips +
@@ -4691,7 +4708,7 @@ const Rich = (function () {
   const bookHtml = (all, y, link) => '<section class="front"><p>정씨문학당</p><h1>독서문집</h1>' + (y ? '<p class="yr">' + y + '</p>' : '') +
     '<p class="by">' + S.members.filter(m => all.some(d => d.reviews.some(x => x.member === m))).map(esc).join(' · ') + '</p></section>' +
     '<section class="toc"><h2>차례</h2><ol>' + all.map(d => '<li>' + (link ? '<button type="button" data-vol="' + d.round.no + '">' : '') + '<span>제' + d.round.no + '회</span><b>' + esc(bookOf(d.round)) + '</b><i>' + esc(few(d.round.author)) + '</i>' + (link ? '</button>' : '') + '</li>').join('') + '</ol></section>' +
-    all.map(d => '<section class="vol" id="vol' + d.round.no + '"><div class="title">' + (d.round.cover ? bk(d.round) : '') + '<div class="nth">제' + d.round.no + '회</div><h1>' + esc(bookOf(d.round)) + '</h1>' + creditHtml(d.round) + '</div>' +
+    all.map(d => '<section class="vol" id="vol' + d.round.no + '"><div class="title">' + (d.round.cover ? bk(d.round) : '') + '<div class="nth">제' + d.round.no + '회</div><h1>' + esc(bookOf(d.round)) + '</h1>' + creditHtml(d.round) + folksHtml(d.round) + recHtml(d.round) + '</div>' +
       meetHtml(d.round) + d.reviews.map(x => essay(x, true)).join('') + '</section>').join('');
 
   /** 문집 읽어 보기: 저장하지 않고 앱에서 그대로 읽는다. A4를 줄여 보이면 휴대폰에서는 글씨가 너무 작아서, 같은 내용을 휴대폰 글씨로 보여 준다. */
