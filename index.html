@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-  <meta name="build" content="my6umylf">
+  <meta name="build" content="my86a18j">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
   <title>정씨문학당</title>
   <meta name="robots" content="noindex, nofollow">
@@ -272,10 +272,12 @@ if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.se
   .link[hidden] { display: none; }
   .link.del { background: var(--red-tint); color: var(--red); }
   .note .link { margin: 6px 0 0; background: var(--card); } .note .btn.sub { background: var(--card); } /* 안내 상자와 바탕색이 같아 단추로 안 보이던 것 */
-  :is([data-old], .actions #ed, #move, #bkPick, #bkDrop, #out).link:not(.busy)::before { content: ''; flex: none; width: 21px; height: 21px; background: currentColor; -webkit-mask: var(--ic) center / contain no-repeat; mask: var(--ic) center / contain no-repeat; }
+  :is([data-old], .actions #ed, #move, #bkPick, #bkDrop, #out, #phAdd, #phKeep, #phDrop).link:not(.busy)::before { content: ''; flex: none; width: 21px; height: 21px; background: currentColor; -webkit-mask: var(--ic) center / contain no-repeat; mask: var(--ic) center / contain no-repeat; }
   :is(.actions #ed, #move).link { --ic: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 20l1-4.5L16.5 4 20 7.5 8.5 19zM14 6.5L17.5 10'/%3E%3C/svg%3E"); }
   :is([data-old]).link { --ic: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4.5 12a7.5 7.5 0 1 0 2.4-5.5L4.5 8.8M4.5 4.5v4.3h4.3M12 8v4.3l2.8 1.7'/%3E%3C/svg%3E"); }
-  :is(#bkDrop).link { --ic: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 7h14M10 7V4.5h4V7M7 7l1 12.5h8L17 7M10.5 10.5v5.5M13.5 10.5v5.5'/%3E%3C/svg%3E"); }
+  :is(#bkDrop, #phDrop).link { --ic: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 7h14M10 7V4.5h4V7M7 7l1 12.5h8L17 7M10.5 10.5v5.5M13.5 10.5v5.5'/%3E%3C/svg%3E"); }
+  :is(#phAdd).link { --ic: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 7.5h3.6L9.2 5h5.6l1.6 2.5H20a.8.8 0 0 1 .8.8v10a.8.8 0 0 1-.8.8H4a.8.8 0 0 1-.8-.8v-10a.8.8 0 0 1 .8-.8z'/%3E%3Ccircle cx='12' cy='13' r='3.6'/%3E%3C/svg%3E"); }
+  :is(#phKeep).link { --ic: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 4v11M7.5 10.5L12 15l4.5-4.5M5 19.5h14'/%3E%3C/svg%3E"); }
   :is(#bkPick).link { --ic: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4.5 5h15v14h-15zM4.5 16l4.5-4.5 4 4 2.5-2.5 4 4M15.5 9.5h.01'/%3E%3C/svg%3E"); }
   :is(#out).link { --ic: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M10 4.5H5.5v15H10M14.5 8l4 4-4 4M18.5 12H9.5'/%3E%3C/svg%3E"); }
 
@@ -463,11 +465,29 @@ if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.se
   .about .meet { margin: 0; box-shadow: none; background: none; padding: 6px 18px 18px; }
   .about .plan { padding: 0 18px 18px; } .about .plan .btn { margin: 0; text-decoration: none; }
   .kakao p { margin: 0 0 8px; } .kakao .btn { margin: 0; }
-  .left { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 18px; margin-top: 14px; }
+  /* 모임 사진: 사진첩에 끼운 인화지처럼. 한 줄로 늘어놓아 글이 아래로 밀리지 않게 한다 */
+  .photos { margin-bottom: 14px; }
+  .photos:empty { display: none; }
+  .photos .import { margin: 0; }
+  .photos .wait { margin: 0; text-align: center; }
+  .photos .note { margin: 0 0 14px; } .photos .note p { margin: 0 0 12px; } .photos .note .btn { margin: 0; }
+  .photos .slide { top: calc(14px + var(--h) / 2 - 22px); }
+  .photos .line { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 4px 12px; margin-top: 22px; }
+  .photos h2 { margin: 0; font-size: calc(20px * var(--t, 1)); }
+  .photos h2 small { margin-left: 8px; font-family: -apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif; font-size: calc(15px * var(--t, 1)); font-weight: 500; color: var(--muted); }
+  .prints { position: relative; display: flex; align-items: center; gap: 14px; margin: 0 -22px; padding: 14px 22px 24px; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+  .prints::-webkit-scrollbar { display: none; }
+  .prints .print:first-child { margin-left: auto; } .prints .print:last-child { margin-right: auto; }
+  .print { position: relative; flex: none; display: block; box-sizing: border-box; height: var(--h); aspect-ratio: var(--r); padding: 7px; border-radius: 2px; background: #fffefa; box-shadow: 0 0 0 1px rgba(37, 49, 43, .06), 0 1px 2px rgba(33, 50, 42, .16), 0 12px 20px -12px rgba(33, 50, 42, .55); transform: rotate(var(--tilt, 0deg)); transition: transform .2s; }
+  .print img { display: block; width: 100%; height: 100%; object-fit: cover; background: var(--tint); }
+  .print:not(:has(img))::after { content: ''; position: absolute; inset: 7px; background: var(--tint); }
+  .left { border: 1px solid var(--line); border-radius: 16px; padding: 18px; margin-top: 14px; }
   .left h2, .left h3 { margin: 0 0 4px; font-size: calc(19px * var(--t, 1)); } .left p { margin: 0; }
   .left summary { padding: 11px 0; }
   .text { white-space: pre-wrap; font-family: var(--f); font-size: var(--size); line-height: var(--l); }
   .tools.tall { flex-direction: column; gap: 8px; } .tools.tall .btn { flex: none; margin: 0; }
+  .gone { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; } .gone .left { display: flex; flex-direction: column; margin: 0; padding: 16px 12px 12px; text-align: center; }
+  .gone .print { --h: auto; width: 100%; max-height: 190px; margin: auto 0 10px; } .gone .print img { object-fit: contain; } .gone .btn { min-height: 48px; margin-top: 8px; padding: 6px; }
   .peek { max-height: 42vh; overflow-y: auto; margin: 0 0 14px; padding: 12px 14px; border-radius: 12px; background: var(--paper); text-align: left; font-size: calc(17px * var(--t, 1)); }
   .peek .text { --base: calc(16px * var(--t, 1)); }
   .sizes .seg { display: grid; grid-template-columns: 1fr 1fr 1.2fr; gap: 6px; margin-top: 8px; }
@@ -491,6 +511,27 @@ if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.se
   dialog { border: 0; border-radius: 20px; padding: 26px 22px 22px; width: min(360px, 90vw); background: var(--card); color: var(--ink); font-size: calc(20px * var(--t, 1)); text-align: center; }
   dialog::backdrop { background: rgba(25, 38, 31, .5); }
   dialog p { margin: 0 0 14px; }
+
+  /* 모임 사진 크게 보기: 어두운 방에서 한 장씩 */
+  .album { width: 100%; max-width: none; height: 100vh; height: 100dvh; max-height: none; margin: 0; padding: 0; border-radius: 0; background: #14201a; color: #f8f4e8; text-align: left; overflow: hidden; animation: ink .25s ease-out; }
+  .album[open] { display: flex; flex-direction: column; }
+  .album::backdrop { background: #14201a; }
+  .album header { flex: none; display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: calc(10px + env(safe-area-inset-top)) 12px 8px 22px; }
+  .album header p { min-width: 0; margin: 0; }
+  .album header b { display: block; font-family: var(--serif); font-size: calc(18px * var(--t, 1)); line-height: 1.4; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .album header small { display: block; font-size: calc(15px * var(--t, 1)); color: #b9c6b8; }
+  .album .close { flex: none; width: 52px; height: 52px; border-radius: 50%; font-size: calc(21px * var(--t, 1)); }
+  .track { flex: 1; min-height: 0; display: flex; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; overscroll-behavior: contain; scrollbar-width: none; }
+  .track::-webkit-scrollbar { display: none; }
+  .track figure { position: relative; flex: none; width: 100%; height: 100%; margin: 0; scroll-snap-align: center; scroll-snap-stop: always; }
+  .track img { display: block; width: 100%; height: 100%; object-fit: contain; }
+  .track .soon::before { background: none; inset: auto 0 14px; width: 26px; height: 26px; margin: auto; border: 3px solid rgba(248, 244, 232, .3); border-top-color: var(--gold); border-radius: 50%; animation: spin .9s linear infinite; }
+  .album .say { flex: none; margin: 0; padding: 8px 22px 0; text-align: center; font-size: calc(16px * var(--t, 1)); color: var(--gold); } .album .say:empty { display: none; }
+  .album footer { flex: none; display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 12px 14px calc(14px + env(safe-area-inset-bottom)); }
+  .album footer div { flex: 1; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+  .album .link { background: rgba(248, 244, 232, .12); color: #f8f4e8; } .album .link:disabled { opacity: .45; }
+  .step { flex: none; width: 52px; height: 52px; padding-bottom: 6px; border-radius: 50%; background: rgba(230, 211, 163, .16); color: var(--gold); font-size: calc(32px * var(--t, 1)); line-height: 1; }
+  .step:disabled { opacity: .3; cursor: default; }
 
   /* 책 찾기: 아래에서 올라오는 창 */
   .sheet { width: 100%; max-width: 640px; height: 88vh; height: 88dvh; max-height: none; margin: auto auto 0; padding: 0; border-radius: 24px 24px 0 0; background: var(--paper); text-align: left; overflow: hidden; animation: rise .28s cubic-bezier(.2, .8, .3, 1); }
@@ -578,6 +619,13 @@ if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.se
   @keyframes cover { from { opacity: 0; transform: perspective(1000px) rotateY(-16deg); } }
   /* 독후감을 넘겨 볼 때 한 장 넘기듯 */
   .essay:not(.off) { animation: ink .3s ease-out both; }
+  /* 모임 사진: 올리는 동안은 흐리게, 다 올라가면 인화지에 그림이 떠오르듯 */
+  .print.fresh img { animation: develop 1.2s ease-out both; }
+  @keyframes develop { from { opacity: .45; filter: saturate(.2) brightness(1.2); } }
+  .print.going img { opacity: .5; filter: saturate(.2) brightness(1.15); } .print.bad img { opacity: .4; filter: grayscale(1); }
+  .print.going::before { content: ''; position: absolute; z-index: 1; inset: 0; width: 30px; height: 30px; margin: auto; border: 3px solid rgba(255, 253, 248, .6); border-top-color: var(--green); border-radius: 50%; animation: spin .9s linear infinite; }
+  .print:disabled { cursor: default; }
+  @media (hover: hover) and (pointer: fine) { .print:not(:disabled):hover { transform: rotate(0deg) translateY(-4px); } }
   /* 책장의 책은 고르면 살짝 꺼낸다 */
   .shelf .bk { transition: transform .25s cubic-bezier(.2, .7, .3, 1), box-shadow .25s; }
   .shelf [aria-pressed=true] .bk { transform: translateY(-6px); box-shadow: 0 10px 16px -8px rgba(33, 59, 48, .5); }
@@ -2339,7 +2387,7 @@ const Rich = (function () {
       roundKeys().filter(k => !d.tags[k.slice(6)]).forEach(k => { store.del(k); changed = true; });
       Object.keys(d.rounds || {}).forEach(no => {
         const old = readJson('round_' + no);
-        if (!old || !same({ round: old.round, reviews: old.reviews }, d.rounds[no])) changed = true;
+        if (!old || !same({ round: old.round, reviews: old.reviews, photos: old.photos }, d.rounds[no])) changed = true;
         store.set('round_' + no, JSON.stringify(Object.assign({ t: d.tags[no] }, d.rounds[no])));
       });
     }
@@ -2368,7 +2416,7 @@ const Rich = (function () {
   // gen: 글이나 모임을 저장할 때마다 1 오른다. 저장 전에 떠난 요청의 답은 버린다.
   let gen = 0, pulling = -1;
   function refresh() {
-    if (pulling === gen || Date.now() - S.at <= 10000) return;
+    if (pulling === gen || Date.now() - S.at <= 10000 || sending.some(x => !x.bad)) return; // 사진을 올리는 동안에는 받지 않고, 다 올린 뒤 한 번에(sendPhotos)
     const g = pulling = gen;
     sendReads();
     call('all', have()).then(d => { if (g === gen) freshen(d); }, e => { if (e.offline) wentOff(); }) // 이미 그려 둔 화면을 유지
@@ -2432,6 +2480,7 @@ const Rich = (function () {
   function forgetAll() {
     store.del('kept');
     dropRounds();
+    forgetPhotos();
   }
 
   // ---------- 오류 기록 ----------
@@ -2488,7 +2537,7 @@ const Rich = (function () {
   // 거기도 안 되면 읽기만 시트 사본으로 답한다. 저장은 시간이 다 되어 끊은 것(AbortError)이 아니면 구글로 한 번 더 보낸다.
   // 이때 앞의 요청이 서버에 닿았는지는 알 수 없다. 그래서 새 글에는 기기에서 만든 번호(newId)를 붙이고, 서버는 같은 글이 또 오면 저장된 것으로 답한다.
   const API = 'https://munhakdang.jsw4795.workers.dev';
-  const READS = /^(start|login|overview|all|round|covers|search|backupAll|history|trash)$/;
+  const READS = /^(start|login|overview|all|round|covers|search|backupAll|history|trash|photos)$/;
   let direct = true; // 이 화면에서 클라우드플레어에 바로 닿는지(막히면 이번에는 계속 구글을 거친다)
   function viaGoogle(action, token, payload) {
     return new Promise((ok, bad) => { google.script.run.withSuccessHandler(ok).withFailureHandler(bad).api(action, token, payload); });
@@ -2521,7 +2570,7 @@ const Rich = (function () {
 
   // 모임이나 글이 바뀌는 요청. 성공하면 목록과 달라진 회차를 새로 받는다. 기기에 둔 회차 사본은 버리지 않고 바뀐 곳만 고친다(fixRound):
   // 버리면, 저장에 실패하거나 그 뒤 인터넷이 끊겼을 때 받아 둔 글까지 못 읽게 된다.
-  const CHANGES = /^(saveReview|saveRound|deleteReview|deleteRound|restoreReview|restoreRound)$/;
+  const CHANGES = /^(save|delete|restore)(Review|Round|Photo)$/;
   function call(action, payload, token) {
     const change = CHANGES.test(action);
     if (change) gen++; // 저장 전에 떠난 요청의 답은 버린다
@@ -3101,6 +3150,19 @@ const Rich = (function () {
       }).join('') + '</div>';
   }
 
+  const slides = (before, after) => '<button type="button" class="slide" data-to="-1" aria-label="' + before + '">‹</button><button type="button" class="slide" data-to="1" aria-label="' + after + '">›</button>';
+  /** 마우스만 있는 컴퓨터에서 쓰는 화살표(휴대폰에서는 Style.html이 숨긴다). 더 갈 곳이 없는 쪽은 감춘다. strip: 옆으로 넘기는 줄(책장, 모임 사진) */
+  function bindSlides(strip) {
+    const arrows = strip.parentNode.querySelectorAll('.slide');
+    const ends = () => {
+      arrows[0].hidden = strip.scrollLeft < 4;
+      arrows[1].hidden = strip.scrollLeft > strip.scrollWidth - strip.clientWidth - 4;
+    };
+    arrows.forEach(b => { b.onclick = () => strip.scrollBy({ left: b.dataset.to * strip.clientWidth * .75, behavior: 'smooth' }); });
+    strip.onscroll = ends;
+    ends();
+  }
+
   function drawHome(home) {
     const d = S.data;
     const scrolled = $('.shelf') ? $('.shelf').scrollLeft : null;
@@ -3113,7 +3175,7 @@ const Rich = (function () {
       (r ? '<div id="heroBox"></div>' +
       (d.rounds.length > 1 ? '<div class="shelfbox"><div class="shelf" role="group" aria-label="다른 모임 보기">' +
         d.rounds.map(x => '<button type="button" data-pick="' + x.no + '" aria-label="제' + x.no + '회 ' + esc(bookOf(x)) + (roundHasNew(x.no) ? ', 새 글 있음' : '') + '">' + bk(x) + '<small>' + x.no + '회' + (roundHasNew(x.no) ? '<i class="dot" aria-hidden="true"></i>' : '') + '</small></button>').join('') + '</div>' +
-        '<button type="button" class="slide" data-to="-1" aria-label="앞쪽 책 보기">‹</button><button type="button" class="slide" data-to="1" aria-label="뒤쪽 책 보기">›</button></div>' : '') +
+        slides('앞쪽 책 보기', '뒤쪽 책 보기') + '</div>' : '') +
       // 다음 모임 소식은 카드 위가 아니라 여기에(카드 위에 두면 모임마다 카드 자리가 오르내린다)
       turnHtml(d) +
       '<div id="peopleBox"></div>' : '<h1>다음 모임</h1><p class="muted">아직 등록된 모임이 없어요.</p>') +
@@ -3261,15 +3323,7 @@ const Rich = (function () {
       if (shelf) {
         const now = shelf.querySelector('[aria-pressed=true]');
         shelf.scrollLeft = scrolled === null ? now.offsetLeft - shelf.clientWidth / 2 + now.offsetWidth / 2 : scrolled;
-        // 마우스만 있는 컴퓨터에서 쓰는 화살표(휴대폰에서는 Style.html이 숨긴다). 더 갈 곳이 없는 쪽은 감춘다.
-        const arrows = view.querySelectorAll('.slide');
-        const ends = () => {
-          arrows[0].hidden = shelf.scrollLeft < 4;
-          arrows[1].hidden = shelf.scrollLeft > shelf.scrollWidth - shelf.clientWidth - 4;
-        };
-        arrows.forEach(b => { b.onclick = () => shelf.scrollBy({ left: b.dataset.to * shelf.clientWidth * .75, behavior: 'smooth' }); });
-        shelf.onscroll = ends;
-        ends();
+        bindSlides(shelf);
       }
       view.querySelectorAll('[data-pick]').forEach(b => {
         b.onclick = () => {
@@ -3427,23 +3481,33 @@ const Rich = (function () {
     }
   }
 
+  async function openImage(url) {
+    const img = new Image();
+    if (/^https:/.test(url)) { img.crossOrigin = 'anonymous'; img.referrerPolicy = 'no-referrer'; }
+    img.src = url;
+    try { await img.decode(); } catch (e) { throw new Error('이 사진은 열 수 없어요. 다른 사진을 골라 주세요.'); }
+    return img;
+  }
+  /** w×h로 줄여 그린 JPEG(data:…). 긴 그림은 위에서부터 most까지만 */
+  function redrawn(img, w, h, q, most) {
+    const c = document.createElement('canvas');
+    c.width = w;
+    c.height = Math.min(h, most || h);
+    const g = c.getContext('2d');
+    g.fillStyle = '#fff';
+    g.fillRect(0, 0, c.width, c.height);
+    g.imageSmoothingQuality = 'high';
+    g.drawImage(img, 0, 0, w, h);
+    return c.toDataURL('image/jpeg', q);
+  }
+
   /** 고른 사진을 표지 크기로 줄인다. 시트 한 칸에 들어가야 해서 45,000자를 넘지 않게 한다. */
   async function shrink(file) { // file: 사진 파일, data: 그림, 또는 교보문고 표지 주소(그쪽이 허락해서 바로 그릴 수 있다)
     const url = typeof file === 'string' ? file : URL.createObjectURL(file);
     try {
-      const img = new Image();
-      if (/^https:/.test(url)) { img.crossOrigin = 'anonymous'; img.referrerPolicy = 'no-referrer'; }
-      img.src = url;
-      try { await img.decode(); } catch (e) { throw new Error('이 사진은 열 수 없어요. 다른 사진을 골라 주세요.'); }
+      const img = await openImage(url);
       for (const [w, q] of [[240, .8], [240, .65], [220, .5], [180, .45]]) {
-        const c = document.createElement('canvas');
-        c.width = w;
-        c.height = Math.min(Math.round(w * img.naturalHeight / img.naturalWidth), w * 2);
-        const g = c.getContext('2d');
-        g.fillStyle = '#fff';
-        g.fillRect(0, 0, c.width, c.height);
-        g.drawImage(img, 0, 0, w, Math.round(w * img.naturalHeight / img.naturalWidth));
-        const d = c.toDataURL('image/jpeg', q);
+        const d = redrawn(img, w, Math.round(w * img.naturalHeight / img.naturalWidth), q, w * 2);
         if (d.length <= 45000) return d;
       }
       throw new Error('사진을 줄이지 못했어요. 다른 사진을 골라 주세요.');
@@ -3561,12 +3625,288 @@ const Rich = (function () {
   function roundItem(r) {
     const n = S.data.reviews.filter(x => x.no === r.no).length;
     return '<li><button type="button" data-no="' + r.no + '">' + bk(r) + '<span><span class="nth">제' + r.no + '회</span><strong>' + esc(bookOf(r)) + '</strong>' +
-      '<span class="muted">' + [few(r.author), shortDate(r.date), n ? '독후감 ' + n + '편' : '', S.data.reviews.some(x => x.no === r.no && x.member === S.user.name) ? '내 글 있음' : ''].filter(Boolean).map(esc).join(' · ') + (roundHasNew(r.no) ? ' ' + newTag : '') + '</span></span></button></li>';
+      '<span class="muted">' + [few(r.author), shortDate(r.date), n ? '독후감 ' + n + '편' : '', nPhotos(r.no) ? '사진 ' + nPhotos(r.no) + '장' : '', S.data.reviews.some(x => x.no === r.no && x.member === S.user.name) ? '내 글 있음' : ''].filter(Boolean).map(esc).join(' · ') + (roundHasNew(r.no) ? ' ' + newTag : '') + '</span></span></button></li>';
   }
   function bindItems() {
     view.querySelectorAll('[data-no]').forEach(b => {
       b.onclick = () => go('round', Object.assign({ no: Number(b.dataset.no), member: b.dataset.member }, b.dataset.find ? { find: b.dataset.find } : {}));
     });
+  }
+
+  // ---------- 모임 사진 ----------
+  // 휴대폰이 두 벌로 줄여 올린다(src/Photo.js). 작은 것은 모임 화면에 인화지처럼 한 줄로 늘어놓고, 누르면 큰 것을 화면 가득 보여 준다.
+  // 받은 작은 그림은 기기에도 둔다. 글과 표지를 두는 저장소(store)는 좁아서 따로(Cache Storage).
+  const PHOTOS_MAX = 50; // 한 모임에 올릴 수 있는 장수. src/Photo.js와 같아야 한다
+  const PICS = 'pics-v1'; // dev/web.js의 서비스 워커가 남겨 두는 이름
+  const SMALL = new Map(), BIG = new Map(); // 번호 → 작은 그림, 번호 → 큰 그림을 받는 Promise
+  let sending = []; // 올리고 있거나 못 올린 사진 {id, no, file, w, h, small, big, bad: 못 올린 까닭}. 다른 화면에 가 있어도 계속 올린다
+  const photosOf = no => (readJson('round_' + no) || {}).photos || [];
+  const nPhotos = no => (S.data.photos || {})[no] || 0;
+  const picUrl = id => location.origin + '/photo/' + id; // 기기에 둘 때의 이름일 뿐, 실제로 있는 주소는 아니다
+  const picBox = () => (window.caches ? caches.open(PICS).catch(() => null) : Promise.resolve(null));
+  function forgetPhotos() {
+    sending = [];
+    SMALL.clear();
+    BIG.clear();
+    if (window.caches) caches.delete(PICS).catch(() => {});
+  }
+  /** 기기에 둔 목록과 회차 사본의 사진을 고친다. */
+  function fixPhotos(no, fn) {
+    fixRound(no, d => { d.photos = fn(d.photos || []); if (!d.photos.length) delete d.photos; });
+    const n = Object.assign({}, S.data.photos), left = photosOf(no).length;
+    if (left) n[no] = left; else delete n[no];
+    S.data.photos = n;
+    keep();
+  }
+
+  const picImg = d => '<img src="' + esc(d) + '" alt="">';
+  const asking = new Set(); // 지금 받고 있는 작은 그림
+  /** 작은 그림을 화면의 data-photo 자리에 넣는다. 기기에 있으면 그것을, 없으면 서버에서 여덟 장씩 */
+  async function loadPhotos(ids) {
+    const want = ids.filter(id => !SMALL.has(id) && !asking.has(id)), spots = id => view.querySelectorAll('[data-photo="' + id + '"]');
+    if (!want.length) return;
+    want.forEach(id => { asking.add(id); spots(id).forEach(e => e.classList.add('soon')); });
+    const put = (id, d) => { SMALL.set(id, d); spots(id).forEach(e => { e.innerHTML = picImg(d); e.classList.remove('soon'); }); };
+    try {
+      const box = await picBox(), left = [];
+      for (const id of want) {
+        const hit = box && await box.match(picUrl(id)).catch(() => null);
+        if (hit) put(id, await hit.text()); else left.push(id);
+      }
+      while (left.length) {
+        const got = await call('photos', { ids: left.splice(0, 8) });
+        Object.keys(got).forEach(id => { put(id, got[id]); keepPhoto(id, got[id]); });
+      }
+    } catch (e) { /* 빈 인화지로 둔다. 다시 그리거나 누르면 또 받는다 */ } finally {
+      want.forEach(id => { asking.delete(id); spots(id).forEach(e => e.classList.remove('soon')); });
+    }
+  }
+  const keepPhoto = (id, d) => picBox().then(box => box && box.put(picUrl(id), new Response(d))).catch(() => { /* 다음에 다시 받는다 */ });
+  function bigPhoto(id) {
+    if (!BIG.has(id)) {
+      if (BIG.size > 30) BIG.delete(BIG.keys().next().value);
+      BIG.set(id, call('photos', { ids: [id], big: true }).then(got => {
+        if (!got[id]) throw Object.assign(new Error('사진을 불러오지 못했어요.'), { known: true });
+        return got[id];
+      }).catch(e => { BIG.delete(id); throw e; }));
+    }
+    return BIG.get(id);
+  }
+
+  const picRatio = p => Math.min(1.9, Math.max(.62, p.w / p.h));
+  const TILT = [-.9, .6, -.4, 1, -.7, .5]; // 손으로 놓은 것처럼 조금씩 기울인다
+  const camera = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7.5h3.6L9.2 5h5.6l1.6 2.5H20a.8.8 0 0 1 .8.8v10a.8.8 0 0 1-.8.8H4a.8.8 0 0 1-.8-.8v-10a.8.8 0 0 1 .8-.8z"/><circle cx="12" cy="13" r="3.6"/></svg>';
+  function photosHtml(r) {
+    const list = photosOf(r.no), mine = sending.filter(x => x.no === r.no && !list.some(p => p.id === x.id));
+    const all = list.concat(mine.filter(x => x.small)), busyN = mine.filter(x => !x.bad).length, bad = mine.filter(x => x.bad);
+    const add = r.date ? r.date <= S.data.today : r.no !== S.data.nextNo; // 아직 안 한 모임에는 올릴 사진이 없다
+    const wait = busyN ? '<span class="link busy" role="status">' + busyN + '장 올리는 중</span>' : '';
+    const failed = bad.length ? '<div class="note"><p>사진 ' + bad.length + '장을 올리지 못했어요. ' + esc(bad[0].bad) + '</p><div class="tools"><button type="button" class="btn sub" id="phNo">올리지 않기</button><button type="button" class="btn" id="phAgain">다시 올리기</button></div></div>' : '';
+    if (!all.length) return (wait ? '<p class="wait">' + wait + '</p>' : add && !failed ? '<button type="button" class="import" id="phAdd">' + camera + '<span><strong>모임 사진 올리기</strong><small>여러 장을 한꺼번에 고를 수 있어요</small></span></button>' : '') + failed;
+    // 적으면 한 줄을 꽉 채우게 크게, 많으면 옆으로 넘겨 보게. 높이는 화면 폭에서 바로 셈한다(그림이 와도 자리가 움직이지 않는다)
+    const wide = all.reduce((n, p) => n + picRatio(p), 0), gaps = (all.length - 1) * 14;
+    return '<div class="line"><h2>모임 사진' + (list.length ? '<small>' + list.length + '장</small>' : '') + '</h2>' + (wait || (all.length < PHOTOS_MAX ? '<button type="button" class="link" id="phAdd">사진 올리기</button>' : '')) + '</div>' +
+      '<div class="shelfbox" style="--h:clamp(158px, calc((min(100vw, 640px) - 44px - ' + gaps + 'px) / ' + wide.toFixed(3) + '), 236px)"><div class="prints">' + all.map((p, i) =>
+        '<button type="button" class="print' + (p.small ? (p.bad ? ' bad' : ' going') : '') + '" data-photo="' + esc(p.id) + '" style="--r:' + picRatio(p).toFixed(3) + ';--tilt:' + (all.length > 1 ? TILT[i % TILT.length] : 0) + 'deg" aria-label="' +
+        (p.small ? '올리는 중인 사진"' : esc(p.member) + '님이 올린 사진, ' + list.length + '장 가운데 ' + (i + 1) + '번째"') + (p.small ? ' disabled' : '') + '>' + (p.small || SMALL.has(p.id) ? picImg(p.small || SMALL.get(p.id)) : '') + '</button>').join('') + '</div>' + slides('앞쪽 사진 보기', '뒤쪽 사진 보기') + '</div>' + failed;
+  }
+  let near = null;
+  /** 회차 화면의 사진 자리만 다시 그린다. */
+  function drawPhotos(no) {
+    const box = $('#photos'), r = roundOf(no);
+    if (!box || !r || Number(box.dataset.no) !== r.no) return;
+    const was = box.querySelector('.prints'), x = was ? was.scrollLeft : 0, had = new Map([...box.querySelectorAll('.print')].map(e => [e.dataset.photo, e]));
+    box.innerHTML = photosHtml(r);
+    const strip = box.querySelector('.prints'), prints = [...box.querySelectorAll('.print')];
+    prints.forEach(e => { // 이미 보이던 그림은 그대로 옮겨 깜빡이지 않게
+      const old = had.get(e.dataset.photo), img = old && old.querySelector('img');
+      if (img) e.replaceChildren(img);
+      if (old && old.disabled && !e.disabled) e.classList.add('fresh'); // 방금 다 올라간 사진
+    });
+    if (near) near.disconnect();
+    if (strip) {
+      strip.scrollLeft = x;
+      bindSlides(strip);
+      const now = prints.filter(e => !had.has(e.dataset.photo) && e.disabled)[0];
+      if (now) strip.scrollTo({ left: now.offsetLeft - 22, behavior: 'smooth' }); // 새로 올리는 사진이 보이게
+      const need = prints.filter(e => !e.disabled && !SMALL.has(e.dataset.photo));
+      if ('IntersectionObserver' in window) {
+        near = new IntersectionObserver(es => {
+          const seen = es.filter(e => e.isIntersecting).map(e => { near.unobserve(e.target); return e.target.dataset.photo; });
+          if (seen.length) loadPhotos(seen);
+        }, { root: strip, rootMargin: '0px 900px' });
+        need.forEach(e => { e.classList.add('soon'); near.observe(e); });
+      } else loadPhotos(need.map(e => e.dataset.photo));
+      prints.forEach(e => { e.onclick = () => openPhotos(no, e.dataset.photo); });
+    }
+    if ($('#phAdd')) $('#phAdd').onclick = () => choosePhotos(no);
+    if ($('#phAgain')) $('#phAgain').onclick = () => { sending.forEach(v => { if (v.no === no) delete v.bad; }); drawPhotos(no); sendPhotos(); };
+    if ($('#phNo')) $('#phNo').onclick = () => { sending = sending.filter(v => v.no !== no || !v.bad); drawPhotos(no); };
+  }
+
+  let picker = null;
+  /** 사진 고르기. 고르는 동안 화면이 다시 그려져도 고른 것을 받게, 화면 밖에 하나 두고 쓴다. */
+  function choosePhotos(no) {
+    if (!picker) {
+      picker = document.createElement('input');
+      Object.assign(picker, { type: 'file', accept: 'image/*', multiple: true, hidden: true });
+      document.body.append(picker);
+    }
+    picker.value = '';
+    picker.onchange = () => {
+      const files = [...picker.files], left = PHOTOS_MAX - photosOf(no).length - sending.filter(v => v.no === no).length;
+      if (files.length > left) toast('한 모임에 ' + PHOTOS_MAX + '장까지 올릴 수 있어서 ' + (left > 0 ? '앞의 ' + left + '장만 올려요.' : '더 올릴 수 없어요.'));
+      sending = sending.concat(files.slice(0, Math.max(0, left)).map(f => ({ id: newId(), no: no, file: f })));
+      drawPhotos(no);
+      sendPhotos();
+    };
+    picker.click();
+  }
+  /** 사진 한 장을 두 벌로 줄인다. 새로 그리는 것이라 찍은 곳 같은 정보는 빠진다. */
+  async function shrinkPhoto(file) {
+    const url = URL.createObjectURL(file);
+    try {
+      const img = await openImage(url), W = img.naturalWidth, H = img.naturalHeight;
+      const fit = k => [W, H].map(v => Math.max(1, Math.round(v * Math.min(1, k)))), out = {};
+      for (const [side, q] of [[1920, .82], [1920, .68], [1600, .62], [1200, .6]]) {
+        [out.w, out.h] = fit(side / Math.max(W, H));
+        out.big = redrawn(img, out.w, out.h, q);
+        if (out.big.length <= 900000) break;
+      }
+      const [w, h] = fit(Math.min(480 / H, 960 / W));
+      out.small = redrawn(img, w, h, .74);
+      return out;
+    } finally { URL.revokeObjectURL(url); }
+  }
+  let running = false;
+  async function sendPhotos() {
+    if (running) return;
+    running = true;
+    let sent = 0, odd = 0;
+    for (let x = null; (x = sending.find(v => !v.bad));) {
+      const me = x, gone = () => !sending.includes(me); // 그사이 로그아웃했다
+      try {
+        if (!me.big) {
+          try { Object.assign(me, await shrinkPhoto(me.file)); } catch (e) { me.odd = true; throw e; }
+          me.file = null;
+          drawPhotos(me.no);
+        }
+        const p = await call('savePhoto', { id: me.id, no: me.no, w: me.w, h: me.h, small: me.small, big: me.big });
+        if (gone()) continue;
+        sending = sending.filter(v => v !== me);
+        SMALL.set(p.id, me.small);
+        keepPhoto(p.id, me.small);
+        fixPhotos(p.no, list => list.filter(v => v.id !== p.id).concat(p));
+        sent++;
+      } catch (e) {
+        if (gone()) continue;
+        if (me.odd) { noteErr('file', '모임 사진', e); sending = sending.filter(v => v !== me); odd++; } else {
+          oops('사진 올리기', e);
+          (e.offline ? sending : [me]).forEach(v => { v.bad = v.bad || e.message; }); // 인터넷이 끊겼으면 나머지도 기다리지 않는다
+        }
+      }
+      drawPhotos(me.no);
+    }
+    running = false;
+    if (!S.user) return;
+    if (sent || odd) toast((sent ? '사진 ' + sent + '장을 올렸어요.' : '') + (odd ? (sent ? ' ' : '') + odd + '장은 열 수 없는 사진이라 뺐어요.' : ''));
+    refresh();
+  }
+
+  let shutAlbum = null, skipBack = false; // shutAlbum: 열려 있는 사진 창을 닫는 함수. 뒤로 가기를 눌러도 모임 화면은 그대로 두고 창만 닫는다(setChangeHandler)
+  /** 화면 가득 크게 보기. 옆으로 밀거나 화살표로 넘긴다. */
+  function openPhotos(no, id) {
+    const list = photosOf(no), r = roundOf(no), d = document.createElement('dialog');
+    if (!list.length || !r || shutAlbum || skipBack) return;
+    let at = Math.max(0, list.findIndex(p => p.id === id));
+    d.className = 'album';
+    d.setAttribute('aria-label', '모임 사진');
+    d.innerHTML = '<header><p><b>제' + r.no + '회 『' + esc(bookOf(r)) + '』</b><small></small></p><button type="button" class="close" aria-label="닫기">✕</button></header>' +
+      '<div class="track">' + list.map((p, i) => '<figure aria-label="' + (i + 1) + '번째 사진">' + (SMALL.has(p.id) ? picImg(SMALL.get(p.id)) : '') + '</figure>').join('') + '</div>' +
+      '<p class="say" role="status"></p><footer><button type="button" class="step" data-by="-1" aria-label="앞 사진">‹</button><div><button type="button" class="link" id="phKeep">저장하기</button><button type="button" class="link" id="phDrop">지우기</button></div><button type="button" class="step" data-by="1" aria-label="다음 사진">›</button></footer>';
+    const q = s => d.querySelector(s), track = q('.track'), steps = d.querySelectorAll('.step'), figs = track.children;
+    const end = byBack => {
+      if (shutAlbum !== end) return;
+      shutAlbum = d.onclose = null;
+      if (d.open) d.close();
+      d.remove();
+      removeEventListener('resize', settle);
+      document.documentElement.style.overflow = '';
+      if (!byBack) { skipBack = true; setTimeout(() => { skipBack = false; }, 1000); history.back(); } // 열 때 쌓은 한 칸을 치운다
+    };
+    let timer = null;
+    const say = text => { q('.say').textContent = text; clearTimeout(timer); timer = setTimeout(() => { q('.say').textContent = ''; }, 4000); };
+    const load = i => {
+      const p = list[i], f = figs[i];
+      if (!p || f.dataset.done) return;
+      f.dataset.done = '1';
+      f.classList.add('soon');
+      bigPhoto(p.id).then(async src => {
+        const img = new Image();
+        img.alt = '';
+        img.src = src;
+        await img.decode().catch(() => {});
+        f.replaceChildren(img); // 작은 그림과 같은 자리에 같은 크기로
+        f.dataset.done = '2';
+        if (i === at) q('#phKeep').disabled = false;
+      }, e => { delete f.dataset.done; if (i === at && d.isConnected) say(e.message); }).finally(() => f.classList.remove('soon'));
+    };
+    const show = i => {
+      const p = list[at = i];
+      q('header small').textContent = (list.length > 1 ? (i + 1) + ' / ' + list.length + ' · ' : '') + p.member + '님이 ' + shortDate(p.at.slice(0, 10)) + '에 올림';
+      steps[0].disabled = !i;
+      steps[1].disabled = i === list.length - 1;
+      q('#phKeep').disabled = figs[i].dataset.done !== '2';
+      q('#phDrop').hidden = !S.user.admin && p.member !== S.user.name;
+      load(i); load(i + 1); load(i - 1);
+    };
+    const settle = () => { track.scrollLeft = at * track.clientWidth; };
+    const step = by => { const i = Math.min(list.length - 1, Math.max(0, at + by)); track.scrollTo({ left: i * track.clientWidth, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); };
+    track.onscroll = () => { const i = Math.min(list.length - 1, Math.max(0, Math.round(track.scrollLeft / track.clientWidth))); if (i !== at) show(i); };
+    steps.forEach(b => { b.hidden = list.length < 2; b.onclick = () => step(Number(b.dataset.by)); });
+    d.onkeydown = e => { if (/^Arrow(Left|Right)$/.test(e.key)) { e.preventDefault(); step(e.key === 'ArrowLeft' ? -1 : 1); } };
+    q('.close').onclick = () => end();
+    d.onclose = () => end();
+    q('#phKeep').onclick = async () => {
+      if (KAKAO) return say('카카오톡 안에서는 저장할 수 없어요. 다른 브라우저로 열어 주세요.');
+      const i = at, src = await bigPhoto(list[i].id).catch(() => null);
+      if (!src) return say('사진을 불러오지 못했어요.');
+      const file = new File([Uint8Array.from(atob(src.split(',')[1]), c => c.charCodeAt(0))], '정씨문학당_' + r.no + '회_' + (i + 1) + '.jpg', { type: 'image/jpeg' });
+      if (IOS) return handOver(file); // 아이폰은 이 창에서 '이미지 저장'을 골라야 사진 앱에 들어간다. 다른 기기는 바로 내려받는다
+      saveFile(file.name, file, file.type);
+      return say('사진을 내려받았어요.');
+    };
+    q('#phDrop').onclick = async () => {
+      const p = list[at], b = q('#phDrop');
+      if (!await ask((p.member === S.user.name ? '이' : p.member + '님이 올린 이') + ' 사진을 지울까요?', '지우기')) return;
+      b.disabled = true;
+      try {
+        await call('deletePhoto', { id: p.id });
+        if (!S.user) return;
+        fixPhotos(no, all => all.filter(v => v.id !== p.id));
+        end();
+        drawPhotos(no);
+        toast('사진을 지웠어요.', { label: '되돌리기', run: () => bringPhoto(p.id) });
+      } catch (e) { b.disabled = false; if (S.user) say(oops('사진 지우기', e).message); else end(); }
+    };
+    document.body.append(d);
+    document.documentElement.style.overflow = 'hidden'; // 뒤 화면이 함께 움직이지 않게
+    google.script.history.push(Object.assign({}, S.where, { d: S.where.d + 1 }), {}, '');
+    shutAlbum = end;
+    d.showModal();
+    settle();
+    show(at);
+    addEventListener('resize', settle); // 휴대폰을 눕혀도 보던 사진 그대로
+  }
+  /** 지운 사진 되살리기(방금 지운 것, 또는 '지운 글 보기'에서) */
+  async function bringPhoto(id) {
+    try {
+      const p = await call('restorePhoto', { id: id });
+      if (!S.user) return;
+      fixPhotos(p.no, list => list.filter(v => v.id !== p.id).concat(p).sort((a, b) => (a.at < b.at ? -1 : a.at > b.at ? 1 : 0)));
+      toast('사진을 되살렸어요.');
+      if (S.where && S.where.v === 'round') drawPhotos(p.no); else go('round', { no: p.no });
+    } catch (e) { toast(oops('사진 되살리기', e).message); }
   }
 
   // ---------- 회차 상세 ----------
@@ -3626,12 +3966,14 @@ const Rich = (function () {
       view.innerHTML = '<section class="title slim"><p class="cover">정씨문학당 독서문집</p>' + (r.cover ? bk(r) : '') + '<div><div class="nth">제' + r.no + '회' + recHtml(r) + '</div><h1>' + esc(bookOf(r)) + '</h1>' + creditHtml(r) + '</div>' + folksHtml(r) + '</section>' +
         '<details class="about"' + (coming && !order.length ? ' open' : '') + '><summary>' + (coming ? '모임 안내' : '모임 이야기') + '<small>' + esc([shortDate(r.date), r.place].filter(Boolean).join(' · ')) + (r.memo ? ' · 메모 있음' : '') + '</small></summary>' + meetHtml(r) + (coming ? planHtml(r) : '') +
         (S.user.admin ? '<div class="actions noprint"><button class="link" id="ed">모임 정보 고치기</button></div>' : '') + '</details>' +
+        '<div class="photos noprint" id="photos" data-no="' + r.no + '"></div>' +
         (mineDone ? '' : '<div class="noprint"><button class="btn" id="wr">' + (unsent(r.no) ? '쓰던 글 이어 쓰기' : '독후감 쓰기') + '</button></div>') +
         chips +
         (d.reviews.length ? d.reviews.map(x => essay(x)).join('') + '<button class="btn sub noprint" id="next"></button>' : '<p class="empty">아직 올라온 독후감이 없어요.</p>');
       if (d.reviews.some(x => x.font !== FONTS[0] || x.marks.some(m => /\d/.test(m[2])))) loadFonts();
       loadCovers([r]);
       bindCredit();
+      drawPhotos(r.no);
       const show = (who, jump) => {
         view.querySelectorAll('.essay').forEach(e => e.classList.toggle('off', e.dataset.member !== who));
         view.querySelectorAll('[data-who]').forEach(b => {
@@ -4372,7 +4714,7 @@ const Rich = (function () {
       '<section><h2 id="peopleL">' + (past ? '참석한 사람' : '참석할 사람') + '</h2>' + names('people', split(r.people)) + f('guests', past ? '그 밖에 온 사람' : '그 밖에 올 사람', 'text') + '</section>' +
       '<section><h2 id="memoL">메모</h2><textarea id="memo" rows="3" maxlength="4000" aria-labelledby="memoL">' + esc(r.memo) + '</textarea></section>' +
       '<p class="error" role="alert"></p><button class="btn">저장하기</button>' +
-      (old && !S.data.reviews.some(x => x.no === old.no) ? '<button type="button" class="btn del" id="rm">이 회차 지우기</button>' : '') + '</form>';
+      (old && !S.data.reviews.some(x => x.no === old.no) && !nPhotos(old.no) ? '<button type="button" class="btn del" id="rm">이 회차 지우기</button>' : '') + '</form>';
     view.querySelectorAll('.pickers button').forEach(b => {
       b.onclick = () => {
         const on = b.getAttribute('aria-pressed') !== 'true';
@@ -4483,6 +4825,7 @@ const Rich = (function () {
       const d = S.data;
       if (before && before.no !== saved.no) {
         d.reviews.forEach(x => { if (x.no === before.no) x.no = saved.no; });
+        if (nPhotos(before.no)) { d.photos[saved.no] = d.photos[before.no]; delete d.photos[before.no]; }
         store.del('round_' + before.no);
         if (covers && covers[before.no]) { covers[saved.no] = covers[before.no]; delete covers[before.no]; }
       }
@@ -4555,12 +4898,15 @@ const Rich = (function () {
   /** 지운 글 보기. 회원은 자기 글, 관리자는 모두와 지운 회차까지 */
   function showTrash() {
     load('trash', {}, d => {
-      const when = t => (t ? ' · ' + shortDate(t.slice(0, 10)) + ' 지움' : '');
+      const when = t => (t ? ' · ' + shortDate(t.slice(0, 10)) + ' 지움' : ''), gone = d.photos || [];
       view.innerHTML = '<h1>지운 글</h1><p class="muted">지운 글은 여기 남아 있어요. 되살리면 원래 자리로 돌아가요.</p>' +
         (d.rounds.length ? '<h2>지운 모임</h2>' + d.rounds.map(r => '<section class="left"><h3>제' + r.no + '회 『' + esc(bookOf(r)) + '』</h3><p class="muted small">' + esc((r.date ? fmtDate(r.date) : '날짜 미정') + when(r.deletedAt)) + '</p><button type="button" class="btn sub" data-round="' + r.no + '">되살리기</button></section>').join('') : '') +
         (d.reviews.length ? '<h2>지운 독후감</h2>' + d.reviews.map(x => '<section class="left"><h3>' + esc(x.member) + ' · 제' + x.no + '회' + (x.book ? ' 『' + esc(x.book) + '』' : '') + '</h3><p class="muted small">' + x.body.length.toLocaleString() + '자' + esc(when(x.deletedAt)) + '</p>' +
           '<details><summary>글 보기</summary><div class="text" data-font="바탕">' + esc(x.body) + '</div></details><button type="button" class="btn sub" data-review="' + esc(x.id) + '">되살리기</button></section>').join('') : '') +
-        (!d.rounds.length && !d.reviews.length ? '<p class="empty">지운 글이 없어요.</p>' : '');
+        (gone.length ? '<h2>지운 사진</h2><div class="gone">' + gone.map(p => '<section class="left"><span class="print" data-photo="' + esc(p.id) + '" style="--r:' + picRatio(p).toFixed(3) + '">' + (SMALL.has(p.id) ? picImg(SMALL.get(p.id)) : '') + '</span><p class="muted small">' + esc(p.member + ' · 제' + p.no + '회' + when(p.deletedAt)) + '</p><button type="button" class="btn sub" data-back="' + esc(p.id) + '">되살리기</button></section>').join('') + '</div>' : '') +
+        (!d.rounds.length && !d.reviews.length && !gone.length ? '<p class="empty">지운 글이 없어요.</p>' : '');
+      loadPhotos(gone.map(p => p.id));
+      view.querySelectorAll('[data-back]').forEach(b => { b.onclick = async () => { b.disabled = true; await bringPhoto(b.dataset.back); b.disabled = false; }; });
       view.querySelectorAll('[data-review]').forEach(b => { b.onclick = async () => { b.disabled = true; await bringBack(b.dataset.review); b.disabled = false; }; });
       view.querySelectorAll('[data-round]').forEach(b => { b.onclick = async () => { b.disabled = true; await bringRound(Number(b.dataset.round)); b.disabled = false; }; });
     }, 'list');
@@ -4581,7 +4927,7 @@ const Rich = (function () {
     const fold = (id, ic, title, sub, body) => '<details name="me"><summary>' + icon(ic) + text(title, sub) + icon('<path d="M7 10l5 5 5-5"/>') + '</summary><form id="' + id + '">' + body +
       '<p class="error" role="alert"></p><button class="btn">' + title + '</button></form></details>';
     const link = (id, ic, title, sub) => '<button type="button" id="' + id + '">' + icon(ic) + text(title, sub) + icon('<path d="M10 7l5 5-5 5"/>') + '</button>';
-    const BACKUP = '표지, 글자 꾸밈, 지운 글까지 모두(비밀번호와 아직 저장하지 않은 글은 빼고)';
+    const BACKUP = '표지, 글자 꾸밈, 지운 글까지 모두(모임 사진, 비밀번호, 아직 저장하지 않은 글은 빼고)';
     const leftN = unsentAll().length;
     const mine = S.data.reviews.filter(x => x.member === S.user.name).length;
     view.innerHTML = '<section class="who in"><span class="face" aria-hidden="true">' + esc(S.user.name[0]) + '</span><div><h1>' + esc(S.user.name) + '님</h1>' +
@@ -4864,6 +5210,8 @@ const Rich = (function () {
   $('#back').onclick = () => { if (S.where && S.where.d > 0) history.back(); else go('home', null, true); };
   document.querySelectorAll('#nav button').forEach(b => { b.onclick = () => go(b.dataset.go); });
   google.script.history.setChangeHandler(e => {
+    if (skipBack) { skipBack = false; return; }
+    if (shutAlbum) { shutAlbum(true); return; }
     if (e.state && e.state.v) { if (S.user) render(e.state); return; }
     // 앱을 열어 둔 채 카카오톡에서 받은 글 주소를 누른 것
     google.script.url.getLocation(loc => {

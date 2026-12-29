@@ -1,9 +1,9 @@
-const PAGE = 'page-v1', FILES = 'files-v1';
+const PAGE = 'page-v1', FILES = 'files-v1', PICS = 'pics-v1'; // PICS: 모임 사진(App.html)
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(PAGE).then(c => c.addAll(['./', 'manifest.webmanifest', 'icon-192.png', 'apple-touch-icon.png'])).then(() => self.skipWaiting()));
 });
 self.addEventListener('activate', e => {
-  e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== PAGE && k !== FILES).map(k => caches.delete(k)))).then(() => self.clients.claim()));
+  e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== PAGE && k !== FILES && k !== PICS).map(k => caches.delete(k)))).then(() => self.clients.claim()));
 });
 const fonts = /^https:\/\/fonts\.(googleapis|gstatic)\.com\//;
 self.addEventListener('fetch', e => {
