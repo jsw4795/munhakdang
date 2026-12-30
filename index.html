@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-  <meta name="build" content="my8cnox0">
+  <meta name="build" content="mya11zx6">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
   <title>정씨문학당</title>
   <meta name="robots" content="noindex, nofollow">
@@ -2486,7 +2486,7 @@ const Rich = (function () {
   // ---------- 오류 기록 ----------
   // 앱에서 난 오류를 기기에 모아 두었다가 서버에 보낸다(src/Errors.js, 30일 보관). 인터넷이 없어서 난 것도 남도록 연결되면 보낸다. 화면에는 나오지 않는다.
   // 글 내용, 비밀번호, 어느 책을 보고 있었는지는 담지 않는다. 화면 이름(home, write 등)만 적는다.
-  // kind — screen: 화면 오류, net: 서버에 닿지 못함, direct: 클라우드플레어에 바로 못 닿아 구글을 거침, server: 서버가 받지 못함, file: 파일 읽기, book: 문집 만들기, store: 기기 저장 공간
+  // kind — screen: 화면 오류, net: 서버에 닿지 못함, door: 서울 입구에 못 닿아 예전 주소로 감, direct: 클라우드플레어에 바로 못 닿아 구글을 거침, server: 서버가 받지 못함, file: 파일 읽기, book: 문집 만들기, store: 기기 저장 공간
   const BUILD = (document.querySelector('meta[name=build]') || {}).content || 'google';
   const errKey = () => 'errs_' + (S.user ? S.user.name : ''); // 로그인 전에 난 것은 다음에 들어오는 사람의 것으로 보낸다
   let errTimer, sendingErrors = false, storeNoted = false;
@@ -2532,20 +2532,22 @@ const Rich = (function () {
     noteErr('screen', '화면', e);
   }
 
-  // 서버는 클라우드플레어(worker/, 빠르다). ''로 비우면 예전처럼 구글 서버(Code.js)로 간다(README '구글로 되돌리기').
-  // 클라우드플레어에 바로 닿지 않으면 구글 서버로 보낸다: 옮긴 뒤의 구글은 받은 요청을 클라우드플레어에 대신 전하고,
+  // 서버는 클라우드플레어(worker/, 빠르다). []로 비우면 예전처럼 구글 서버(Code.js)로 간다(README '구글로 되돌리기').
+  // 같은 서버로 가는 길이 둘이다. 앞은 서울로 들어가는 입구(door/), 뒤는 한국에서 미국 LA로 들어가는 예전 주소.
+  // 앞에 닿지 않으면 뒤로 보내고, 10분 동안은 뒤만 쓴다. 둘 다 닿지 않으면 구글 서버로 보낸다: 옮긴 뒤의 구글은 받은 요청을 클라우드플레어에 대신 전하고,
   // 거기도 안 되면 읽기만 시트 사본으로 답한다. 저장은 시간이 다 되어 끊은 것(AbortError)이 아니면 구글로 한 번 더 보낸다.
   // 이때 앞의 요청이 서버에 닿았는지는 알 수 없다. 그래서 새 글에는 기기에서 만든 번호(newId)를 붙이고, 서버는 같은 글이 또 오면 저장된 것으로 답한다.
-  const API = 'https://munhakdang.jsw4795.workers.dev';
+  const API = ['https://munhakdang.pages.dev', 'https://munhakdang.jsw4795.workers.dev'];
   const READS = /^(start|login|overview|all|round|covers|search|backupAll|history|trash|photos)$/;
+  let detour = 0; // 이때까지는 예전 주소로 간다
   let direct = true; // 이 화면에서 클라우드플레어에 바로 닿는지(막히면 이번에는 계속 구글을 거친다)
   function viaGoogle(action, token, payload) {
     return new Promise((ok, bad) => { google.script.run.withSuccessHandler(ok).withFailureHandler(bad).api(action, token, payload); });
   }
-  function viaApi(action, token, payload) {
+  function viaApi(url, action, token, payload) {
     const stop = new AbortController(), timer = setTimeout(() => stop.abort(), READS.test(action) ? 20000 : 60000);
     const body = JSON.stringify({ a: [action, token, payload] });
-    return fetch(API, {
+    return fetch(url, {
       method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, signal: stop.signal, body: body,
       keepalive: action === 'saveDraft' && new Blob([body]).size < 60000, // 앱을 닫는 순간에 보내는 쓰던 글이 끊기지 않게(브라우저 한도 64KB)
     }).then(r => {
@@ -2555,9 +2557,22 @@ const Rich = (function () {
   }
   /** 남길 만한 연결 실패인지. 인터넷이 꺼져 있거나 앱을 내려 둔 동안 새 자료를 못 받은 것은 흔한 일이라 뺀다. 저장은 늘 남긴다. */
   const worth = action => /^(save|delete|restore)/.test(action) || (navigator.onLine !== false && !document.hidden);
+  function viaCloudflare(action, token, payload) {
+    const [door, old] = API;
+    if (!old || Date.now() < detour) return viaApi(old || door, action, token, payload);
+    return viaApi(door, action, token, payload).catch(e => {
+      if (e.name === 'AbortError') detour = Date.now() + 6e5; // 답 없이 매달렸다. 다음 요청부터 예전 주소로
+      if (e.sent) throw e;
+      return viaApi(old, action, token, payload).then(res => {
+        detour = Date.now() + 6e5;
+        if (action !== 'logErrors' && worth(action)) noteErr('door', action, e);
+        return res;
+      });
+    });
+  }
   function send(action, token, payload) {
-    if (!API || !direct) return viaGoogle(action, token, payload);
-    return viaApi(action, token, payload).catch(e => {
+    if (!API.length || !direct) return viaGoogle(action, token, payload);
+    return viaCloudflare(action, token, payload).catch(e => {
       const google = location.hostname.endsWith('googleusercontent.com');
       if (!e.sent && google) direct = false; // 예전 구글 주소 화면에서 막힘
       if (READS.test(action) || !e.sent) return viaGoogle(action, token, payload).then(res => { // 구글로도 안 되면 call()이 한 줄로 남긴다
@@ -3517,7 +3532,7 @@ const Rich = (function () {
   const kyobo = isbn => 'https://contents.kyobobook.co.kr/sih/fit-in/300x0/pdt/' + isbn + '.jpg';
   // 책 찾기는 먼저 클라우드플레어 워커(worker/, 서울 가까이에서 교보 검색 화면을 대신 읽는다)에 묻는다. 구글을 거치면 3~5초, 워커는 1초 안팎.
   // 워커가 안 되거나 느리면(5초) 예전처럼 구글(findBooks)로 찾는다. 0권이면 혹시 몰라 구글로 한 번 더 확인한다.
-  const BOOKS = 'https://munhakdang-books.jsw4795.workers.dev'; // 같은 코드를 서울 근처에서 돌리는 책 찾기 전용(worker/wrangler.toml)
+  const BOOKS = 'https://munhakdang.pages.dev'; // 서울 입구(door/). 책 찾기는 서울 근처에서 도는 책 찾기 서버(worker/wrangler.toml)로 넘긴다
   // 워커에 묻기. 목록(0권이면 빈 목록) 또는 실패면 null. 같은 검색어는 한 번만 묻고 그 답을 함께 쓴다(미리 찾기와 버튼이 겹쳐도)
   const asked = new Map();
   const askWorker = q => {
@@ -3542,7 +3557,7 @@ const Rich = (function () {
     if (list && list.length) return list;
     return call('findBooks', { q: q });
   };
-  // 회차 화면을 열면 워커와 미리 연결해 둔다(처음 연결에 0.4초쯤 든다). 빈 검색은 교보에 묻지 않고 바로 끝난다.
+  // 회차 화면을 열면 워커와 미리 연결해 둔다. 빈 검색은 교보에 묻지 않고 바로 끝난다.
   const warmBooks = () => { fetch(BOOKS + '?q=').catch(() => {}); };
   // 책 제목을 적다가 잠깐(0.6초) 멈추면 미리 찾아 둔다. '책 찾아서 채우기'를 누르면 그 답이 바로 뜬다.
   const prefind = input => {
