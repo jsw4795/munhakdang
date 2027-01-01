@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-  <meta name="build" content="mya11zx6">
+  <meta name="build" content="myci5w8y">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
   <title>정씨문학당</title>
   <meta name="robots" content="noindex, nofollow">
@@ -272,8 +272,9 @@ if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.se
   .link[hidden] { display: none; }
   .link.del { background: var(--red-tint); color: var(--red); }
   .note .link { margin: 6px 0 0; background: var(--card); } .note .btn.sub { background: var(--card); } /* 안내 상자와 바탕색이 같아 단추로 안 보이던 것 */
-  :is([data-old], .actions #ed, #move, #bkPick, #bkDrop, #out, #phAdd, #phKeep, #phDrop).link:not(.busy)::before { content: ''; flex: none; width: 21px; height: 21px; background: currentColor; -webkit-mask: var(--ic) center / contain no-repeat; mask: var(--ic) center / contain no-repeat; }
-  :is(.actions #ed, #move).link { --ic: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 20l1-4.5L16.5 4 20 7.5 8.5 19zM14 6.5L17.5 10'/%3E%3C/svg%3E"); }
+  :is([data-old], .actions #ed, #move, #bkPick, #bkDrop, #out, #phAdd, #ptAdd, #phKeep, #phDrop).link:not(.busy)::before { content: ''; flex: none; width: 21px; height: 21px; background: currentColor; -webkit-mask: var(--ic) center / contain no-repeat; mask: var(--ic) center / contain no-repeat; }
+  :root { --pencil: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 20l1-4.5L16.5 4 20 7.5 8.5 19zM14 6.5L17.5 10'/%3E%3C/svg%3E"); }
+  :is(.actions #ed, #move, #postits #ptAdd).link { --ic: var(--pencil); }
   :is([data-old]).link { --ic: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4.5 12a7.5 7.5 0 1 0 2.4-5.5L4.5 8.8M4.5 4.5v4.3h4.3M12 8v4.3l2.8 1.7'/%3E%3C/svg%3E"); }
   :is(#bkDrop, #phDrop).link { --ic: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 7h14M10 7V4.5h4V7M7 7l1 12.5h8L17 7M10.5 10.5v5.5M13.5 10.5v5.5'/%3E%3C/svg%3E"); }
   :is(#phAdd).link { --ic: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 7.5h3.6L9.2 5h5.6l1.6 2.5H20a.8.8 0 0 1 .8.8v10a.8.8 0 0 1-.8.8H4a.8.8 0 0 1-.8-.8v-10a.8.8 0 0 1 .8-.8z'/%3E%3Ccircle cx='12' cy='13' r='3.6'/%3E%3C/svg%3E"); }
@@ -466,7 +467,7 @@ if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.se
   .about .plan { padding: 0 18px 18px; } .about .plan .btn { margin: 0; text-decoration: none; }
   .kakao p { margin: 0 0 8px; } .kakao .btn { margin: 0; }
   /* 모임 사진: 사진첩에 끼운 인화지처럼. 한 줄로 늘어놓아 글이 아래로 밀리지 않게 한다 */
-  .photos { margin-bottom: 14px; }
+  .photos { margin-bottom: 14px; } /* 남긴 말(#postits)도 같은 틀을 쓴다 */
   .photos:empty { display: none; }
   .photos .import { margin: 0; }
   .photos .wait { margin: 0; text-align: center; }
@@ -481,6 +482,28 @@ if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.se
   .print { position: relative; flex: none; display: block; box-sizing: border-box; height: var(--h); aspect-ratio: var(--r); padding: 7px; border-radius: 2px; background: #fffefa; box-shadow: 0 0 0 1px rgba(37, 49, 43, .06), 0 1px 2px rgba(33, 50, 42, .16), 0 12px 20px -12px rgba(33, 50, 42, .55); transform: rotate(var(--tilt, 0deg)); transition: transform .2s; }
   .print img { display: block; width: 100%; height: 100%; object-fit: cover; background: var(--tint); }
   .print:not(:has(img))::after { content: ''; position: absolute; inset: 7px; background: var(--tint); }
+  /* 모임에 남긴 말: 사진 아래에 포스트잇을 대충 붙여 놓은 것처럼. 옆으로 넘기지 않고 한눈에 보인다. 종이 색(data-shade)은 사람마다 다르다(App.html shadeOf) */
+  [data-shade] { --pp: #f8e9b0; } [data-shade='1'] { --pp: #dfe9cf; } [data-shade='2'] { --pp: #f6dccf; } [data-shade='3'] { --pp: #d8e5ea; } [data-shade='4'] { --pp: #ebe4d3; }
+  .postits { display: flex; flex-wrap: wrap; justify-content: space-evenly; align-items: center; gap: 9px 5px; margin: 0 -10px; padding: 16px 0 20px; }
+  .postit { position: relative; isolation: isolate; flex: none; display: flex; flex-direction: column; justify-content: space-between; width: var(--w); max-width: var(--most); min-height: 6.3em; padding: 1em .85em .75em; text-align: left; font-size: calc(16.5px * var(--t, 1)); transform: translate(var(--x, 0), var(--y, 0)) rotate(var(--tilt, 0deg)); transition: transform .2s; }
+  /* 네모반듯한 종이(::after)와, 풀이 없는 아래쪽이 살짝 들린 그림자(::before). 모서리를 하나만 둥글리면 어색하다(사용자, 2027-01-01) */
+  .postit::after { content: ''; position: absolute; z-index: -1; inset: 0; border-radius: 1px; background: linear-gradient(rgba(37, 49, 43, .055), transparent 1.5em, transparent 65%, rgba(255, 255, 255, .28)), var(--pp); box-shadow: 0 0 1px rgba(33, 50, 42, .3), 0 1px 3px rgba(33, 50, 42, .14); }
+  .postit::before { content: ''; position: absolute; z-index: -2; inset: auto -2% -8px; height: 24px; background: radial-gradient(closest-side, rgba(33, 50, 42, .42), rgba(33, 50, 42, .22) 55%, transparent); }
+  .postit .words { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 7; overflow: hidden; white-space: pre-wrap; font-family: var(--serif); line-height: 1.5; }
+  .postit small { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 7px; margin-top: 8px; font-size: calc(14.5px * var(--t, 1)); line-height: 1.4; white-space: nowrap; color: #46524b; }
+  .postit em { display: none; margin-left: auto; font-style: normal; font-weight: 700; color: var(--green); } .postit.more em { display: inline; }
+  .postit i { flex: none; width: 19px; height: 19px; margin-left: auto; background: var(--green); -webkit-mask: var(--pencil) center / contain no-repeat; mask: var(--pencil) center / contain no-repeat; } .postit.more i { margin-left: 0; }
+  .photos:has(.prints) + #postits .line { margin-top: 2px; }
+  .paper { padding: 16px 16px 12px; border-radius: 2px; background: var(--pp); font-family: var(--serif); font-size: calc(18px * var(--t, 1)); line-height: 1.65; white-space: pre-wrap; text-align: left; }
+  .paper small { display: block; margin-top: 10px; font-size: calc(14.5px * var(--t, 1)); color: #46524b; }
+  .left .paper { margin-top: 12px; }
+  .peek:has(.paper) { padding: 0; border-radius: 2px; }
+  /* 말을 적는 창: 내 색의 종이 한 장. 자판에 가리지 않게 화면 위쪽에 */
+  .jot { width: min(440px, 92vw); max-height: calc(100vh - 20px); max-height: calc(100dvh - 20px); margin-top: max(10px, 4vh); padding: 20px 18px 18px; overflow-y: auto; border-radius: 4px; background: var(--pp); text-align: left; }
+  .jot label { margin: 0 0 10px; font-family: var(--serif); font-size: calc(20px * var(--t, 1)); line-height: 1.35; }
+  .jot textarea { display: block; min-height: 0; max-height: 34vh; resize: none; padding: 12px 14px; font-family: var(--serif); font-size: calc(18px * var(--t, 1)); line-height: 1.6; background: #fffdf8; }
+  .jot .count { margin: 6px 0 0; font-size: calc(15px * var(--t, 1)); color: #46524b; } .jot .count:empty { display: none; }
+  .jot .error { margin: 6px 0 0; } .jot .btn { margin-top: 14px; } .jot .btn.sub { background: #fffdf8; }
   .left { border: 1px solid var(--line); border-radius: 16px; padding: 18px; margin-top: 14px; }
   .left h2, .left h3 { margin: 0 0 4px; font-size: calc(19px * var(--t, 1)); } .left p { margin: 0; }
   .left summary { padding: 11px 0; }
@@ -625,7 +648,7 @@ if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.se
   .print.going img { opacity: .5; filter: saturate(.2) brightness(1.15); } .print.bad img { opacity: .4; filter: grayscale(1); }
   .print.going::before { content: ''; position: absolute; z-index: 1; inset: 0; width: 30px; height: 30px; margin: auto; border: 3px solid rgba(255, 253, 248, .6); border-top-color: var(--green); border-radius: 50%; animation: spin .9s linear infinite; }
   .print:disabled { cursor: default; }
-  @media (hover: hover) and (pointer: fine) { .print:not(:disabled):hover { transform: rotate(0deg) translateY(-4px); } }
+  @media (hover: hover) and (pointer: fine) { .print:not(:disabled):hover, .postit:hover { transform: rotate(0deg) translateY(-4px); } }
   /* 책장의 책은 고르면 살짝 꺼낸다 */
   .shelf .bk { transition: transform .25s cubic-bezier(.2, .7, .3, 1), box-shadow .25s; }
   .shelf [aria-pressed=true] .bk { transform: translateY(-6px); box-shadow: 0 10px 16px -8px rgba(33, 59, 48, .5); }
@@ -2387,7 +2410,7 @@ const Rich = (function () {
       roundKeys().filter(k => !d.tags[k.slice(6)]).forEach(k => { store.del(k); changed = true; });
       Object.keys(d.rounds || {}).forEach(no => {
         const old = readJson('round_' + no);
-        if (!old || !same({ round: old.round, reviews: old.reviews, photos: old.photos }, d.rounds[no])) changed = true;
+        if (!old || !same({ round: old.round, reviews: old.reviews, photos: old.photos, postits: old.postits }, d.rounds[no])) changed = true;
         store.set('round_' + no, JSON.stringify(Object.assign({ t: d.tags[no] }, d.rounds[no])));
       });
     }
@@ -2585,7 +2608,7 @@ const Rich = (function () {
 
   // 모임이나 글이 바뀌는 요청. 성공하면 목록과 달라진 회차를 새로 받는다. 기기에 둔 회차 사본은 버리지 않고 바뀐 곳만 고친다(fixRound):
   // 버리면, 저장에 실패하거나 그 뒤 인터넷이 끊겼을 때 받아 둔 글까지 못 읽게 된다.
-  const CHANGES = /^(save|delete|restore)(Review|Round|Photo)$/;
+  const CHANGES = /^(save|delete|restore)(Review|Round|Photo|Postit)$/;
   function call(action, payload, token) {
     const change = CHANGES.test(action);
     if (change) gen++; // 저장 전에 떠난 요청의 답은 버린다
@@ -2947,7 +2970,7 @@ const Rich = (function () {
     if (!S.user.mustChange) await Promise.race([Promise.all(draftKeys().map(k => pushDraft(k, true))), new Promise(ok => setTimeout(ok, 5000))]);
     keysOf('draft_' + name + '_').forEach(k => { const v = readJson(k); if (!v || v.sent === v.at) store.del(k); });
     ['last_' + name, 'token', 'place'].forEach(store.del);
-    keysOf('edit_' + name + '_').forEach(store.del);
+    keysOf('edit_' + name + '_').concat(keysOf('postit_' + name + '_')).forEach(store.del);
     store.set('out', JSON.stringify(loggedOut().concat(tail(token)).slice(-8)));
     lastQuery = '';
     S.goal = null;
@@ -3640,13 +3663,27 @@ const Rich = (function () {
   function roundItem(r) {
     const n = S.data.reviews.filter(x => x.no === r.no).length;
     return '<li><button type="button" data-no="' + r.no + '">' + bk(r) + '<span><span class="nth">제' + r.no + '회</span><strong>' + esc(bookOf(r)) + '</strong>' +
-      '<span class="muted">' + [few(r.author), shortDate(r.date), n ? '독후감 ' + n + '편' : '', nPhotos(r.no) ? '사진 ' + nPhotos(r.no) + '장' : '', S.data.reviews.some(x => x.no === r.no && x.member === S.user.name) ? '내 글 있음' : ''].filter(Boolean).map(esc).join(' · ') + (roundHasNew(r.no) ? ' ' + newTag : '') + '</span></span></button></li>';
+      '<span class="muted">' + [few(r.author), shortDate(r.date), n ? '독후감 ' + n + '편' : '', nPhotos(r.no) ? '사진 ' + nPhotos(r.no) + '장' : '', nPostits(r.no) ? '남긴 말 ' + nPostits(r.no) + '개' : '', S.data.reviews.some(x => x.no === r.no && x.member === S.user.name) ? '내 글 있음' : ''].filter(Boolean).map(esc).join(' · ') + (roundHasNew(r.no) ? ' ' + newTag : '') + '</span></span></button></li>';
   }
   function bindItems() {
     view.querySelectorAll('[data-no]').forEach(b => {
       b.onclick = () => go('round', Object.assign({ no: Number(b.dataset.no), member: b.dataset.member }, b.dataset.find ? { find: b.dataset.find } : {}));
     });
   }
+
+  // ---------- 모임에 붙인 것: 사진과 남긴 말 ----------
+  /** 이미 한 모임인지(모임 날부터). 사진과 남긴 말은 이때부터 올린다 */
+  const hasMet = r => (r.date ? r.date <= S.data.today : r.no !== S.data.nextNo);
+  const attachedOf = (kind, no) => (readJson('round_' + no) || {})[kind] || [];
+  /** 기기에 둔 목록과 회차 사본에서 붙인 것을 고친다. kind: photos, postits */
+  function fixAttached(kind, no, fn) {
+    fixRound(no, d => { d[kind] = fn(d[kind] || []); if (!d[kind].length) delete d[kind]; });
+    const n = Object.assign({}, S.data[kind]), left = attachedOf(kind, no).length;
+    if (left) n[no] = left; else delete n[no];
+    S.data[kind] = n;
+    keep();
+  }
+  const byAt = (a, b) => (a.at < b.at ? -1 : a.at > b.at ? 1 : 0);
 
   // ---------- 모임 사진 ----------
   // 휴대폰이 두 벌로 줄여 올린다(src/Photo.js). 작은 것은 모임 화면에 인화지처럼 한 줄로 늘어놓고, 누르면 큰 것을 화면 가득 보여 준다.
@@ -3655,7 +3692,7 @@ const Rich = (function () {
   const PICS = 'pics-v1'; // dev/web.js의 서비스 워커가 남겨 두는 이름
   const SMALL = new Map(), BIG = new Map(); // 번호 → 작은 그림, 번호 → 큰 그림을 받는 Promise
   let sending = []; // 올리고 있거나 못 올린 사진 {id, no, file, w, h, small, big, bad: 못 올린 까닭}. 다른 화면에 가 있어도 계속 올린다
-  const photosOf = no => (readJson('round_' + no) || {}).photos || [];
+  const photosOf = no => attachedOf('photos', no);
   const nPhotos = no => (S.data.photos || {})[no] || 0;
   const picUrl = id => location.origin + '/photo/' + id; // 기기에 둘 때의 이름일 뿐, 실제로 있는 주소는 아니다
   const picBox = () => (window.caches ? caches.open(PICS).catch(() => null) : Promise.resolve(null));
@@ -3665,14 +3702,7 @@ const Rich = (function () {
     BIG.clear();
     if (window.caches) caches.delete(PICS).catch(() => {});
   }
-  /** 기기에 둔 목록과 회차 사본의 사진을 고친다. */
-  function fixPhotos(no, fn) {
-    fixRound(no, d => { d.photos = fn(d.photos || []); if (!d.photos.length) delete d.photos; });
-    const n = Object.assign({}, S.data.photos), left = photosOf(no).length;
-    if (left) n[no] = left; else delete n[no];
-    S.data.photos = n;
-    keep();
-  }
+  const fixPhotos = (no, fn) => fixAttached('photos', no, fn);
 
   const picImg = d => '<img src="' + esc(d) + '" alt="">';
   const asking = new Set(); // 지금 받고 있는 작은 그림
@@ -3714,7 +3744,7 @@ const Rich = (function () {
   function photosHtml(r) {
     const list = photosOf(r.no), mine = sending.filter(x => x.no === r.no && !list.some(p => p.id === x.id));
     const all = list.concat(mine.filter(x => x.small)), busyN = mine.filter(x => !x.bad).length, bad = mine.filter(x => x.bad);
-    const add = r.date ? r.date <= S.data.today : r.no !== S.data.nextNo; // 아직 안 한 모임에는 올릴 사진이 없다
+    const add = hasMet(r); // 아직 안 한 모임에는 올릴 사진이 없다
     const wait = busyN ? '<span class="link busy" role="status">' + busyN + '장 올리는 중</span>' : '';
     const failed = bad.length ? '<div class="note"><p>사진 ' + bad.length + '장을 올리지 못했어요. ' + esc(bad[0].bad) + '</p><div class="tools"><button type="button" class="btn sub" id="phNo">올리지 않기</button><button type="button" class="btn" id="phAgain">다시 올리기</button></div></div>' : '';
     if (!all.length) return (wait ? '<p class="wait">' + wait + '</p>' : add && !failed ? '<button type="button" class="import" id="phAdd">' + camera + '<span><strong>모임 사진 올리기</strong><small>여러 장을 한꺼번에 고를 수 있어요</small></span></button>' : '') + failed;
@@ -3918,10 +3948,124 @@ const Rich = (function () {
     try {
       const p = await call('restorePhoto', { id: id });
       if (!S.user) return;
-      fixPhotos(p.no, list => list.filter(v => v.id !== p.id).concat(p).sort((a, b) => (a.at < b.at ? -1 : a.at > b.at ? 1 : 0)));
+      fixPhotos(p.no, list => list.filter(v => v.id !== p.id).concat(p).sort(byAt));
       toast('사진을 되살렸어요.');
       if (S.where && S.where.v === 'round') drawPhotos(p.no); else go('round', { no: p.no });
     } catch (e) { toast(oops('사진 되살리기', e).message); }
+  }
+
+  // ---------- 모임에 남긴 말 ----------
+  // 이미 한 모임에 회원 누구나 포스트잇을 붙이듯 짧게 적는다(src/Postit.js). 관리자가 모임 정보에 적는 메모(r.memo)와는 따로다.
+  const POSTITS_MAX = 100, POSTIT_CHARS = 500; // src/Postit.js와 같아야 한다
+  const postitsOf = no => attachedOf('postits', no);
+  const fixPostits = (no, fn) => fixAttached('postits', no, fn);
+  const nPostits = no => (S.data.postits || {})[no] || 0;
+  const shadeOf = m => (S.members.indexOf(m) + 5) % 5; // 사람마다 종이 색을 정해 둔다(Style.html의 data-shade). 쉬는 회원은 마지막 색
+  const pad = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 4.5h15v9.8l-5.2 5.2H4.5zM19.5 14.3h-5.2v5.2M8 9h8M8 12.5h4.5"/></svg>';
+  /**
+   * 손으로 대충 붙인 것처럼: 말이 길수록 넓은 종이에(--w), 기울기와 자리는 조금씩 어긋나게.
+   * --most: 화면 폭에서 차지할 수 있는 만큼. 글자를 크게 해도 짧은 말은 두 장씩 나란히 붙는다.
+   * 번호(id)로 셈해서, 다시 그리거나 다른 사람이 더 붙여도 모양이 바뀌지 않는다.
+   */
+  function stuck(p) {
+    let h = 7;
+    for (const c of p.id) h = (h * 31 + c.charCodeAt(0)) >>> 0;
+    const pick = (step, from, to) => from + (Math.floor(h / step) % 100) / 99 * (to - from); // 0~99에서 하나
+    const n = p.body.length, [w, most, lean] = n <= 14 ? [7.8, 48, 3.2] : n <= 30 ? [10, 49, 2.8] : n <= 60 ? [13.5, 62, 2] : [20, 96, 1.3]; // lean: 가장 많이 기울 때. 넓은 종이는 끝이 많이 움직여 옆 종이의 글자를 가린다
+    return '--w:' + (w + pick(1e6, -.4, .6)).toFixed(1) + 'em;--most:' + most + '%;--tilt:' + (pick(1, .6, lean) * (h % 2 ? 1 : -1)).toFixed(1) + 'deg;--x:' + pick(100, -5, 5).toFixed(0) + 'px;--y:' + pick(1e4, -5, 5).toFixed(0) + 'px';
+  }
+  function postitsHtml(r) {
+    const list = postitsOf(r.no), add = hasMet(r);
+    if (!list.length) return add ? '<button type="button" class="import" id="ptAdd">' + pad + '<span><strong>모임에 한마디 남기기</strong><small>그날 모임에 대해 누구나 적을 수 있어요</small></span></button>' : '';
+    return '<div class="line"><h2>모임에 남긴 말<small>' + list.length + '개</small></h2>' + (add && list.length < POSTITS_MAX ? '<button type="button" class="link" id="ptAdd">한마디 남기기</button>' : '') + '</div>' +
+      '<div class="postits">' + list.map(p =>
+        '<button type="button" class="postit" data-postit="' + esc(p.id) + '" data-shade="' + shadeOf(p.member) + '" style="' + stuck(p) + '">' +
+        '<span class="words">' + esc(p.body) + '</span><small><b>' + esc(p.member) + '</b><em>더 보기</em>' + (p.member === S.user.name ? '<i><span class="sr">고치기</span></i>' : '') + '</small></button>').join('') + '</div>';
+  }
+  /** 회차 화면의 남긴 말 자리만 다시 그린다. show: 보이게 할 것의 번호 */
+  function drawPostits(no, show) {
+    const box = $('#postits'), r = roundOf(no);
+    if (!box || !r || Number(box.dataset.no) !== r.no) return;
+    box.innerHTML = postitsHtml(r);
+    const wall = box.querySelector('.postits');
+    if (wall) {
+      // 다 보이지 않는 것에만 '더 보기'를 붙인다. 글꼴이 늦게 오거나 글자 크기를 바꾸면 다시 잰다
+      const sizes = new ResizeObserver(es => es.forEach(e => e.target.parentNode.classList.toggle('more', e.target.scrollHeight > e.target.clientHeight + 2)));
+      wall.querySelectorAll('.postit').forEach(e => {
+        sizes.observe(e.querySelector('.words'));
+        e.onclick = () => openPostit(no, e.dataset.postit);
+        if (e.dataset.postit === show) e.scrollIntoView({ block: 'center', behavior: 'smooth' }); // 방금 남긴 것이 아래 메뉴나 안내 띠에 가리지 않게
+      });
+    }
+    if ($('#ptAdd')) $('#ptAdd').onclick = () => writePostit(no);
+  }
+  /** 눌러서 크게 보기. 내 것은 고치고, 내 것과 (관리자는) 남의 것을 지운다 */
+  async function openPostit(no, id) {
+    const p = postitsOf(no).find(x => x.id === id);
+    if (!p) return;
+    const mine = p.member === S.user.name, close = ['', '닫기', 'sub'], drop = ['drop', '지우기', 'del'];
+    const got = await choose((mine ? '내가' : p.member + '님이') + ' 남긴 말', mine ? [['edit', '고치기', ''], drop, close] : S.user.admin ? [close, drop] : [close],
+      '<div class="paper" data-shade="' + shadeOf(p.member) + '">' + esc(p.body) + '<small>' + esc(fmtDate(p.at.slice(0, 10))) + '</small></div>');
+    if (got === 'edit') return writePostit(no, p);
+    if (got !== 'drop' || !await ask((mine ? '이' : p.member + '님이 남긴 이') + ' 말을 지울까요?', '지우기')) return;
+    try {
+      await call('deletePostit', { id: id });
+      if (!S.user) return;
+      fixPostits(no, list => list.filter(v => v.id !== id));
+      drawPostits(no);
+      toast('지웠어요.', { label: '되돌리기', run: () => bringPostit(id) });
+    } catch (e) { toast(oops('남긴 말 지우기', e).message); }
+  }
+  /** 새로 남기거나, 내가 남긴 말(old) 고치기. 적던 것은 닫아도 이 기기에 남아서 다시 열면 이어 적는다. */
+  function writePostit(no, old) {
+    const key = 'postit_' + S.user.name + '_' + (old ? old.id : no), d = document.createElement('dialog');
+    let kept = readJson(key);
+    if (kept && postitsOf(no).some(p => p.id === kept.id && p.body === kept.body.trim())) { kept = null; store.del(key); } // 답을 못 받았을 뿐 이미 올라간 것
+    const id = old ? old.id : kept ? kept.id : newId();
+    d.className = 'jot';
+    d.dataset.shade = shadeOf(S.user.name);
+    d.innerHTML = '<form><label for="jotText">' + (old ? '내가 남긴 말 고치기' : '제' + no + '회 모임에 남기고 싶은 말') + '</label>' +
+      '<textarea id="jotText" rows="5" placeholder="예: 오랜만에 다 같이 모여서 즐거웠어요"></textarea><p class="count" role="status"></p><p class="error" role="alert"></p>' +
+      '<div class="tools"><button type="button" class="btn sub">닫기</button><button class="btn">' + (old ? '고치기' : '남기기') + '</button></div></form>';
+    const text = d.querySelector('textarea'), count = () => { const n = text.value.trim().length; d.querySelector('.count').textContent = n > POSTIT_CHARS * .8 ? n + '자 · ' + POSTIT_CHARS + '자까지 쓸 수 있어요' : ''; };
+    const end = () => { d.onclose = null; if (d.open) d.close(); d.remove(); };
+    text.value = kept ? kept.body : old ? old.body : '';
+    text.oninput = () => {
+      count();
+      if (text.value.trim() && !(old && text.value === old.body)) store.set(key, JSON.stringify({ id: id, body: text.value })); else store.del(key);
+    };
+    d.querySelector('.sub').onclick = d.onclose = end;
+    d.querySelector('form').onsubmit = ev => {
+      ev.preventDefault();
+      busy(d.querySelector('.btn:not(.sub)'), old ? '고치는 중…' : '남기는 중…', async () => {
+        const body = text.value.trim();
+        if (!body) throw new Error('남기고 싶은 말을 적어 주세요.');
+        if (body.length > POSTIT_CHARS) throw new Error('조금 길어요. ' + (body.length - POSTIT_CHARS) + '자만 줄여 주세요.');
+        let p;
+        try { p = await call('savePostit', { id: id, no: no, body: body }); } catch (e) { if (!S.user) end(); throw e; } // 로그인이 풀렸으면 로그인 화면이 보이게
+        end();
+        if (!S.user) return;
+        store.del(key);
+        fixPostits(no, list => (list.some(v => v.id === p.id) ? list.map(v => (v.id === p.id ? p : v)) : list.concat(p)));
+        drawPostits(no, p.id);
+        toast(old ? '고쳤어요.' : '모임에 말을 남겼어요.');
+      });
+    };
+    document.body.append(d);
+    d.showModal();
+    text.focus();
+    text.setSelectionRange(text.value.length, text.value.length);
+    count();
+  }
+  /** 지운 말 되살리기(방금 지운 것, 또는 '지운 글 보기'에서) */
+  async function bringPostit(id) {
+    try {
+      const p = await call('restorePostit', { id: id });
+      if (!S.user) return;
+      fixPostits(p.no, list => list.filter(v => v.id !== p.id).concat(p).sort(byAt));
+      toast('남긴 말을 되살렸어요.');
+      if (S.where && S.where.v === 'round') drawPostits(p.no, p.id); else go('round', { no: p.no });
+    } catch (e) { toast(oops('남긴 말 되살리기', e).message); }
   }
 
   // ---------- 회차 상세 ----------
@@ -3981,7 +4125,7 @@ const Rich = (function () {
       view.innerHTML = '<section class="title slim"><p class="cover">정씨문학당 독서문집</p>' + (r.cover ? bk(r) : '') + '<div><div class="nth">제' + r.no + '회' + recHtml(r) + '</div><h1>' + esc(bookOf(r)) + '</h1>' + creditHtml(r) + '</div>' + folksHtml(r) + '</section>' +
         '<details class="about"' + (coming && !order.length ? ' open' : '') + '><summary>' + (coming ? '모임 안내' : '모임 이야기') + '<small>' + esc([shortDate(r.date), r.place].filter(Boolean).join(' · ')) + (r.memo ? ' · 메모 있음' : '') + '</small></summary>' + meetHtml(r) + (coming ? planHtml(r) : '') +
         (S.user.admin ? '<div class="actions noprint"><button class="link" id="ed">모임 정보 고치기</button></div>' : '') + '</details>' +
-        '<div class="photos noprint" id="photos" data-no="' + r.no + '"></div>' +
+        '<div class="photos noprint" id="photos" data-no="' + r.no + '"></div><div class="photos noprint" id="postits" data-no="' + r.no + '"></div>' +
         (mineDone ? '' : '<div class="noprint"><button class="btn" id="wr">' + (unsent(r.no) ? '쓰던 글 이어 쓰기' : '독후감 쓰기') + '</button></div>') +
         chips +
         (d.reviews.length ? d.reviews.map(x => essay(x)).join('') + '<button class="btn sub noprint" id="next"></button>' : '<p class="empty">아직 올라온 독후감이 없어요.</p>');
@@ -3989,6 +4133,7 @@ const Rich = (function () {
       loadCovers([r]);
       bindCredit();
       drawPhotos(r.no);
+      drawPostits(r.no);
       const show = (who, jump) => {
         view.querySelectorAll('.essay').forEach(e => e.classList.toggle('off', e.dataset.member !== who));
         view.querySelectorAll('[data-who]').forEach(b => {
@@ -4913,15 +5058,17 @@ const Rich = (function () {
   /** 지운 글 보기. 회원은 자기 글, 관리자는 모두와 지운 회차까지 */
   function showTrash() {
     load('trash', {}, d => {
-      const when = t => (t ? ' · ' + shortDate(t.slice(0, 10)) + ' 지움' : ''), gone = d.photos || [];
+      const when = t => (t ? ' · ' + shortDate(t.slice(0, 10)) + ' 지움' : ''), gone = d.photos || [], said = d.postits || [];
       view.innerHTML = '<h1>지운 글</h1><p class="muted">지운 글은 여기 남아 있어요. 되살리면 원래 자리로 돌아가요.</p>' +
         (d.rounds.length ? '<h2>지운 모임</h2>' + d.rounds.map(r => '<section class="left"><h3>제' + r.no + '회 『' + esc(bookOf(r)) + '』</h3><p class="muted small">' + esc((r.date ? fmtDate(r.date) : '날짜 미정') + when(r.deletedAt)) + '</p><button type="button" class="btn sub" data-round="' + r.no + '">되살리기</button></section>').join('') : '') +
         (d.reviews.length ? '<h2>지운 독후감</h2>' + d.reviews.map(x => '<section class="left"><h3>' + esc(x.member) + ' · 제' + x.no + '회' + (x.book ? ' 『' + esc(x.book) + '』' : '') + '</h3><p class="muted small">' + x.body.length.toLocaleString() + '자' + esc(when(x.deletedAt)) + '</p>' +
           '<details><summary>글 보기</summary><div class="text" data-font="바탕">' + esc(x.body) + '</div></details><button type="button" class="btn sub" data-review="' + esc(x.id) + '">되살리기</button></section>').join('') : '') +
         (gone.length ? '<h2>지운 사진</h2><div class="gone">' + gone.map(p => '<section class="left"><span class="print" data-photo="' + esc(p.id) + '" style="--r:' + picRatio(p).toFixed(3) + '">' + (SMALL.has(p.id) ? picImg(SMALL.get(p.id)) : '') + '</span><p class="muted small">' + esc(p.member + ' · 제' + p.no + '회' + when(p.deletedAt)) + '</p><button type="button" class="btn sub" data-back="' + esc(p.id) + '">되살리기</button></section>').join('') + '</div>' : '') +
-        (!d.rounds.length && !d.reviews.length && !gone.length ? '<p class="empty">지운 글이 없어요.</p>' : '');
+        (said.length ? '<h2>지운 한마디</h2>' + said.map(p => '<section class="left"><h3>' + esc(p.member) + ' · 제' + p.no + '회' + (p.book ? ' 『' + esc(p.book) + '』' : '') + '</h3><p class="muted small">' + esc(shortDate(p.at.slice(0, 10)) + ' 남김' + when(p.deletedAt)) + '</p><div class="paper" data-shade="' + shadeOf(p.member) + '">' + esc(p.body) + '</div><button type="button" class="btn sub" data-postit="' + esc(p.id) + '">되살리기</button></section>').join('') : '') +
+        (!d.rounds.length && !d.reviews.length && !gone.length && !said.length ? '<p class="empty">지운 글이 없어요.</p>' : '');
       loadPhotos(gone.map(p => p.id));
       view.querySelectorAll('[data-back]').forEach(b => { b.onclick = async () => { b.disabled = true; await bringPhoto(b.dataset.back); b.disabled = false; }; });
+      view.querySelectorAll('button[data-postit]').forEach(b => { b.onclick = async () => { b.disabled = true; await bringPostit(b.dataset.postit); b.disabled = false; }; });
       view.querySelectorAll('[data-review]').forEach(b => { b.onclick = async () => { b.disabled = true; await bringBack(b.dataset.review); b.disabled = false; }; });
       view.querySelectorAll('[data-round]').forEach(b => { b.onclick = async () => { b.disabled = true; await bringRound(Number(b.dataset.round)); b.disabled = false; }; });
     }, 'list');
